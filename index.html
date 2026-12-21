@@ -1,262 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio Website - Easy Tutorials</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/c4254e24a8.js" crossorigin="anonymous"></script>
-</head>
-<body>
-<div id="header">
-    <div class="container">
-        <nav>
-            <img src="images/logo.png" class="logo">
-            <ul id="sidemenu">
-                <li><a href="#header">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <i class="fas fa-times" onclick="closemenu()"></i>
-            </ul>
-            <i class="fas fa-bars" onclick="openmenu()"></i>
-        </nav>
-        <div class="header-text">
-            <p>Junior Front End Developer</p>
-            <h1>Hi, I'm <span>Rakesh</span><br>Rathakrishnan </h1>
-
-        </div>
-    </div>
+<!doctype html><html lang=en id=top><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rakesh Rathakrishnan — UI Design & Front-End Development</title><meta name="description" content="Portfolio of Rakesh Rathakrishnan, an Interactive Media Design student at Carleton University in Ottawa who designs interfaces and builds them in React. Selected work: CardStock, A11yLens, Flag Rush, Northline Crypto, DevDash and JobTrackr.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f8f8f4;color:#171819;font:16px Arial,sans-serif;max-width:1540px;padding:0 6%}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}nav,header,footer,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{height:86px;border-bottom:1px solid #ccc}nav b{font:bold 32px Arial;letter-spacing:-4px;margin-right:auto}nav b span,em{color:#264cf8}nav a{font-size:15px;margin-left:14px}.pill,button{border-radius:40px;padding:14px 23px;background:#18191b;color:white;border:none;font:500 15px Arial;cursor:pointer;display:inline-block}.pill:hover,button:hover{background:#254bf5;text-decoration:none}header{position:relative;padding:7vw 0;min-height:510px}header>div{z-index:1}canvas{width:46%;position:absolute;right:-3%;transform:rotate(-22deg);pointer-events:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(56px,7.55vw,116px);letter-spacing:-.084em;line-height:.95;margin:26px 0}em{font-style:normal}p{line-height:1.55;color:#51535a;max-width:49ch}header p{font-size:clamp(17px,1.48vw,23px);max-width:40ch;margin-bottom:29px}small,.tag{font:12px monospace;letter-spacing:.055em;text-transform:uppercase}.dot{display:inline-block;width:9px;height:9px;background:#209860;border-radius:100%;margin-right:9px}section,footer{border-top:1px solid #bfc1c4;padding:44px 0 70px}h2{font-size:clamp(40px,4.4vw,72px);letter-spacing:-.066em}h3{font-size:36px;letter-spacing:-.055em;margin:12px 0}article{display:grid;grid-template-columns:56% 1fr;gap:6%;align-items:center;margin-top:40px}.stage{padding:9% 10%;background:#c4e8d8;border-radius:20px;overflow:hidden}.panel{background:white;padding:7%;border-radius:17px;box-shadow:0 22px 40px #132b431c}.panel strong{font-size:21px;letter-spacing:-1px}.panel button{font-size:13px;padding:9px 14px}.item{padding:13px 0;display:flex;align-items:center;gap:12px;border-top:1px solid #8884;font-size:14px}.item b{margin-left:auto}.card{width:33px;height:42px;border-radius:4px;background:repeating-radial-gradient(circle at 70% 60%,#fff5 0 2px,transparent 3px 6px),var(--c);box-shadow:inset 0 0 0 3px #0001}input{padding:12px 16px;background:#f5f6f8;border:0;border-radius:8px;width:100%;margin:18px 0;font:15px Arial}.tag{margin-top:22px;display:block;color:#494b53;line-height:1.8}summary{cursor:pointer;margin:22px 0 12px;font-weight:bold;color:#2546d8}.blue{background:#bfceff}.dark{background:#131724;color:#fff}.dark svg{width:100%;margin:24px 0 8px}.peach{background:#ffdbb9}.tabs{justify-content:start;gap:6px;margin:20px 0;flex-wrap:wrap}button[aria-pressed=false]{background:#eceef7;color:#222}#about{display:grid;grid-template-columns:40% 1fr;gap:5%;margin-top:30px}#about p{font-size:19px;margin-bottom:22px}footer{flex-wrap:wrap}footer h2{width:100%}footer>a{overflow-wrap:anywhere}footer .pill{background:#2349e9}.sub{margin-left:22px;font-size:15px}.panel small{font-size:10px}.note{font:13px monospace;color:#575964;margin-top:18px}
+@media(max-width:850px){article,#about{grid-template-columns:1fr;gap:24px}header{display:block;padding:60px 0 34px}canvas{position:relative;display:block;margin:-12px auto -24px;width:76%;max-width:360px;right:auto}h1{font-size:11.6vw}nav{gap:13px;height:70px}nav a{margin:0;font-size:14px}nav .pill{padding:10px 14px;font-size:13px}.stage{padding:7% 5%}.panel{padding:6%}.sub{margin-left:12px}.row{gap:8px}section{padding:32px 0}article{margin-top:34px}article+article{margin-top:58px}footer{flex-direction:column;align-items:start}.pill{padding:13px 18px}}
+.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:36px;margin-top:25px}.studies h3{font-size:27px}video{align-self:start;aspect-ratio:16/9;object-fit:contain} .studies>div{border-top:2px solid #254bf5}canvas{right:-2%;width:40%}@media(max-width:850px){canvas{width:75%;right:0}}body{overflow-x:hidden}:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}figure.media{margin:0}figure.media figcaption{margin-top:10px}</style>
+<nav><b>RR<span>.</span></b><a href="#work">Work</a><a href="#about">About</a><a href="#contact" class=pill>Contact ↗</a></nav>
+<header><div><small><i class=dot></i>Open to 2027 internships</small><h1>Rakesh<br>Rathakrishnan<em>.</em></h1><p>I design interfaces and build them in React. I’m studying Interactive Media Design at Carleton University in Ottawa.</p><a class=pill href="#work">View my work ↓</a><a class=sub href="Rakesh_Rathakrishnan_Frontend.pdf">Résumé ↗</a></div><canvas width=1200 height=1200 aria-hidden=true></canvas></header>
+<section id=work><div class=row><h2>Selected work</h2><small>01 — 06</small></div><article><div class=stage><div class=panel><div class=row><strong>◈ CardStock</strong><button id=currency aria-label="Switch currency">CAD ⇄</button></div><input type=search id=search placeholder="Search cards" aria-label="Search cards"><div id=cards aria-live=polite></div></div></div><div><small>01 / Mobile inventory · Product design, React interface &amp; ASP.NET Core API · Sample data</small><h3>CardStock</h3><p>I run Rocky Collects, a trading card business. I built CardStock to help vendors tell similar cards apart, calculate an offer and track sales. Two versions of the same Luffy card show why the artwork matters.</p><span class=tag>React · Vite · Chart.js · ASP.NET Core</span><p style="margin-top:20px"><a class=pill href="CardStock.html">Explore case study ↗</a></p><details><summary>Design decisions</summary><p>Similar card names make text alone a poor way to identify stock. I paired results with previews and added reusable filters. Vendors can switch between Canadian and US pricing without losing their search. This preview uses abstract placeholders. Try searching for “Nova” and switching currencies in the demo.</p></details></div></article><article id=a11ylens>
+<div class="stage" style="background:#e3e0f7">
+<div class=panel>
+<div class=row>
+<strong>◉ A11yLens</strong>
+<button id=a11ySwap aria-label="Swap foreground and background colours">Swap ⇄</button>
 </div>
-<!-- -----------about---------- -->
-<div id="about">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="images/user.png">
-            </div>
-            <div class="about-col-2">
-                <h1 class="sub-title">About Me</h1>
-                <p> I am a committed Front-End Developer poised at the intersection of technology and creativity, with expertise in HTML, CSS, JavaScript, React, Vue, alongside a passion for graphic design, UI/UX, and video editing.  I'm actively seeking opportunities to immerse myself in diverse projects, aiming to contribute my unique blend of skills and perspectives while continuously advancing my understanding and experience in this ever-evolving domain.</p>
-                <div class="tab-titles">
-                    <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                    <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                    <p class="tab-links" onclick="opentab('education')">Education</p>
-                </div>
-                <div class="tab-contents active-tab" id="skills">
-                    <ul>
-                        <li><span>UI/UX</span><br>Designing Web/App interfaces</li>
-                        <li><span>Web Development</span><br>Web app Development</li>
-                        <li><span>App Development</span><br>Building Android/iOS apps</li>
-                        <li><span>Digital Art and Animations </span><br>Automation & Photoshop</li>
-                        <li><span> Programming Languages  </span><br></li>React<br>HTML/CSS/JavaScript<br>Vue<br>SLDC <br>NodeJs<br>Linux
-                        
-                    </ul>
-                </div>
-                <div class="tab-contents" id="experience">
-                    <ul>
-                        <li><span>2022 - 2023</span><br>Junior Developer - Analai Express Inc.</li>
-                        <li><span>2022 - 2024</span><br>Information Technician Intern - Weston Logisitcs Ltd </li>
-                        <li><span>2023 - Current</span><br>Co - Founder of Serenity Events </li>
-                    </ul>
-                </div>
-                <div class="tab-contents" id="education">
-                    <ul>
-                        <li><span>2022 - Current</span><br>Bachelor of Information Technology<br>Carleton University</li>
-                        <li><span>2022 - Current</span><br>Information Technician Advanced Diploma<br>Algonquin College </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class=chips aria-label="Contrast presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
+<button data-fg="#A3A6AD" data-bg="#F8F8F4" aria-pressed=true>Muted gray</button>
+<button data-fg="#264CF8" data-bg="#F8F8F4" aria-pressed=false>Accent blue</button>
+<button data-fg="#F8F8F4" data-bg="#131724" aria-pressed=false>Dark</button>
 </div>
-<!-- ---------services---------------- -->
-<div id="services">
-    <div class="container">
-        <h1 class="sub-title">My Services</h1>
-        <div class="services-list">
-            <div>
-                <i class="fas fa-code"></i>
-                <h2>Web Design</h2>
-                <p>Expert web design: Harnessing HTML, CSS, and JavaScript for captivating, user-centric digital experiences. Let's elevate your online presence</p>
-                
-            </div>
-            <div>
-                <i class="fas fa-crop-alt"></i>
-                <h2>UI/UX Design</h2>
-                <p> Crafting intuitive interfaces with creativity and precision. Elevate user experiences for maximum engagement and impact</p>
-                
-            </div>
-            <div>
-                <i class="fab fa-app-store"></i>
-                <h2>App Design</h2>
-                <p>API-driven development for iOS and Android: Leveraging diverse coding languages to create dynamic, cross-platform experiences. Elevate your app's functionality and reach</p>
-                
-            </div>
-            
-        </div>
-    </div>
+<div id=a11ySample style="margin-top:16px;border-radius:12px;padding:18px 20px;background:#F8F8F4;color:#A3A6AD;border:1px solid #0001">
+<div style="font-size:22px;font-weight:bold;letter-spacing:-.5px">Sample heading</div>
+<div style="font-size:15px;margin-top:4px">Body text in the chosen colour pair.</div>
 </div>
-
-
-
-
-<!-- ----------portfolio------------ -->
-<div id="portfolio">
-    <div class="container">
-        <h1 class="sub-title">My Work</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/work-1.png">
-                <div class="layer">
-                    <h3>Weatherify </h3>
-                    <p>Introducing Weatherify! Our sleek web app harnesses HTML, CSS, and JavaScript to provide instant, interactive weather updates. By leveraging APIs, Weatherify delivers real-time data for any city, including temperature, humidity, and wind speed. Elevate your weather tracking today with Weatherify!</p>
-                    <a href="#"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-2.png">
-                <div class="layer">
-                    <h3>Crpyto Count</h3>
-                    <p>Discover Crypto Count – connecting you to global talent. UI/UX design meets crypto collection, all in one wallet.<br> App in development.</p>
-                    <a href="#"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/work-3.png">
-                <div class="layer">
-                    <h3>Password Manager</h3>
-                    <p>Python-run password manager: Utilizing Python's power to safeguard your digital identity. Seamlessly manage and secure your passwords with ease </p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S1.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch.</p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S2.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters - DJ Kavs </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch.</p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S3.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters - Flash Sale </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch.</p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S4.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters -Media Team </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch. </p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S5.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters - Mc Sajeth </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch. </p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S6.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters - Varagan </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch.</p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            
-            <div class="work">
-                <img src="images/S7.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters - York Huskies </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch.</p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/S8.jpg">
-                <div class="layer">
-                    <h3>Serenity Events Posters - Tier 1 Sales </h3>
-                    <p>As the co-owner of our events page, I excel in creating visually striking posters through Photoshop and expert photo editing. Elevate your event promotions with my creative touch.</p>
-                    <a href="file:///C:/Users/rakir/OneDrive/Desktop/Password%20Manager"><i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-        </div>
-        <a href="#" class="btn">See more</a>
-    </div>
+<div class=row style="margin-top:16px;align-items:baseline">
+<strong id=a11yRatio aria-live=polite style="font-size:30px">2.29 : 1</strong>
+<span id=a11yBadge style="border-radius:30px;padding:4px 11px;font:bold 13px Arial;background:#fbe1de;color:#8f1d13">✕ AA normal text</span>
 </div>
-
-
-
-
-
-
-
-
-
+</div>
+</div>
+<div>
+<small>02 / Accessibility tool · Personal project</small>
+<h3>A11yLens</h3>
+<p>I built a browser-based accessibility auditor that checks colour contrast against WCAG rules, suggests the nearest passing shade, simulates colour-vision deficiencies and compares hidden and visible keyboard focus rings.</p>
+<span class=tag>HTML · CSS · JavaScript · WCAG 2.1 / 2.2</span>
+<p style="margin-top:20px">
+<a class=pill href="A11yLens.html">Open live tool &amp; case study →</a>
+</p>
+<details>
+<summary>How it works</summary>
+<p>The ratio uses the WCAG relative luminance formula, with each colour channel converted from sRGB to linear light. Try the muted gray preset: it fails AA for normal text, and the full tool can auto-fix it. The preview above updates as you switch presets or swap colours.</p>
+</details>
+</div>
+</article>
+<article id=flag><figure class=media><video controls playsinline preload=none poster="gameplay-screen.jpg" style="width:100%;border-radius:18px;background:black" aria-label="Flag Rush gameplay demonstration" aria-describedby=desc src="flag-rush-demo.mp4"></video><figcaption class=note>Flag Rush gameplay. The in-game title reads “CAPTURE THE FLAG”.</figcaption></figure><div><small>03 / IMD 3005 · Team project with Kestrel</small><h3>Flag Rush</h3><p id=desc>Two players race to steal each other’s flag using handmade pressure controllers. Alternating left and right presses moves a character forward. A faster rhythm makes them run.</p><span class=tag>Arduino · Processing · Interaction design</span><details><summary>How I debugged a spinning player</summary><p>One character kept turning without a command. I checked the raw sensor readings. Three rested near 1,000, but one hovered around 370–375. That pointed to the sensor or its connection. I added a live display to see how each press translated into movement.</p><figure style="margin:16px 0"><img style="width:100%;max-height:310px;object-fit:contain;background:#ebece7" loading=lazy src="controller-prototype.jpg" alt="Handmade pressure controllers wired to the Arduino prototype"><figcaption>Controller prototype</figcaption></figure><p>Three testers picked up the alternating rhythm quickly, but turning was harder to understand. We adjusted timing and used separate thresholds for pressing and releasing to prevent accidental inputs.</p></details></div></article><article id=northline><a href="northline.webp" aria-label="Open the full Northline Crypto dashboard screenshot"><img style="display:block;width:100%;border-radius:14px" src="northline.webp" width="2048" alt="Northline Crypto dashboard with simulated account equity, daily profit and loss, Bitcoin quotes and exchange feed status"><span class=note style="display:block;margin-top:12px">View full dashboard ↗</span></a><div><small>04 / Trading software</small><div style="display:table;margin-top:14px;background:#d9eddf;color:#16563c;border-radius:28px;padding:6px 12px;font-size:14px">In progress</div><h3>Northline Crypto</h3><p>I’m building a paper trading bot that compares crypto prices across exchanges. It simulates buying on one exchange and selling on another to test whether the price difference covers fees and slippage.</p><span class=tag>Python · JavaScript · Market data</span><details><summary>Inside the dashboard</summary><p>I separated account equity from estimated trading opportunities so a potential gain is easy to distinguish from a simulated result. The dashboard also shows which exchanges are sending fresh quotes. I can pause new trades and export the journal to review each decision.</p><p style="margin-top:12px">The current version uses trading rules and virtual funds. I plan to explore AI-assisted analysis in a future version.</p></details></div></article>
+<div class=note style="margin-top:58px">The last two projects include interactive recreations with sample data.</div>
+<article><div class="stage blue"><div class="panel dark"><div class=row><strong>DevDash</strong><button id=toggle>Pause</button></div><svg viewBox="0 0 320 100" aria-hidden=true><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#728eff"/><stop offset="1" stop-color="#728eff" stop-opacity="0"/></linearGradient></defs><path d="M0 25H320M0 50H320M0 75H320" stroke="#ffffff26"/><path id=area fill="url(#g)"/><path id=curve stroke="#91abff" fill=none stroke-width=2 /></svg><div class=row><small>CPU usage</small><strong id=cpu></strong></div></div></div><div><small>05 / Desktop application</small><h3>DevDash</h3><p>I built a desktop dashboard that brings project tasks and live system activity into one window. Developers can keep an eye on memory, CPU and network usage while they work.</p><span class=tag>Electron · React · Recharts · WebSockets</span><details><summary>Technical approach</summary><p>I used a FastAPI backend to store projects and tasks, and WebSockets to stream changing metrics. A chart shows the recent trend alongside the current reading. The demo simulates CPU activity locally.</p></details></div></article>
+<article><div class="stage peach"><div class=panel><strong>JobTrackr</strong><div class=tabs><button aria-pressed=true>All</button><button aria-pressed=false>Applied</button><button aria-pressed=false>Interview</button></div><div id=jobs aria-live=polite></div></div></div><div><small>06 / Web application</small><h3>JobTrackr</h3><p>I built a responsive workspace for job seekers to track applications, interviews and follow-ups. Status filters help narrow a long list down to the next conversation.</p><span class=tag>React · JavaScript · REST APIs</span><details><summary>Interaction design</summary><p>I separated the application records from the selected filter so users can switch views without changing the underlying list. Select Interview in the demo to isolate upcoming conversations, then All to restore the full list.</p></details></div></article></section>
+<section><small>IMD 3005 / Processing</small><h2>Creative coding</h2><div class=studies><div><h3>Sound Spiral</h3><p>I mapped live audio to a spiral animation so changes in sound were visible in its motion.</p></div><div><h3>Colour Tracking</h3><p>I used a webcam to follow a chosen colour. Moving a coloured object in front of the camera controlled the visuals on screen.</p></div><div><h3>Halloween Scene</h3><p>I drew the scene with geometric shapes in Processing, then used timed rotations and translations to animate the lantern.</p></div></div></section><section id=about><h2>About me</h2><div><p>I’m interested in the small choices that help people use an interface, like which information comes first and what stays visible when a list gets long.</p><p>At Carleton, I’ve adapted course materials for accessibility by fixing reading order and breaking down dense tables. At Frugal Rock, I built an internal website to help the sales team track leads and follow-ups.</p><p>I expect to graduate in December 2027. I’m looking for a January or summer 2027 internship in Toronto, Ottawa or remotely in Canada.</p><a class=pill href="Rakesh_Rathakrishnan_Frontend.pdf" download>Download résumé ↓</a></div></section>
+<footer id=contact><h2>Let’s work together<em>.</em></h2><a class=pill href="mailto:rakesh.rathakrishnan1@gmail.com">rakesh.rathakrishnan1@gmail.com ↗</a><a href="https://www.linkedin.com/in/rakesh-rathakrishnan/">LinkedIn ↗</a><a href="https://github.com/RakeshRathakrishnan">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
+const c=document.querySelector('canvas').getContext('2d');c.translate(600,600);c.strokeStyle='#244afa';c.lineWidth=3.4;
+for(let i=0;i<130;i++){let a=i*Math.PI/65;c.beginPath();c.ellipse(326*Math.cos(a),265*Math.sin(a),235,96,a*1.5+.6,0,Math.PI*2);c.stroke()}
+const el=id=>document.getElementById(id);let usd=false;
+function stock(){el('currency').textContent=usd?'USD ⇄':'CAD ⇄';el('cards').innerHTML=[['Nova Bloom',48,'#6754cd'],['Solar Drift',32,'#ff7146'],['Arctic Echo',75,'#13978b']].filter(([n])=>n.toLowerCase().includes(el('search').value.toLowerCase().trim())).map(([n,v,k])=>'<div class=item><i class=card style="--c:'+k+'"></i>'+n+'<b>$'+(v*(usd?.74:1)).toFixed(2)+'</b></div>').join('')||'No matching cards'}
+el('search').oninput=stock;el('currency').onclick=()=>{usd=!usd;stock()};stock();
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let values=Array.from({length:41},(_,i)=>Math.round(48+18*Math.sin(i*.6)+12*Math.sin(i*2.3)));
+function plot(){let d='M'+values.map((v,i)=>i*8+','+(100-v)).join(' L');el('curve').setAttribute('d',d);el('area').setAttribute('d',d+' L320 100 H0 Z');el('cpu').textContent=values[40]+'%';el('toggle').textContent=running?'Pause':'Play'}
+plot();el('toggle').onclick=()=>{running=!running;plot()};setInterval(()=>{if(running){values.shift();values.push(Math.round(15+70*Math.random()));plot()}},900);
+const tabs=document.querySelectorAll('.tabs button');tabs.forEach(b=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));el('jobs').innerHTML=[['UI Designer','Interview'],['Front-End Intern','Applied'],['Web Developer','Applied']].filter(r=>b.textContent==='All'||r[1]===b.textContent).map(r=>'<div class=item>'+r[0]+'<b>'+r[1]+'</b></div>').join('')});tabs[0].click()
 
-    var tablinks = document.getElementsByClassName("tab-links");
-    var tabcontents = document.getElementsByClassName("tab-contents");
-
-    function opentab(tabname){
-        for(tablink of tablinks){
-            tablink.classList.remove("active-link");
-        }
-        for(tabcontent of tabcontents){
-            tabcontent.classList.remove("active-tab");
-        }
-        event.currentTarget.classList.add("active-link");
-        document.getElementById(tabname).classList.add("active-tab");
-    }
-
-</script>
-
-<script>
-
-    var sidemeu = document.getElementById("sidemenu");
-
-    function openmenu(){
-        sidemeu.style.right = "0";
-    }
-    function closemenu(){
-        sidemeu.style.right = "-200px";
-    }
-
-</script>
-<script>
-    const scriptURL = '< add you own link here >' // add your own app script link here
-    const form = document.forms['submit-to-google-sheet']
-    const msg = document.getElementById("msg")
-
-    form.addEventListener('submit', e => {
-      e.preventDefault()
-      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-        .then(response => {
-            msg.innerHTML = "Message sent successfully"
-            setTimeout(function(){
-                msg.innerHTML = ""
-            },5000)
-            form.reset()
-        })
-        .catch(error => console.error('Error!', error.message))
-    })
-  </script>
-</body>
-</html>
-
+// A11yLens mini contrast preview (same WCAG formula as A11yLens.html)
+let aFg='#A3A6AD',aBg='#F8F8F4';
+function aLin(c){c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
+function aLum(h){let [r,g,b]=[1,3,5].map(i=>aLin(parseInt(h.slice(i,i+2),16)));return 0.2126*r+0.7152*g+0.0722*b}
+function a11yRender(){let x=aLum(aFg),y=aLum(aBg),r=(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05),pass=r>=4.5;
+el('a11yRatio').textContent=(Math.floor(r*100)/100).toFixed(2)+' : 1';
+let bd=el('a11yBadge');bd.textContent=pass?'✓ AA normal text':'✕ AA normal text';bd.style.background=pass?'#d9f2e3':'#fbe1de';bd.style.color=pass?'#0f5a33':'#8f1d13';
+let smp=el('a11ySample');smp.style.background=aBg;smp.style.color=aFg}
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(o=>o.setAttribute('aria-pressed',o===b));aFg=b.dataset.fg;aBg=b.dataset.bg;a11yRender()});
+el('a11ySwap').onclick=()=>{[aFg,aBg]=[aBg,aFg];a11yRender()};a11yRender();
+</script></html>

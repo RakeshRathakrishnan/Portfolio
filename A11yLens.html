@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang=en id=top>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>A11yLens — Accessibility &amp; Contrast Auditor · Rakesh Rathakrishnan</title>
+<meta name="description" content="A11yLens is a browser-based accessibility auditor by Rakesh Rathakrishnan: WCAG contrast checking with auto-fix, colour-vision simulation and a keyboard focus lab.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5%;max-width:1270px;background:#f8f8f4;color:#15191c;font:17px/1.55 Arial,sans-serif}
+nav,footer{border-bottom:1px solid #c3c9c7;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+a{color:#2245d9;text-underline-offset:4px}
+small,label,.lbl{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.04;margin:18px 0}
+h1{font-size:clamp(52px,7.5vw,99px);letter-spacing:-.065em}
+h2{font-size:clamp(34px,4vw,55px)}
+h3{font-size:25px}
+p{color:#454e54;max-width:58ch}
+.lead{font-size:23px;line-height:1.35;color:#2b3238}
+.hero,.case{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;padding:68px 0;border-bottom:1px solid #c3c9c7}
+.tool{padding:64px 0;border-bottom:1px solid #c3c9c7}
+.toolhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.toolhead p{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.card{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
+.card h3{margin-top:6px}
+.kicker{color:#2245d9}
+button{font:inherit;cursor:pointer}
+.btn{border-radius:40px;padding:11px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:500 15px Arial}
+.btn:hover{background:#254bf5;border-color:#254bf5}
+.btn.ghost{background:#eceef7;color:#1c1f2b;border-color:#eceef7}
+.btn.ghost:hover{background:#dfe3f5;border-color:#dfe3f5}
+.btn[aria-pressed=true]{background:#18191b;color:#fff;border-color:#18191b}
+.btn[aria-pressed=false]{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button,.seg button{font-size:14px;padding:9px 15px}
+.colour{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px}
+.colour label{display:block;margin-bottom:6px}
+input[type=color]{width:64px;height:52px;padding:4px;border:1px solid #b9bebc;border-radius:12px;background:#fff;cursor:pointer}
+input[type=text],input[type=email]{width:100%;padding:12px 14px;border:1px solid #b9bebc;border-radius:10px;font:16px ui-monospace,Menlo,Consolas,monospace;background:#f8f9fb;color:#15191c}
+input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
+.err{color:#b42318;font-size:14px;min-height:1.4em;margin:4px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ratio{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
+.ratio output{font-size:clamp(44px,6vw,72px);font-weight:bold;letter-spacing:-.06em;line-height:1}
+.ratio span{color:#454e54}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+caption{text-align:left;margin-bottom:6px}
+th,td{text-align:left;padding:11px 6px;border-top:1px solid #e1e3e0;vertical-align:middle}
+th{font-weight:normal}
+thead th{border-top:0;font:bold 11px monospace;letter-spacing:.07em;text-transform:uppercase;color:#555}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:4px 11px;font:bold 13px Arial;white-space:nowrap}
+.pass{background:#d9f2e3;color:#0f5a33}
+.fail{background:#fbe1de;color:#8f1d13}
+.status{margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef1fb;color:#1d2547;font-size:15px;min-height:1.5em}
+.swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#454e54}
+.sw{width:34px;height:34px;border-radius:8px;border:1px solid #0002;display:inline-block;vertical-align:middle}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#eef0ee;padding:1px 5px;border-radius:5px}
+.previewWrap{border-radius:18px;overflow:hidden;border:1px solid #0001}
+.preview{padding:clamp(18px,3vw,32px);background:var(--bg);color:var(--fg);transition:none}
+.preview h4{margin:0 0 8px;font-size:28px;letter-spacing:-.04em;color:var(--fg)}
+.preview p{color:var(--fg);max-width:none;margin:0 0 18px}
+.pvrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.pvprimary{background:var(--fg);color:var(--bg);border:2px solid var(--fg);border-radius:40px;padding:10px 18px;font-weight:bold}
+.pvsecondary{background:transparent;color:var(--fg);border:2px solid var(--fg);border-radius:40px;padding:10px 18px;font-weight:bold}
+.preview label{display:block;color:var(--fg);margin-bottom:6px}
+.preview input[type=email]{background:var(--bg);color:var(--fg);border:2px solid var(--fg);font-family:Arial,sans-serif}
+.preview input::placeholder{color:var(--fg);opacity:1}
+.statuses{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.statuses>div{border:1px dashed var(--fg);border-radius:12px;padding:12px}
+.statuses .lbl{display:block;color:var(--fg);margin-bottom:8px;opacity:.95}
+.dots{display:flex;gap:12px;align-items:center}
+.cdot{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #0003}
+.pillstat{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:3px 10px 3px 6px;font:bold 13px Arial;margin:0 6px 6px 0;border:2px solid #0003}
+.note{font:13px/1.6 monospace;color:#4b4e57;margin-top:14px}
+.sandbox{border:1px solid #dcdedb;border-radius:16px;padding:20px;background:#f8f8f4;margin-top:14px}
+.sandbox .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sandbox button,.sandbox a.fakelink{border-radius:40px;padding:11px 18px;font:500 15px Arial;display:inline-block}
+.sandbox button{background:#18191b;color:#fff;border:2px solid #18191b}
+.sandbox a.fakelink{color:#2245d9;text-decoration:underline;border:2px solid transparent}
+.sandbox input[type=text]{width:auto;flex:1 1 180px;background:#fff}
+.switch{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid #8b9099;border-radius:40px;padding:8px 14px;font:500 15px Arial;color:#15191c}
+.switch .track{width:38px;height:22px;border-radius:20px;background:#c5c9d3;position:relative;display:inline-block}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.switch[aria-checked=true] .track{background:#1d4ed8}
+.switch[aria-checked=true] .track::after{left:19px}
+.sandbox.broken :focus{outline:none!important}
+.sandbox.accessible :focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
+.focusnow{margin-top:16px;font-size:15px}
+.focusnow b{font-size:18px}
+.labnote{margin-top:10px}
+ol.steps{padding-left:20px;color:#454e54;max-width:58ch}
+ol.steps li{margin:8px 0}
+.formula{background:#131724;color:#e8ecff;border-radius:16px;padding:20px 22px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:18px 0}
+.formula b{color:#91abff;font-weight:normal}
+:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){.hero,.case,.grid2{grid-template-columns:1fr;gap:24px}.hero,.case{padding:38px 0}.tool{padding:40px 0}.statuses{grid-template-columns:1fr}.lead{font-size:20px}}
+</style>
+
+<!-- Colour-vision simulation filters (Machado, Oliveira & Fernandes 2009, severity 1.0) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<filter id=cvd-protanopia color-interpolation-filters="linearRGB"><feColorMatrix type=matrix values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+<filter id=cvd-deuteranopia color-interpolation-filters="linearRGB"><feColorMatrix type=matrix values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+<filter id=cvd-tritanopia color-interpolation-filters="linearRGB"><feColorMatrix type=matrix values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+<filter id=cvd-achromatopsia color-interpolation-filters="linearRGB"><feColorMatrix type=matrix values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter>
+</defs>
+</svg>
+
+<nav aria-label="Page">
+<a href="index.html#work">← Portfolio</a>
+<a href="#tool">Try the auditor ↓</a>
+</nav>
+
+<header class=hero>
+<div>
+<small class=kicker>Accessibility tool / Case study</small>
+<h1>A11yLens.</h1>
+<p class=lead>Check a colour pair against WCAG contrast rules, see it on a real interface, and find out what happens when colour is the only cue.</p>
+<p>I built A11yLens in the browser with plain HTML, CSS and JavaScript. It checks contrast with the WCAG formula, suggests the nearest foreground that passes, simulates four types of colour-vision deficiency, and lets you feel the difference between a hidden and a visible keyboard focus ring.</p>
+<a href="#tool">Open the auditor ↓</a>
+</div>
+<div class=card aria-hidden=true>
+<small class=kicker>What it checks</small>
+<table>
+<tbody>
+<tr><th scope=row>Normal text · AA</th><td>4.5 : 1</td></tr>
+<tr><th scope=row>Normal text · AAA</th><td>7 : 1</td></tr>
+<tr><th scope=row>Large text · AA / AAA</th><td>3 : 1 / 4.5 : 1</td></tr>
+<tr><th scope=row>UI components &amp; focus · AA</th><td>3 : 1</td></tr>
+</tbody>
+</table>
+</div>
+</header>
+
+<main>
+<section class=tool id=tool aria-labelledby=tooltitle>
+<div class=toolhead>
+<div>
+<small class=kicker>Live tool / 01</small>
+<h2 id=tooltitle>Contrast calculator</h2>
+</div>
+<p>Pick two colours, or start from a preset. Results update as you type.</p>
+</div>
+
+<div class=grid2>
+<div class=card>
+<h3>Colours</h3>
+<div class=chips role=group aria-label="Colour presets">
+<button type=button class="btn ghost" data-fg="#264cf8" data-bg="#f8f8f4">Portfolio accent on paper</button>
+<button type=button class="btn ghost" data-fg="#a3a6ad" data-bg="#f8f8f4">Failing muted gray</button>
+<button type=button class="btn ghost" data-fg="#f8f8f4" data-bg="#131724">High-contrast dark</button>
+<button type=button class="btn ghost" data-fg="#0b3d91" data-bg="#ffffff">Banking blue on white</button>
+</div>
+
+<div class=colour>
+<input type=color id=fgPicker value="#a3a6ad" aria-label="Foreground colour picker">
+<div>
+<label for=fgHex>Foreground (text)</label>
+<input type=text id=fgHex value="#A3A6AD" spellcheck=false autocomplete=off maxlength=7 aria-describedby=fgErr>
+<p class=err id=fgErr></p>
+</div>
+</div>
+<div class=colour>
+<input type=color id=bgPicker value="#f8f8f4" aria-label="Background colour picker">
+<div>
+<label for=bgHex>Background</label>
+<input type=text id=bgHex value="#F8F8F4" spellcheck=false autocomplete=off maxlength=7 aria-describedby=bgErr>
+<p class=err id=bgErr></p>
+</div>
+</div>
+<div class=actions>
+<button type=button class="btn ghost" id=swap>Swap colours ⇄</button>
+</div>
+</div>
+
+<div class=card>
+<h3>Result</h3>
+<div class=ratio><output id=ratio aria-live=off>2.29 : 1</output><span>contrast ratio</span></div>
+<table>
+<caption class=lbl>WCAG 2.1 / 2.2 checks</caption>
+<thead><tr><th scope=col>Check</th><th scope=col>Needs</th><th scope=col>Result</th></tr></thead>
+<tbody id=checks></tbody>
+</table>
+<div class=actions>
+<button type=button class=btn id=fixAA>Auto-fix to AA (4.5 : 1)</button>
+<button type=button class="btn ghost" id=fixAAA>Auto-fix to AAA (7 : 1)</button>
+</div>
+<p class=status id=fixStatus role=status aria-live=polite>Try “Auto-fix” to find the nearest foreground shade that passes.</p>
+</div>
+</div>
+</section>
+
+<section class=tool aria-labelledby=prevtitle>
+<div class=toolhead>
+<div>
+<small class=kicker>Live tool / 02</small>
+<h2 id=prevtitle>Preview &amp; colour-vision simulation</h2>
+</div>
+<p>The preview uses the same colour pair as the calculator.</p>
+</div>
+<div class=grid2>
+<div>
+<div class=seg role=group aria-label="Colour-vision simulation">
+<button type=button class=btn data-cvd=none aria-pressed=true>Normal vision</button>
+<button type=button class=btn data-cvd=protanopia aria-pressed=false>Protanopia</button>
+<button type=button class=btn data-cvd=deuteranopia aria-pressed=false>Deuteranopia</button>
+<button type=button class=btn data-cvd=tritanopia aria-pressed=false>Tritanopia</button>
+<button type=button class=btn data-cvd=achromatopsia aria-pressed=false>Achromatopsia</button>
+</div>
+<p class=note id=cvdNote>Showing colours as seen with typical colour vision.</p>
+<div class=previewWrap style="margin-top:14px">
+<div class=preview id=preview style="--fg:#a3a6ad;--bg:#f8f8f4">
+<h4>Account settings</h4>
+<p>Body copy, buttons, a form field and status indicators all use the foreground colour on the background colour.</p>
+<div class=pvrow>
+<button type=button class=pvprimary>Save changes</button>
+<button type=button class=pvsecondary>Cancel</button>
+<span class=pillstat style="background:var(--fg);color:var(--bg)">● Draft</span>
+</div>
+<label for=pvEmail>Email address</label>
+<input type=email id=pvEmail placeholder="name@example.com" autocomplete=off>
+<div class=statuses>
+<div>
+<span class=lbl>Colour-only status</span>
+<span class=dots role=img aria-label="Three status dots: red, amber and green">
+<i class=cdot style="background:#d7263d"></i><i class=cdot style="background:#f2a900"></i><i class=cdot style="background:#2e9e4f"></i>
+</span>
+</div>
+<div>
+<span class=lbl>Colour + icon &amp; label</span>
+<span class=pillstat style="background:#d7263d;color:#fff">✕ Error</span>
+<span class=pillstat style="background:#f2a900;color:#1a1a1a">! Warning</span>
+<span class=pillstat style="background:#2e9e4f;color:#fff">✓ Success</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class=card>
+<h3>Why this matters</h3>
+<p>On the left, three dots carry meaning only through colour. Under a colour-vision simulation, red, amber and green can become hard to tell apart.</p>
+<p>On the right, each status also has a symbol and a word, so the meaning survives even when the colours look alike.</p>
+<p>The preview card is a demonstration. Its buttons and field are real controls, so you can Tab into it and check focus visibility too.</p>
+<div class=swatches><span class=sw id=swFg></span> Foreground <span class=sw id=swBg></span> Background</div>
+</div>
+</div>
+</section>
+
+<section class=tool aria-labelledby=labtitle>
+<div class=toolhead>
+<div>
+<small class=kicker>Live tool / 03</small>
+<h2 id=labtitle>Keyboard focus &amp; motion lab</h2>
+</div>
+<p>Click inside the box, then press Tab and Shift + Tab.</p>
+</div>
+<div class=grid2>
+<div class=card>
+<h3>Focus ring</h3>
+<div class=seg role=group aria-label="Focus style">
+<button type=button class=btn id=modeBroken aria-pressed=false>Broken (outline: none)</button>
+<button type=button class=btn id=modeOk aria-pressed=true>Accessible (visible ring)</button>
+</div>
+<div class="sandbox accessible" id=sandbox>
+<div class=controls>
+<button type=button id=sbButton>Save draft</button>
+<a class=fakelink href="#labtitle" id=sbLink>View guidelines</a>
+<label for=sbInput class=lbl style="position:absolute;left:-9999px">Search settings</label>
+<input type=text id=sbInput placeholder="Search settings" autocomplete=off>
+<button type=button class=switch id=sbToggle role=switch aria-checked=false><span class=track aria-hidden=true></span><span id=sbToggleText>Email alerts: off</span></button>
+</div>
+<p class=focusnow id=focusNow aria-live=polite>Focused: <b>nothing in the sandbox yet</b></p>
+</div>
+<p class="note labnote" id=modeNote>Accessible mode: each control shows a 3px orange ring with a 4px offset when it receives keyboard focus.</p>
+</div>
+<div class=card>
+<h3>What to try</h3>
+<ol class=steps>
+<li>Switch to <b>Broken</b> and Tab through the four controls. Focus still moves, but nothing shows where it is.</li>
+<li>Switch to <b>Accessible</b> and Tab again. The orange ring follows focus.</li>
+<li>Use the switch control with Space or Enter.</li>
+</ol>
+<p>If your system asks for reduced motion, this page turns off its transitions.</p>
+</div>
+</div>
+</section>
+
+<section class=case>
+<div>
+<small class=kicker>Case study / 01 · Context</small>
+<h2>Where the idea came from</h2>
+</div>
+<div>
+<p>I’m a Digital Accessibility Support Assistant at Carleton University (Fall 2026), where I adapt course materials for accessibility by correcting slide reading order, improving heading structure and splitting dense tables into smaller sections. I’m also studying Interactive Multimedia and Design (IMD).</p>
+<p>That work is about making content readable for everyone. A11yLens looks at the design side of the same problem: colour choices and focus states that decide whether an interface can be read and navigated.</p>
+<small>My role</small>
+<p>Design and development. A11yLens is a personal project.</p>
+</div>
+</section>
+
+<section class=case>
+<div>
+<small class=kicker>Case study / 02 · The problem</small>
+<h2>Failing contrast is easy to ship by accident</h2>
+</div>
+<div>
+<p>Low-contrast text often looks clean in a design file. Muted placeholder text, pale grey captions and light borders can fall below the 4.5 : 1 or 3 : 1 thresholds without anyone noticing.</p>
+<p>Focus rings get removed for the same reason. <code>outline: none</code> makes a control look tidier, but keyboard users lose track of where they are.</p>
+<p>Status shown only by colour is another common trap. A red or green dot is clear to many people, but not to someone with a colour-vision deficiency, and not in a monochrome printout.</p>
+</div>
+</section>
+
+<section class=case>
+<div>
+<small class=kicker>Case study / 03 · Decisions</small>
+<h2>Technical &amp; design decisions</h2>
+</div>
+<div>
+<h3>Using the WCAG luminance formula</h3>
+<p>Screens mix light in a non-linear way, so I first convert each sRGB channel to linear light. Then I weight the channels the way human vision does, with green counting most.</p>
+<div class=formula>linear(c) = c / 12.92,&nbsp; if c ≤ 0.04045<br>linear(c) = ((c + 0.055) / 1.055) ^ 2.4,&nbsp; otherwise<br><br>L = <b>0.2126</b> × R + <b>0.7152</b> × G + <b>0.0722</b> × B<br><br>ratio = (Lighter + 0.05) / (Darker + 0.05)</div>
+<h3>Auto-fix keeps the hue</h3>
+<p>When a pair fails, Auto-fix converts the foreground to HSL and changes only its lightness. The hue and saturation stay the same, so a blue button stays blue. It checks every lightness step in both directions and picks the passing shade closest to the original, trying darker and lighter against the current background.</p>
+<h3>Simulating colour vision with SVG filters</h3>
+<p>The simulations are inline SVG <code>&lt;feColorMatrix&gt;</code> filters, using the Machado, Oliveira and Fernandes (2009) matrices at full severity. Because the filter is part of the page, it works offline with no library, and it is applied only to the preview card.</p>
+<h3>Testing focus by using it</h3>
+<p>A checklist can say “focus is visible”, but the real test is tabbing through a page. The lab puts a broken and an accessible focus style side by side on the same four controls, and names the focused control in a live region.</p>
+</div>
+</section>
+
+<section class=case>
+<div>
+<small class=kicker>Case study / 04 · Limits</small>
+<h2>What A11yLens doesn’t do</h2>
+</div>
+<div>
+<p>It checks one colour pair at a time. It doesn’t scan a whole website, and it doesn’t replace testing with real assistive technology.</p>
+<p>Colour-vision filters are approximations of how colours may appear, not an exact match for any one person’s vision.</p>
+<p>If no foreground shade of the same hue can reach the target, for example AAA on some mid-tone backgrounds, Auto-fix says so instead of changing the colour.</p>
+<p>I haven’t run usability tests on A11yLens, so this page doesn’t report any.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>Rakesh Rathakrishnan</strong>
+<a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a>
+<a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+
+// Accepts "#abc", "abc", "#aabbcc" or "aabbcc". Returns "#AABBCC" or null.
+function normalizeHex(value) {
+  let h = value.trim().replace(/^#/, '');
+  if (/^[0-9a-f]{3}$/i.test(h)) h = h.split('').map(c => c + c).join('');
+  return /^[0-9a-f]{6}$/i.test(h) ? '#' + h.toUpperCase() : null;
+}
+const hexToRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const rgbToHex = rgb => '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+
+/* ---------- WCAG contrast math ---------- */
+// sRGB channel (0–255) to linear light.
+function linearize(channel) {
+  const c = channel / 255;
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+function luminance(hex) {
+  const [r, g, b] = hexToRgb(hex).map(linearize);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(hexA, hexB) {
+  const a = luminance(hexA), b = luminance(hexB);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+// Truncate to 2 decimals so 4.499 is never rounded up to a passing 4.50.
+const formatRatio = r => (Math.floor(r * 100) / 100).toFixed(2) + ' : 1';
+
+/* ---------- Colour conversion for Auto-fix ---------- */
+function rgbToHsl([r, g, b]) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h;
+  if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+  else if (max === g) h = (b - r) / d + 2;
+  else h = (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function hslToRgb([h, s, l]) {
+  if (s === 0) return [l * 255, l * 255, l * 255];
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+  const hue = t => {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  };
+  h /= 360;
+  return [hue(h + 1 / 3) * 255, hue(h) * 255, hue(h - 1 / 3) * 255];
+}
+
+// Finds the foreground with the same hue whose lightness is closest to the
+// original and that reaches the target ratio. Returns a hex or null.
+function nearestCompliant(fg, bg, target) {
+  const [h, s, l] = rgbToHsl(hexToRgb(fg));
+  let best = null;
+  for (let step = 0; step <= 1000; step++) {
+    const candidateL = step / 1000;
+    const hex = rgbToHex(hslToRgb([h, s, candidateL]));
+    if (contrast(hex, bg) >= target) {
+      const distance = Math.abs(candidateL - l);
+      if (!best || distance < best.distance) best = { hex, distance };
+    }
+  }
+  return best && best.hex;
+}
+
+/* ---------- State ---------- */
+const state = { fg: '#A3A6AD', bg: '#F8F8F4' };
+
+const CHECKS = [
+  ['Normal text', 'AA', 4.5],
+  ['Normal text', 'AAA', 7],
+  ['Large text', 'AA', 3],
+  ['Large text', 'AAA', 4.5],
+  ['UI components & focus borders', 'AA', 3],
+];
+
+function renderChecks(ratio) {
+  $('checks').innerHTML = CHECKS.map(([name, level, min]) => {
+    const pass = ratio >= min;
+    return '<tr><th scope=row>' + name + '</th><td>' + level + ' · ' + min.toFixed(1) + ' : 1</td>' +
+      '<td><span class="badge ' + (pass ? 'pass' : 'fail') + '">' + (pass ? '✓ Pass' : '✕ Fail') +
+      '<span style="position:absolute;left:-9999px"> for ' + name + ' ' + level + '</span></span></td></tr>';
+  }).join('');
+}
+
+function render() {
+  const ratio = contrast(state.fg, state.bg);
+  $('ratio').textContent = formatRatio(ratio);
+  renderChecks(ratio);
+  $('preview').style.setProperty('--fg', state.fg);
+  $('preview').style.setProperty('--bg', state.bg);
+  $('swFg').style.background = state.fg;
+  $('swBg').style.background = state.bg;
+}
+
+// Updates one colour from a text field, validating the hex value.
+function onHexInput(which) {
+  const input = $(which + 'Hex'), err = $(which + 'Err');
+  const hex = normalizeHex(input.value);
+  if (!hex) {
+    input.setAttribute('aria-invalid', 'true');
+    err.textContent = 'Enter a hex colour like #264CF8 or #24F.';
+    return;
+  }
+  input.removeAttribute('aria-invalid');
+  err.textContent = '';
+  state[which] = hex;
+  $(which + 'Picker').value = hex;
+  render();
+}
+
+function setPair(fg, bg) {
+  state.fg = fg; state.bg = bg;
+  for (const which of ['fg', 'bg']) {
+    $(which + 'Hex').value = state[which];
+    $(which + 'Picker').value = state[which];
+    $(which + 'Hex').removeAttribute('aria-invalid');
+    $(which + 'Err').textContent = '';
+  }
+  render();
+}
+
+/* ---------- Calculator events ---------- */
+$('fgHex').addEventListener('input', () => onHexInput('fg'));
+$('bgHex').addEventListener('input', () => onHexInput('bg'));
+$('fgPicker').addEventListener('input', e => setPair(e.target.value.toUpperCase(), state.bg));
+$('bgPicker').addEventListener('input', e => setPair(state.fg, e.target.value.toUpperCase()));
+
+document.querySelectorAll('.chips button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setPair(btn.dataset.fg.toUpperCase(), btn.dataset.bg.toUpperCase());
+    $('fixStatus').textContent = 'Loaded preset “' + btn.textContent + '”: ' + formatRatio(contrast(state.fg, state.bg)) + '.';
+  });
+});
+
+$('swap').addEventListener('click', () => {
+  setPair(state.bg, state.fg);
+  $('fixStatus').textContent = 'Swapped colours. Contrast is ' + formatRatio(contrast(state.fg, state.bg)) + '.';
+});
+
+function autoFix(target, level) {
+  const before = contrast(state.fg, state.bg);
+  if (before >= target) {
+    $('fixStatus').textContent = 'Already passes ' + level + ': ' + formatRatio(before) + ' meets ' + target.toFixed(1) + ' : 1.';
+    return;
+  }
+  const fixed = nearestCompliant(state.fg, state.bg, target);
+  if (!fixed) {
+    $('fixStatus').textContent = 'No shade of this hue reaches ' + level + ' (' + target.toFixed(1) + ' : 1) on this background. Try changing the background.';
+    return;
+  }
+  const old = state.fg;
+  setPair(fixed, state.bg);
+  $('fixStatus').textContent = 'Foreground changed from ' + old + ' to ' + fixed + ' to reach ' + level + '. Contrast went from ' +
+    formatRatio(before) + ' to ' + formatRatio(contrast(state.fg, state.bg)) + '. Hue and saturation are unchanged.';
+}
+$('fixAA').addEventListener('click', () => autoFix(4.5, 'AA'));
+$('fixAAA').addEventListener('click', () => autoFix(7, 'AAA'));
+
+/* ---------- Colour-vision simulation ---------- */
+const CVD_NOTES = {
+  none: 'Showing colours as seen with typical colour vision.',
+  protanopia: 'Protanopia simulation: reduced sensitivity to red light.',
+  deuteranopia: 'Deuteranopia simulation: reduced sensitivity to green light.',
+  tritanopia: 'Tritanopia simulation: reduced sensitivity to blue light.',
+  achromatopsia: 'Achromatopsia simulation: no colour vision, only lightness.',
+};
+document.querySelectorAll('.seg [data-cvd]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.seg [data-cvd]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const type = btn.dataset.cvd;
+    $('preview').style.filter = type === 'none' ? 'none' : 'url(#cvd-' + type + ')';
+    $('cvdNote').textContent = CVD_NOTES[type];
+  });
+});
+
+/* ---------- Focus & motion lab ---------- */
+const sandbox = $('sandbox');
+const NAMES = { sbButton: 'Save draft button', sbLink: 'View guidelines link', sbInput: 'Search settings input', sbToggle: 'Email alerts switch' };
+
+function setMode(accessible) {
+  sandbox.classList.toggle('accessible', accessible);
+  sandbox.classList.toggle('broken', !accessible);
+  $('modeOk').setAttribute('aria-pressed', String(accessible));
+  $('modeBroken').setAttribute('aria-pressed', String(!accessible));
+  $('modeNote').textContent = accessible
+    ? 'Accessible mode: each control shows a 3px orange ring with a 4px offset when it receives keyboard focus.'
+    : 'Broken mode: outline: none removes the focus ring, so keyboard users cannot see which control is focused.';
+}
+$('modeBroken').addEventListener('click', () => setMode(false));
+$('modeOk').addEventListener('click', () => setMode(true));
+
+sandbox.addEventListener('focusin', e => {
+  $('focusNow').innerHTML = 'Focused: <b></b>';
+  $('focusNow').querySelector('b').textContent = NAMES[e.target.id] || e.target.tagName.toLowerCase();
+});
+sandbox.addEventListener('focusout', () => {
+  setTimeout(() => {
+    if (!sandbox.contains(document.activeElement)) $('focusNow').innerHTML = 'Focused: <b>nothing in the sandbox yet</b>';
+  }, 0);
+});
+
+$('sbToggle').addEventListener('click', () => {
+  const on = $('sbToggle').getAttribute('aria-checked') !== 'true';
+  $('sbToggle').setAttribute('aria-checked', String(on));
+  $('sbToggleText').textContent = 'Email alerts: ' + (on ? 'on' : 'off');
+});
+
+render();
+</script>
+</html>
