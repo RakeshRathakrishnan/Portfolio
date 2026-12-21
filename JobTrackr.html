@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang=en id=top>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<link rel=icon href="data:,">
+<title>JobTrackr — Application tracker &amp; case study · Rakesh Rathakrishnan</title>
+<meta name="description" content="JobTrackr by Rakesh Rathakrishnan: a live browser-based job application tracker with board and table views, deadline badges, CSV export, a saved applicant profile and an autofill helper demo.">
+<style>
+
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5%;max-width:1270px;background:#f8f8f4;color:#15191c;font:17px/1.55 Arial,sans-serif}
+nav,footer{border-bottom:1px solid #c3c9c7;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer{border-bottom:0;border-top:1px solid #c3c9c7}
+a{color:#2245d9;text-underline-offset:4px}
+small,label,.lbl{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.04;margin:18px 0}
+h1{font-size:clamp(52px,7.5vw,99px);letter-spacing:-.065em}
+h2{font-size:clamp(34px,4vw,55px)}
+h3{font-size:25px}
+p{color:#454e54;max-width:58ch}
+.lead{font-size:23px;line-height:1.35;color:#2b3238}
+.kicker{color:#2245d9}
+.hero,.case{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;padding:68px 0;border-bottom:1px solid #c3c9c7}
+.hero{align-items:start}
+.block{padding:64px 0;border-bottom:1px solid #c3c9c7}
+.toolhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.toolhead p{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.card{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
+.card h3{margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
+.tags li{border:1px solid #c3c9c7;border-radius:30px;padding:4px 13px;font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#3d434a;background:#fff}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 0;border-bottom:1px solid #c3c9c7;padding:26px 0}
+.meta div{padding:0 22px;border-left:1px solid #c3c9c7}
+.meta div:first-child{padding-left:0;border-left:0}
+.meta dt{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#2245d9}
+.meta dd{margin:6px 0 0;color:#2b3238}
+button{font:inherit;cursor:pointer}
+.btn{border-radius:40px;padding:11px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:500 15px Arial;display:inline-block;text-decoration:none}
+.btn:hover{background:#254bf5;border-color:#254bf5;text-decoration:none}
+.btn[aria-pressed=true]{background:#18191b;color:#fff;border-color:#18191b}
+.btn[aria-pressed=false]{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
+.btn[aria-pressed=false]:hover{background:#dfe3f5;border-color:#dfe3f5}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.seg button{font-size:14px;padding:9px 15px}
+.herofig{margin:0}
+.herofig video{display:block;width:100%;border-radius:18px;background:#000}
+figure{margin:0}
+figcaption,.note{font:13px/1.6 monospace;color:#4b4e57;margin-top:12px}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.media img{display:block;width:100%;height:auto;border-radius:16px;background:#ebece7}
+.media .wide{grid-column:1/-1}
+.media .wide video{display:block;width:100%;border-radius:18px;background:#000}
+
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#eef0ee;padding:1px 5px;border-radius:5px}
+.formula{background:#131724;color:#e8ecff;border-radius:16px;padding:20px 22px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:18px 0}
+.formula b{color:#91abff;font-weight:normal}
+ol.steps,ul.steps{padding-left:20px;color:#454e54;max-width:58ch}
+ol.steps li,ul.steps li{margin:8px 0}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.next a{display:block;background:#fff;border:1px solid #dcdedb;border-radius:18px;padding:22px;text-decoration:none;color:#15191c}
+.next a:hover{border-color:#2245d9}
+.next small{color:#2245d9}
+.next b{display:block;font-size:24px;letter-spacing:-.04em;margin-top:6px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){
+.hero,.case,.grid2,.sim,.media{grid-template-columns:1fr;gap:24px}
+.hero,.case{padding:38px 0}.block{padding:40px 0}.lead{font-size:20px}
+.meta{grid-template-columns:1fr;gap:16px}.meta div{padding:0;border-left:0}
+.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}
+.flow{gap:22px}
+.takeaways,.next{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stats div{padding:10px}
+}
+
+/* Flag Rush additions */
+.media.four{grid-template-columns:repeat(4,1fr);align-items:start}
+.media.four .tall img{aspect-ratio:4/5;object-fit:cover}
+.media.four .wide img{width:100%}
+.code{background:#131724;color:#e8ecff;border-radius:16px;padding:18px 20px;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:14px 0}
+.code b{color:#91abff;font-weight:normal}
+.code i{color:#8f99bf;font-style:normal}
+.consts{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.consts th,.consts td{text-align:left;padding:10px 6px;border-top:1px solid #e1e3e0;vertical-align:top}
+.consts td:nth-child(2){font:14px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.serial{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
+.serial li{font:14px ui-monospace,Menlo,Consolas,monospace;background:#131724;color:#e8ecff;border-radius:8px;padding:5px 10px}
+.legend i.dash{height:0;border-top:2px dashed #c9d0ea;background:none!important}
+.legend i.dot2{height:0;border-top:2px dotted #ff9d92;background:none!important}
+.pad small .pin{display:block;font:11px monospace;opacity:.8}
+@media(max-width:860px){.media.four{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.media.four{grid-template-columns:1fr}}
+
+/* JobTrackr additions */
+.hero{grid-template-columns:1.1fr .9fr}
+.herocard{background:#ffdbb9;border-radius:20px;padding:clamp(18px,2.6vw,30px)}
+.herocard .mini{background:#fff;border-radius:16px;padding:18px;box-shadow:0 18px 34px #132b431c}
+.herocard .mini strong{font-size:20px;letter-spacing:-1px}
+.mini .mrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #8884;font-size:14px}
+.mini .mrow:first-of-type{margin-top:10px}
+.mini .mrow b{font-weight:bold}
+.app{background:#fff;border:1px solid #dcdedb;border-radius:22px;padding:clamp(14px,2.2vw,28px);box-shadow:0 12px 30px #07131a0d}
+.samplebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff6e6;border:1px solid #f1d7a8;margin-bottom:20px}
+.samplebar p{margin:0;font-size:14px;color:#4a3a1a;max-width:none}
+.sampletag{background:#18191b;color:#fff;border-radius:30px;padding:3px 11px;font:bold 12px monospace;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.summary div{background:#131724;color:#e8ecff;border-radius:16px;padding:14px 16px}
+.summary small{color:#aeb8dc;display:block}
+.summary b{display:block;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.05em;line-height:1.15}
+.summary .warn b{color:#ffc27a}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.search label{display:block;margin-bottom:6px}
+input[type=search],input[type=text],input[type=url],input[type=date],select,textarea{width:100%;padding:11px 14px;border:1px solid #b9bebc;border-radius:10px;font:16px Arial,sans-serif;background:#f8f9fb;color:#15191c}
+textarea{min-height:90px;resize:vertical}
+.viewtoggle{display:flex;gap:8px}
+.viewtoggle button{font-size:14px;padding:9px 15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.filters button{font-size:14px;padding:8px 14px}
+.filters button span{opacity:.75;margin-left:4px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0 18px}
+.toolbar .left,.toolbar .right{display:flex;flex-wrap:wrap;gap:8px}
+.btn.ghost{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
+.btn.ghost:hover{background:#dfe3f5;border-color:#dfe3f5}
+.btn.danger{background:#fff;color:#8f1d13;border-color:#e3b4ae}
+.btn.danger:hover{background:#fbe1de;border-color:#e3b4ae}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:hover{background:#eceef7;border-color:#d6daea}
+/* board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:#f3f4f0;border:1px solid #e1e3e0;border-radius:16px;padding:12px;min-height:140px}
+.col h3{font-size:16px;letter-spacing:-.01em;margin:2px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.col h3 span{font:bold 12px monospace;background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:1px 8px}
+.col[data-status=Interview]{background:#eef1fb}
+.col[data-status=Offer]{background:#e8f5ec}
+.job{background:#fff;border:1px solid #dcdedb;border-radius:12px;padding:12px;margin-bottom:10px}
+.job h4{margin:0;font-size:16px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.job .role{font-size:14px;color:#2b3238;margin:2px 0;overflow-wrap:anywhere}
+.job .loc{font-size:13px;color:#4b4e57;margin:0 0 8px}
+.job .notes{font-size:13px;color:#454e54;margin:8px 0 0;overflow-wrap:anywhere}
+.job .meta2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:2px 9px;font:bold 12px Arial;white-space:nowrap}
+.u-overdue{background:#fbe1de;color:#8f1d13}
+.u-soon{background:#fdeccf;color:#6b3e00}
+.u-upcoming{background:#e3e9fb;color:#1d338f}
+.u-none{background:#eceeec;color:#3d434a}
+.u-closed{background:#eceeec;color:#3d434a}
+.jobbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.move{border-radius:30px;border:1px solid #c3c9c7;background:#fff;color:#15191c;font:500 13px Arial;padding:5px 9px}
+.move:hover:not(:disabled){border-color:#2245d9;color:#2245d9}
+.move:disabled{opacity:.35;cursor:not-allowed}
+.linkish{background:none;border:none;color:#2245d9;text-decoration:underline;text-underline-offset:3px;font:500 13px Arial;padding:5px 4px}
+.empty{font-size:13px;color:#5a5e66;margin:6px 0;font-style:italic}
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid #e1e3e0;border-radius:14px}
+table.jobs{width:100%;border-collapse:collapse;font-size:15px;margin:0}
+table.jobs th,table.jobs td{text-align:left;padding:11px 12px;border-top:1px solid #e8eae7;vertical-align:top}
+table.jobs thead th{border-top:0;background:#f3f4f0;font:bold 11px monospace;letter-spacing:.07em;text-transform:uppercase;color:#3d434a;white-space:nowrap}
+table.jobs th button{background:none;border:none;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
+table.jobs td.nowrap{white-space:nowrap}
+.pillstat{display:inline-block;border-radius:30px;padding:2px 10px;font:bold 12px Arial;background:#eceef7;color:#1c1f2b;white-space:nowrap}
+.pillstat[data-s=Interview]{background:#dfe5fb;color:#1d338f}
+.pillstat[data-s=Offer]{background:#d9f2e3;color:#0f5a33}
+.pillstat[data-s=Closed]{background:#eceeec;color:#3d434a}
+.pillstat[data-s=Saved]{background:#fff1dc;color:#6b3e00}
+.status{margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef1fb;color:#1d2547;font-size:15px;min-height:1.5em;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.status button{border-radius:30px;border:2px solid #1d2547;background:#fff;color:#1d2547;font:bold 13px Arial;padding:4px 12px}
+.results{font:13px/1.6 monospace;color:#4b4e57;margin:0}
+/* dialog */
+dialog{border:none;border-radius:20px;padding:0;width:min(620px,calc(100vw - 28px));max-height:calc(100vh - 28px);box-shadow:0 30px 60px #07131a40;color:#15191c}
+dialog::backdrop{background:#0d101b99}
+dialog form{padding:clamp(18px,3vw,30px)}
+dialog h3{margin-top:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.field{margin-top:14px}
+.field label{display:block;margin-bottom:6px}
+.field.full{grid-column:1/-1}
+.req{color:#8f1d13}
+.err{color:#b42318;font-size:14px;margin:4px 0 0;min-height:1.2em}
+input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
+.dlgactions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:20px}
+.dlgactions .r{display:flex;gap:8px;margin-left:auto}
+.confirm{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fbe1de;color:#5e140d}
+.confirm p{color:#5e140d;margin:0 0 10px}
+.confirm div{display:flex;gap:8px;flex-wrap:wrap}
+.flow4{grid-template-columns:repeat(4,1fr)}
+.next4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr}
+.summary{grid-template-columns:repeat(2,1fr)}
+.controls{grid-template-columns:1fr}
+.board{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow4,.next4{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+.board{grid-template-columns:1fr}
+.formgrid{grid-template-columns:1fr}
+.summary b{font-size:30px}
+}
+
+
+/* JobTrackr profile, form & helper widget */
+.profilegrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
+.formgrid3{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.savedlist{list-style:none;padding:0;margin:10px 0 0}
+.savedlist li{border-top:1px solid #e1e3e0;padding:12px 0}
+.savedlist b{display:block}
+.savedlist span{color:#454e54;font-size:15px}
+.chipsro{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0 0}
+.chipsro li{background:#eceef7;border-radius:30px;padding:3px 11px;font-size:13px;color:#1c1f2b}
+.appform{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
+.appform .formhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e1e3e0;padding-bottom:14px;margin-bottom:6px}
+.autofilled{background:#e8f5ec!important;border-color:#7cc49a!important;transition:background .4s}
+.helper{position:fixed;right:18px;bottom:18px;z-index:50;font-size:15px}
+.helper .launcher{border-radius:40px;padding:12px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:bold 15px Arial;box-shadow:0 12px 28px #07131a40;display:inline-flex;gap:8px;align-items:center}
+.helper .launcher:hover{background:#254bf5;border-color:#254bf5}
+.helper [hidden]{display:none!important}
+.helperpanel{width:min(380px,calc(100vw - 24px));max-height:min(78vh,720px);overflow:auto;background:#fff;border:1px solid #c3c9c7;border-radius:20px;box-shadow:0 24px 50px #07131a45;padding:18px}
+.helperpanel header,.helperpanel .hhead{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:0;margin:0 0 6px}
+.helperpanel h2{font-size:22px;margin:0}
+.helperpanel h3{font-size:17px;letter-spacing:-.01em;margin:16px 0 6px}
+.helperpanel p{font-size:14px}
+.helperpanel .field{margin-top:10px}
+.helperpanel textarea{min-height:130px;font-size:14px}
+.helperpanel .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.extbadge{display:inline-block;background:#eef1fb;color:#1d338f;border-radius:30px;padding:2px 9px;font:bold 11px monospace;letter-spacing:.06em;text-transform:uppercase}
+.iconbtn{border-radius:50%;width:36px;height:36px;border:1px solid #c3c9c7;background:#fff;font-size:18px;line-height:1}
+.hstatus{margin-top:10px;padding:8px 10px;border-radius:10px;background:#eef1fb;color:#1d2547;font-size:13px;min-height:1.4em}
+.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.arch div{background:#fff;border:1px solid #dcdedb;border-radius:16px;padding:18px}
+.arch b{display:block;font-size:18px;margin-bottom:6px}
+.arch p{font-size:15px}
+@media(max-width:860px){.profilegrid,.arch{grid-template-columns:1fr}.helper{right:12px;bottom:12px}}
+@media(max-width:560px){.formgrid3{grid-template-columns:1fr}.helperpanel{max-height:70vh}}
+</style>
+
+<a class=vh href="#main">Skip to content</a>
+<nav aria-label="Page">
+<a href="index.html#work">← Portfolio</a>
+<a href="#app">Try the live app ↓</a>
+</nav>
+
+<header class=hero>
+<div>
+<small class=kicker>Web application / Case study</small>
+<h1>JobTrackr.</h1>
+<p class=lead>A workspace for tracking job applications, interviews and follow-ups in one place.</p>
+<p>JobTrackr keeps every application, its status and its deadline together, so the next thing that needs attention is easy to find. This page is a working browser version of JobTrackr, built with plain HTML, CSS and JavaScript so it runs on this portfolio. It adds a board view, deadline badges, CSV export, a saved applicant profile and a helper panel that fills in a sample application form.</p>
+<ul class=tags aria-label="Project tags">
+<li>React</li><li>JavaScript</li><li>REST APIs</li><li>Application management</li>
+</ul>
+<p style="margin-top:24px"><a href="#app">Open the live app ↓</a></p>
+</div>
+<div class=herocard aria-hidden=true>
+<div class=mini>
+<strong>JobTrackr</strong>
+<div class=mrow><span>Sample Studio · UI Design Intern</span><b>Applied</b></div>
+<div class=mrow><span>Example Labs · Front-End Intern</span><b>Interview</b></div>
+<div class=mrow><span>Demo Works · Web Developer</span><b>Applied</b></div>
+</div>
+</div>
+</header>
+
+<dl class=meta aria-label="Project details">
+<div><dt>Role</dt><dd>Designed and built a responsive React interface for tracking applications, interviews and follow-ups</dd></div>
+<div><dt>Stack</dt><dd>React · JavaScript · REST APIs. This page recreates it in HTML, CSS and JavaScript</dd></div>
+<div><dt>Focus</dt><dd>Search, status filters and keeping application records separate from the selected view</dd></div>
+</dl>
+
+<main id=main>
+<section class=block id=app aria-labelledby=appTitle>
+<div class=toolhead>
+<div><small class=kicker>Live app / 01</small><h2 id=appTitle>Application tracker</h2></div>
+<p>Add, edit, move and filter applications. Changes stay in this browser.</p>
+</div>
+
+<div class=app>
+<div class=samplebar>
+<span class=sampletag>Sample data</span>
+<p>Preloaded with sample internship applications. The companies are fictional. Add, edit, or clear entries anytime; changes save in your browser via localStorage.</p>
+</div>
+
+<div class=summary aria-label="Summary">
+<div><small>Total tracked</small><b id=sumTotal>0</b></div>
+<div><small>Active applications</small><b id=sumActive>0</b></div>
+<div class=warn><small>Due within 7 days</small><b id=sumDue>0</b></div>
+<div><small>Interview stage</small><b id=sumInterview>0</b></div>
+</div>
+
+<div class=controls>
+<div class=search>
+<label for=search>Search applications</label>
+<input type=search id=search placeholder="Company, role, location or notes" autocomplete=off>
+</div>
+<div class=viewtoggle role=group aria-label="View">
+<button type=button class=btn id=viewBoard aria-pressed=true>Board view</button>
+<button type=button class=btn id=viewTable aria-pressed=false>Table view</button>
+</div>
+</div>
+
+<div class=filters role=group aria-label="Filter by status" id=filters></div>
+
+<div class=toolbar>
+<p class=results id=results></p>
+<div class=right>
+<button type=button class=btn id=addBtn>+ Add application</button>
+<button type=button class="btn ghost" id=exportBtn>Export CSV</button>
+<button type=button class="btn ghost" id=resetBtn>Reset sample data</button>
+</div>
+</div>
+
+<div id=boardWrap>
+<div class=board id=board aria-label="Applications by status"></div>
+</div>
+
+<div id=tableWrap hidden>
+<div class=tablewrap>
+<table class=jobs>
+<caption class=vh>Applications in table view</caption>
+<thead><tr>
+<th scope=col><button type=button id=sortCompany>Company <span id=sortCompanyIcon aria-hidden=true></span></button></th>
+<th scope=col>Role</th>
+<th scope=col>Location</th>
+<th scope=col>Status</th>
+<th scope=col><button type=button id=sortDeadline>Deadline <span id=sortDeadlineIcon aria-hidden=true>↑</span></button></th>
+<th scope=col>Urgency</th>
+<th scope=col>Actions</th>
+</tr></thead>
+<tbody id=tbody></tbody>
+</table>
+</div>
+</div>
+
+<p class=status id=liveStatus role=status aria-live=polite><span id=liveText>Sample data loaded.</span></p>
+</div>
+</section>
+
+<section class=block id=profile aria-labelledby=profileTitle>
+<div class=toolhead>
+<div><small class=kicker>Live app / 02</small><h2 id=profileTitle>Saved applicant profile</h2></div>
+<p>Your knowledge base for applications, stored in this browser.</p>
+</div>
+<div class=samplebar>
+<span class=sampletag>Sample profile</span>
+<p>Preloaded with sample details that use example.com links. It is not Rakesh’s personal contact information. Edit and save your own details anytime.</p>
+</div>
+<div class=profilegrid>
+<form class=card id=profileForm novalidate>
+<h3>Contact &amp; links</h3>
+<div class=formgrid3>
+<div class=field><label for=pName>Full name</label><input type=text id=pName name=name autocomplete=off></div>
+<div class=field><label for=pEmail>Email</label><input type=text id=pEmail name=email inputmode=email autocomplete=off></div>
+<div class=field><label for=pLocation>Location</label><input type=text id=pLocation name=location autocomplete=off></div>
+<div class=field><label for=pSchool>School / program</label><input type=text id=pSchool name=school autocomplete=off></div>
+<div class=field><label for=pGrad>Expected graduation</label><input type=text id=pGrad name=grad autocomplete=off></div>
+<div class=field><label for=pPortfolio>Portfolio URL</label><input type=url id=pPortfolio name=portfolio autocomplete=off></div>
+<div class=field><label for=pGithub>GitHub URL</label><input type=url id=pGithub name=github autocomplete=off></div>
+<div class=field><label for=pLinkedin>LinkedIn URL</label><input type=url id=pLinkedin name=linkedin autocomplete=off></div>
+<div class=field full><label for=pSkills>Skills (separate with commas)</label><input type=text id=pSkills name=skills autocomplete=off></div>
+</div>
+<h3 style="margin-top:24px">Project notes</h3>
+<p style="font-size:15px">Short notes the answer helper can draw from. Pick a focus area for each one.</p>
+<div id=projectNotes></div>
+<div class=actions>
+<button type=button class="btn ghost small" id=addProject>+ Add project note</button>
+</div>
+<div class=actions>
+<button type=submit class=btn>Save profile</button>
+<button type=button class="btn ghost" id=resetProfile>Reset sample profile</button>
+</div>
+<p class=status id=profileStatus role=status aria-live=polite><span>Profile changes are saved only when you press “Save profile”.</span></p>
+</form>
+<div class=card>
+<h3>Saved knowledge base</h3>
+<p style="font-size:15px">This is what autofill and the answer helper read.</p>
+<dl class=savedlist id=profileSummary style="margin:0"></dl>
+</div>
+</div>
+</section>
+
+<section class=block id=apply aria-labelledby=applyTitle>
+<div class=toolhead>
+<div><small class=kicker>Live app / 03</small><h2 id=applyTitle>Sample application form</h2></div>
+<p>A practice form for trying autofill. Nothing is submitted anywhere.</p>
+</div>
+<form class=appform id=applyForm novalidate>
+<div class=formhead>
+<div><span class=sampletag>Demo form</span> <strong style="margin-left:6px">Sample Studio · UI Design Intern (sample posting)</strong></div>
+<div class=actions style="margin:0">
+<button type=button class=btn id=autofillBtn>Autofill from profile</button>
+<button type=button class="btn ghost" id=clearFormBtn>Clear form</button>
+</div>
+</div>
+<div class=formgrid3>
+<div class=field><label for=fName>Full name</label><input type=text id=fName autocomplete=off></div>
+<div class=field><label for=fEmail>Email</label><input type=text id=fEmail autocomplete=off></div>
+<div class=field><label for=fLocation>Location</label><input type=text id=fLocation autocomplete=off></div>
+<div class=field><label for=fSchool>School / program</label><input type=text id=fSchool autocomplete=off></div>
+<div class=field><label for=fPortfolio>Portfolio URL</label><input type=url id=fPortfolio autocomplete=off></div>
+<div class=field><label for=fGithub>GitHub URL</label><input type=url id=fGithub autocomplete=off></div>
+<div class=field full><label for=fProblem>Tell us about a technical problem you solved</label><textarea id=fProblem></textarea></div>
+<div class=field full><label for=fWhy>Why are you interested in this role?</label><textarea id=fWhy></textarea></div>
+</div>
+<div class=actions>
+<button type=submit class="btn ghost">Check form (demo)</button>
+</div>
+<p class=status id=formStatus role=status aria-live=polite><span>Use “Autofill from profile”, or open the JobTrackr Helper in the bottom-right corner.</span></p>
+</form>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 01 · The problem</small><h2>Applications spread across too many places</h2></div>
+<div>
+<p>Internship applications pile up quickly. One role is saved in a bookmark, another is written in a spreadsheet, and a follow-up date lives in an email thread.</p>
+<p>When the details are scattered, deadlines are easy to miss and it is hard to answer a simple question: which applications need attention this week?</p>
+<p>JobTrackr puts each application in one record with its company, role, status, deadline and notes, then lets the user search and filter that list.</p>
+</div>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 02 · Product &amp; UX decisions</small><h2>One list, several ways to look at it</h2></div>
+<div>
+<h3>One source of truth</h3>
+<p>The board, the table, the summary counts and the CSV export all read from the same list of applications. Changing a status in one view updates every other view and the counts, so they can’t disagree.</p>
+<p>This follows the decision described on the homepage: keeping the application records separate from the selected filter, so switching views never changes the underlying list.</p>
+<h3>Moving stages without dragging</h3>
+<p>Drag-and-drop boards are awkward with a keyboard and fiddly on a phone. Every board card has “Previous” and “Next” buttons that move it one stage, and the table has the same controls.</p>
+<h3>Deadlines in plain words</h3>
+<p>Deadline badges say “Overdue”, “Due soon”, “Upcoming” or “No deadline” and show the date. The meaning doesn’t depend on colour alone, which ties back to the accessibility work in A11yLens.</p>
+</div>
+</section>
+
+<section class=block aria-labelledby=archTitle>
+<div class=toolhead>
+<div><small class=kicker>Case study / 03 · Architecture &amp; data flow</small><h2 id=archTitle>How the data moves</h2></div>
+</div>
+<ol class="flow flow4" aria-label="Data flow">
+<li><b>Application records</b><span>Each application is an object with an id, company, role, location, status, deadline, link and notes.</span></li>
+<li><b>Filters &amp; sorting</b><span>Search text, the status filter and the table sort choose which records to show, without changing the records.</span></li>
+<li><b>Views</b><span>The board, table, summary counts and CSV export are all drawn from the filtered list.</span></li>
+<li><b>localStorage</b><span>Every change is saved in the browser under <code>jobtrackr_v1</code>, and the profile under <code>jobtrackr_profile_v1</code>.</span></li>
+</ol>
+<div class=grid2 style="margin-top:34px">
+<div>
+<h3>Mapping to a backend</h3>
+<p>The original JobTrackr is described on my résumé and homepage as a React interface with REST APIs. In that setup, the same records would live on a server: loading the list would be a read request, and adding, editing or deleting would send changes to the API.</p>
+<p>This portfolio version keeps the same record shape but stores it in the browser, so it works on a static site with no server.</p>
+</div>
+<div>
+<h3>Answer helper</h3>
+<p>The helper builds drafts from templates filled with the saved profile’s skills and project notes. It runs entirely in the page. It is not connected to an AI model or any online service, so it only uses what is saved in the profile.</p>
+</div>
+</div>
+
+<h3 style="margin-top:40px">Proposed Chrome extension companion (Manifest V3)</h3>
+<p>This is a design for a next step, not a built extension. The idea is to bring the saved profile and helper to real job boards such as Greenhouse and Workday.</p>
+<div class=arch>
+<div><b>Floating content-script widget</b><span></span><p>A content script would add the same helper panel to the job board page, so the applicant doesn’t have to switch tabs.</p></div>
+<div><b>Local profile store</b><span></span><p>The profile would be kept in <code>chrome.storage.local</code> instead of the page’s localStorage, so it is available on every job board.</p></div>
+<div><b>Form-field mapper</b><span></span><p>A mapper would match fields by their labels, names and autocomplete attributes, fill confident matches, and list anything it skipped for the applicant to check.</p></div>
+</div>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 04 · Next steps</small><h2>What I’d build next</h2></div>
+<div>
+<ul class=steps>
+<li><b>Accounts and sync.</b> Store applications on a backend so they sync across devices.</li>
+<li><b>Deadline reminders.</b> Calendar or email reminders before a deadline or follow-up.</li>
+<li><b>Résumé-version tagging.</b> Note which version of a résumé was sent with each application.</li>
+<li><b>Extension prototype.</b> Try the Manifest V3 companion on a sample Greenhouse-style form and measure how often fields are matched correctly.</li>
+</ul>
+<p>These are plans. I haven’t built them, and I haven’t run usability tests on JobTrackr, so this page doesn’t report any results.</p>
+</div>
+</section>
+
+<section class=block aria-labelledby=nextTitle>
+<small class=kicker>Keep exploring</small>
+<h2 id=nextTitle>More projects</h2>
+<nav class="next next4" aria-label="Other projects" style="border:0;padding:0;display:grid">
+<a href="index.html#work"><small>Back to</small><b>All selected work →</b></a>
+<a href="CardStock.html"><small>01 / Product case study</small><b>CardStock →</b></a>
+<a href="A11yLens.html"><small>02 / Accessibility tool</small><b>A11yLens →</b></a>
+<a href="FlagRush.html"><small>03 / Physical computing</small><b>Flag Rush →</b></a>
+</nav>
+</section>
+</main>
+
+<footer>
+<strong>Rakesh Rathakrishnan</strong>
+<a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a>
+<a href="#top">Back to top ↑</a>
+</footer>
+
+<dialog id=jobDialog aria-labelledby=dialogTitle>
+<form id=jobForm method=dialog novalidate>
+<h3 id=dialogTitle>Add application</h3>
+<div class=formgrid>
+<div class=field><label for=jCompany>Company <span class=req aria-hidden=true>*</span></label><input type=text id=jCompany required autocomplete=off aria-describedby=jCompanyErr><p class=err id=jCompanyErr></p></div>
+<div class=field><label for=jRole>Role <span class=req aria-hidden=true>*</span></label><input type=text id=jRole required autocomplete=off aria-describedby=jRoleErr><p class=err id=jRoleErr></p></div>
+<div class=field><label for=jLocation>Location</label><input type=text id=jLocation autocomplete=off></div>
+<div class=field><label for=jStatus>Status</label><select id=jStatus></select></div>
+<div class=field><label for=jDeadline>Deadline</label><input type=date id=jDeadline></div>
+<div class=field><label for=jUrl>Application URL</label><input type=url id=jUrl placeholder="https://" autocomplete=off aria-describedby=jUrlErr><p class=err id=jUrlErr></p></div>
+<div class="field full"><label for=jNotes>Notes</label><textarea id=jNotes></textarea></div>
+</div>
+<div class=confirm id=deleteConfirm hidden>
+<p id=deleteText>Delete this application?</p>
+<div><button type=button class="btn danger small" id=confirmDelete>Yes, delete</button><button type=button class="btn ghost small" id=cancelDelete>Keep it</button></div>
+</div>
+<div class=dlgactions>
+<button type=button class="btn danger" id=deleteBtn hidden>Delete</button>
+<div class=r>
+<button type=button class="btn ghost" id=cancelBtn>Cancel</button>
+<button type=submit class=btn id=saveBtn>Save</button>
+</div>
+</div>
+</form>
+</dialog>
+
+<div class=helper id=helper>
+<button type=button class=launcher id=helperOpen aria-expanded=false aria-controls=helperPanel>✦ JobTrackr Helper</button>
+<section class=helperpanel id=helperPanel role=dialog aria-labelledby=helperTitle hidden>
+<div class=hhead>
+<div><h2 id=helperTitle>JobTrackr Helper</h2><span class=extbadge>Extension-style demo</span></div>
+<button type=button class=iconbtn id=helperClose aria-label="Minimize JobTrackr Helper">–</button>
+</div>
+<p>Preview of the floating panel a browser extension could show on a job board. It only works on this page.</p>
+<h3>Autofill</h3>
+<button type=button class=btn id=helperAutofill>1-click autofill sample form</button>
+<h3>Answer articulation helper</h3>
+<p>Builds an editable draft from your saved profile. It uses templates, not an AI service.</p>
+<div class=field><label for=hPrompt>Question</label><select id=hPrompt><option value=problem>Tell us about a technical problem you solved</option><option value=why>Why are you interested in this role?</option></select></div>
+<div class=field><label for=hFocus>Focus area</label><select id=hFocus><option>Accessibility</option><option>Frontend UI</option><option>Hardware/Debugging</option><option>Full-Stack</option></select></div>
+<div class=row2><button type=button class="btn ghost small" id=hGenerate>Generate draft</button></div>
+<div class=field><label for=hDraft>Draft (editable)</label><textarea id=hDraft></textarea></div>
+<div class=row2>
+<button type=button class="btn small" id=hInsert>Insert into form</button>
+<button type=button class="btn ghost small" id=hCopy>Copy</button>
+</div>
+<p class=hstatus id=helperStatus role=status aria-live=polite></p>
+</section>
+</div>
+
+
+<script>
+/* ============================================================
+   JobTrackr — client-side application tracker, profile and helper.
+   Everything is stored in this browser with localStorage.
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+const JOBS_KEY = 'jobtrackr_v1';
+const PROFILE_KEY = 'jobtrackr_profile_v1';
+const STATUSES = ['Saved', 'Applied', 'Interview', 'Offer', 'Closed'];
+const DAY = 24 * 60 * 60 * 1000;
+
+/* ---------- Dates ---------- */
+// Today at midnight, local time.
+function today() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+
+// "YYYY-MM-DD" for a date that is offsetDays from today.
+function isoFromToday(offsetDays) {
+  const d = today();
+  d.setDate(d.getDate() + offsetDays);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function parseISO(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return null;
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function formatDate(s) {
+  const d = parseISO(s);
+  return d ? d.toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+}
+// Days from today until the deadline (negative = past).
+function daysUntil(s) {
+  const d = parseISO(s);
+  return d ? Math.round((d - today()) / DAY) : null;
+}
+
+// Urgency badge text + style, based on today's date.
+function urgency(job) {
+  if (job.status === 'Closed') return { key: 'closed', text: 'Closed' };
+  const n = daysUntil(job.deadline);
+  if (n === null) return { key: 'none', text: 'No deadline' };
+  const date = formatDate(job.deadline);
+  if (n < 0) return { key: 'overdue', text: 'Overdue · ' + date };
+  if (n === 0) return { key: 'soon', text: 'Due today · ' + date };
+  if (n <= 7) return { key: 'soon', text: 'Due soon · ' + n + (n === 1 ? ' day' : ' days') };
+  return { key: 'upcoming', text: 'Upcoming · ' + date };
+}
+
+/* ---------- Sample data ---------- */
+// Fictional companies, clearly sample entries.
+function sampleJobs() {
+  const rows = [
+    ['Sample Studio', 'UI Design Intern', 'Ottawa, ON', 'Applied', 3, 'Portfolio review requested'],
+    ['Example Labs', 'Front-End Intern', 'Remote', 'Interview', 5, 'Prepare project walkthrough'],
+    ['Demo Works', 'Web Developer Intern', 'Toronto, ON', 'Applied', 12, 'Follow up next week'],
+    ['Placeholder Co.', 'UX Design Intern', 'Ottawa, ON', 'Saved', 9, 'Tailor résumé before applying'],
+    ['Testbench Inc.', 'QA & Accessibility Intern', 'Remote', 'Interview', -2, 'Send thank-you note'],
+    ['Mockup Media', 'Interactive Media Intern', 'Montreal, QC', 'Offer', null, 'Compare start dates'],
+    ['Lorem Digital', 'Junior Front-End Developer', 'Toronto, ON', 'Closed', -20, 'Position filled']
+  ];
+  return rows.map((r, i) => ({
+    id: 'sample-' + (i + 1),
+    company: r[0], role: r[1], location: r[2], status: r[3],
+    deadline: r[4] === null ? '' : isoFromToday(r[4]),
+    url: '', notes: r[5], sample: true
+  }));
+}
+
+function sampleProfile() {
+  return {
+    name: 'Sample Applicant',
+    email: 'applicant@example.com',
+    location: 'Ottawa, ON',
+    school: 'Sample University · Interaction Design',
+    grad: 'December 2027',
+    portfolio: 'https://example.com/portfolio',
+    github: 'https://github.com/example',
+    linkedin: 'https://www.linkedin.com/in/example',
+    skills: ['React', 'JavaScript', 'HTML & CSS', 'Figma', 'Accessibility', 'Python'],
+    projects: [
+      { name: 'Sample project · Accessibility checker', focus: 'Accessibility', note: 'Built a contrast checker that explains WCAG results in plain language and suggests a passing colour.' },
+      { name: 'Sample project · Inventory interface', focus: 'Frontend UI', note: 'Designed a searchable list with filters so similar items are easy to tell apart on a phone.' },
+      { name: 'Sample project · Sensor controller', focus: 'Hardware/Debugging', note: 'Debugged noisy sensor readings by checking raw values and adding separate press and release thresholds.' },
+      { name: 'Sample project · Dashboard app', focus: 'Full-Stack', note: 'Connected a React interface to an API and showed live data as it changed.' }
+    ]
+  };
+}
+
+/* ---------- Storage ---------- */
+function load(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback();
+  } catch (e) {
+    return fallback();
+  }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (e) { return false; }
+}
+
+/* ---------- State ---------- */
+let jobs = load(JOBS_KEY, sampleJobs);
+let profile = load(PROFILE_KEY, sampleProfile);
+let query = '';
+let statusFilter = 'All';
+let view = 'board';
+let sortKey = 'deadline';
+let sortDir = 1;
+let editingId = null;
+let lastDeleted = null;   // { job, index } for Undo
+let idCounter = Date.now();
+
+function persistJobs() { save(JOBS_KEY, jobs); }
+
+/* ---------- Announcements ---------- */
+function announce(text, undo) {
+  clearTimeout(filterTimer);
+  $('liveText').textContent = text;
+  const old = $('undoBtn');
+  if (old) old.remove();
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'undoBtn'; b.textContent = 'Undo';
+    b.onclick = undoDelete;
+    $('liveStatus').appendChild(b);
+  }
+}
+
+/* ---------- Filtering & sorting ---------- */
+function visibleJobs() {
+  const q = query.trim().toLowerCase();
+  return jobs.filter(j => {
+    const statusOk = statusFilter === 'All' || j.status === statusFilter;
+    const text = [j.company, j.role, j.location, j.notes].join(' ').toLowerCase();
+    return statusOk && (!q || text.includes(q));
+  });
+}
+
+function sortedJobs(list) {
+  return [...list].sort((a, b) => {
+    if (sortKey === 'company') return sortDir * a.company.localeCompare(b.company);
+    // Deadline: entries without a deadline go last.
+    if (!a.deadline && !b.deadline) return 0;
+    if (!a.deadline) return 1;
+    if (!b.deadline) return -1;
+    return sortDir * a.deadline.localeCompare(b.deadline);
+  });
+}
+
+/* ---------- Rendering ---------- */
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderSummary() {
+  const active = jobs.filter(j => j.status !== 'Closed');
+  $('sumTotal').textContent = jobs.length;
+  $('sumActive').textContent = active.length;
+  $('sumDue').textContent = active.filter(j => { const n = daysUntil(j.deadline); return n !== null && n >= 0 && n <= 7; }).length;
+  $('sumInterview').textContent = jobs.filter(j => j.status === 'Interview').length;
+}
+
+function renderFilters() {
+  const counts = { All: jobs.length };
+  STATUSES.forEach(s => counts[s] = jobs.filter(j => j.status === s).length);
+  $('filters').innerHTML = ['All', ...STATUSES].map(s =>
+    '<button type="button" class="btn" data-status="' + s + '" aria-pressed="' + (s === statusFilter) + '">' + s + ' <span>' + counts[s] + '</span></button>'
+  ).join('');
+}
+
+function urgencyBadge(job) {
+  const u = urgency(job);
+  return '<span class="badge u-' + u.key + '">' + esc(u.text) + '</span>';
+}
+
+function moveButtons(job) {
+  const i = STATUSES.indexOf(job.status);
+  const name = esc(job.company + ', ' + job.role);
+  return '<button type="button" class=move data-move="-1" data-id="' + job.id + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Move ' + name + ' to previous stage">← Prev</button>' +
+         '<button type="button" class=move data-move="1" data-id="' + job.id + '"' + (i >= STATUSES.length - 1 ? ' disabled' : '') + ' aria-label="Move ' + name + ' to next stage">Next →</button>';
+}
+
+function renderBoard(list) {
+  const columns = statusFilter === 'All' ? STATUSES : [statusFilter];
+  $('board').style.gridTemplateColumns = '';
+  $('board').innerHTML = columns.map(s => {
+    const items = list.filter(j => j.status === s);
+    const cards = items.map(j =>
+      '<article class=job aria-label="' + esc(j.company + ', ' + j.role) + '">' +
+        '<h4>' + esc(j.company) + (j.sample ? ' <span class=vh>(sample)</span>' : '') + '</h4>' +
+        '<p class=role>' + esc(j.role) + '</p>' +
+        (j.location ? '<p class=loc>' + esc(j.location) + '</p>' : '') +
+        '<div class=meta2>' + urgencyBadge(j) + '</div>' +
+        (j.notes ? '<p class=notes>' + esc(j.notes) + '</p>' : '') +
+        '<div class=jobbtns>' + moveButtons(j) +
+          '<button type="button" class=linkish data-edit="' + j.id + '" aria-label="Edit ' + esc(j.company + ', ' + j.role) + '">Edit</button>' +
+        '</div>' +
+      '</article>').join('');
+    return '<section class=col data-status="' + s + '" aria-label="' + s + '"><h3>' + s + ' <span>' + items.length + '</span></h3>' +
+      (cards || '<p class=empty>No applications</p>') + '</section>';
+  }).join('');
+  if (columns.length < 5) $('board').style.gridTemplateColumns = 'repeat(' + Math.min(columns.length, 3) + ', minmax(0, 1fr))';
+}
+
+function renderTable(list) {
+  const rows = sortedJobs(list);
+  $('sortCompanyIcon').textContent = sortKey === 'company' ? (sortDir === 1 ? '↑' : '↓') : '';
+  $('sortDeadlineIcon').textContent = sortKey === 'deadline' ? (sortDir === 1 ? '↑' : '↓') : '';
+  $('sortCompany').closest('th').setAttribute('aria-sort', sortKey === 'company' ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+  $('sortDeadline').closest('th').setAttribute('aria-sort', sortKey === 'deadline' ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+  $('tbody').innerHTML = rows.length ? rows.map(j =>
+    '<tr>' +
+      '<td><b>' + esc(j.company) + '</b>' + (j.url ? '<br><a href="' + esc(j.url) + '" target="_blank" rel="noopener">Posting ↗</a>' : '') + '</td>' +
+      '<td>' + esc(j.role) + '</td>' +
+      '<td>' + esc(j.location || '—') + '</td>' +
+      '<td><span class=pillstat data-s="' + j.status + '">' + j.status + '</span></td>' +
+      '<td class=nowrap>' + (j.deadline ? esc(formatDate(j.deadline)) : '—') + '</td>' +
+      '<td>' + urgencyBadge(j) + '</td>' +
+      '<td><div class=jobbtns style="margin-top:0">' + moveButtons(j) +
+        '<button type="button" class=linkish data-edit="' + j.id + '" aria-label="Edit ' + esc(j.company + ', ' + j.role) + '">Edit</button></div></td>' +
+    '</tr>').join('')
+    : '<tr><td colspan="7"><p class=empty>No applications match.</p></td></tr>';
+}
+
+function render() {
+  const list = visibleJobs();
+  renderSummary();
+  renderFilters();
+  $('boardWrap').hidden = view !== 'board';
+  $('tableWrap').hidden = view !== 'table';
+  $('viewBoard').setAttribute('aria-pressed', String(view === 'board'));
+  $('viewTable').setAttribute('aria-pressed', String(view === 'table'));
+  if (view === 'board') renderBoard(list); else renderTable(list);
+  $('results').textContent = 'Showing ' + list.length + ' of ' + jobs.length + ' application' + (jobs.length === 1 ? '' : 's');
+}
+
+/* ---------- Filter announcements (debounced) ---------- */
+let filterTimer = null;
+function announceFilter() {
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(() => {
+    const n = visibleJobs().length;
+    announce('Showing ' + n + ' application' + (n === 1 ? '' : 's') + (statusFilter !== 'All' ? ' in ' + statusFilter : '') + (query.trim() ? ' matching “' + query.trim() + '”' : '') + '.');
+  }, 500);
+}
+
+$('search').addEventListener('input', e => { query = e.target.value; render(); announceFilter(); });
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-status]');
+  if (!b) return;
+  statusFilter = b.dataset.status;
+  render();
+  announceFilter();
+  const again = $('filters').querySelector('[data-status="' + statusFilter + '"]');
+  if (again) again.focus();
+});
+function setView(v) {
+  view = v; render();
+  announce((v === 'board' ? 'Board' : 'Table') + ' view.');
+}
+$('viewBoard').onclick = () => setView('board');
+$('viewTable').onclick = () => setView('table');
+
+function toggleSort(key) {
+  if (sortKey === key) sortDir = -sortDir; else { sortKey = key; sortDir = 1; }
+  render();
+  announce('Sorted by ' + key + ', ' + (sortDir === 1 ? 'ascending' : 'descending') + '.');
+}
+$('sortCompany').onclick = () => toggleSort('company');
+$('sortDeadline').onclick = () => toggleSort('deadline');
+
+/* ---------- Moving stages ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-move]');
+  if (!b) return;
+  const job = jobs.find(j => j.id === b.dataset.id);
+  if (!job) return;
+  const next = STATUSES.indexOf(job.status) + Number(b.dataset.move);
+  if (next < 0 || next >= STATUSES.length) return;
+  job.status = STATUSES[next];
+  persistJobs();
+  render();
+  announce(job.company + ' moved to ' + job.status + '.');
+  // Keep keyboard focus on the same card's button after re-render.
+  const again = document.querySelector((view === 'board' ? '#board ' : '#tbody ') + 'button[data-id="' + job.id + '"][data-move="' + b.dataset.move + '"]');
+  const fallback = document.querySelector((view === 'board' ? '#board ' : '#tbody ') + 'button[data-id="' + job.id + '"][data-move]:not(:disabled)');
+  (again && !again.disabled ? again : fallback)?.focus();
+});
+
+/* ---------- Add / edit dialog ---------- */
+const dialog = $('jobDialog');
+$('jStatus').innerHTML = STATUSES.map(s => '<option>' + s + '</option>').join('');
+
+function openDialog(id) {
+  editingId = id || null;
+  const job = id ? jobs.find(j => j.id === id) : null;
+  $('dialogTitle').textContent = job ? 'Edit application' : 'Add application';
+  $('jCompany').value = job ? job.company : '';
+  $('jRole').value = job ? job.role : '';
+  $('jLocation').value = job ? job.location : '';
+  $('jStatus').value = job ? job.status : 'Saved';
+  $('jDeadline').value = job ? job.deadline : '';
+  $('jUrl').value = job ? job.url : '';
+  $('jNotes').value = job ? job.notes : '';
+  ['jCompany', 'jRole', 'jUrl'].forEach(f => { $(f).removeAttribute('aria-invalid'); $(f + 'Err').textContent = ''; });
+  $('deleteBtn').hidden = !job;
+  $('deleteConfirm').hidden = true;
+  dialog.showModal();
+  $('jCompany').focus();
+}
+$('addBtn').onclick = () => openDialog(null);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-edit]');
+  if (b) openDialog(b.dataset.edit);
+});
+$('cancelBtn').onclick = () => dialog.close();
+
+$('jobForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const company = $('jCompany').value.trim();
+  const role = $('jRole').value.trim();
+  const url = $('jUrl').value.trim();
+  let ok = true;
+  $('jCompanyErr').textContent = company ? '' : 'Enter a company name.';
+  $('jRoleErr').textContent = role ? '' : 'Enter a role.';
+  $('jUrlErr').textContent = (!url || /^https?:\/\/\S+$/i.test(url)) ? '' : 'Use a full link starting with https://';
+  [['jCompany', company], ['jRole', role]].forEach(([f, v]) => v ? $(f).removeAttribute('aria-invalid') : $(f).setAttribute('aria-invalid', 'true'));
+  if (url && !/^https?:\/\/\S+$/i.test(url)) { $('jUrl').setAttribute('aria-invalid', 'true'); ok = false; } else $('jUrl').removeAttribute('aria-invalid');
+  if (!company || !role) ok = false;
+  if (!ok) { (!company ? $('jCompany') : !role ? $('jRole') : $('jUrl')).focus(); return; }
+
+  const data = { company, role, location: $('jLocation').value.trim(), status: $('jStatus').value, deadline: $('jDeadline').value, url, notes: $('jNotes').value.trim() };
+  if (editingId) {
+    const job = jobs.find(j => j.id === editingId);
+    Object.assign(job, data);
+    announce('Saved changes to ' + company + '.');
+  } else {
+    jobs.push({ id: 'job-' + (idCounter++), ...data, sample: false });
+    announce('Added ' + company + ' · ' + role + '.');
+  }
+  persistJobs();
+  dialog.close();
+  render();
+});
+
+/* ---------- Delete with confirmation + undo ---------- */
+$('deleteBtn').onclick = () => {
+  const job = jobs.find(j => j.id === editingId);
+  $('deleteText').textContent = 'Delete ' + job.company + ' · ' + job.role + '? You can undo this afterwards.';
+  $('deleteConfirm').hidden = false;
+  $('confirmDelete').focus();
+};
+$('cancelDelete').onclick = () => { $('deleteConfirm').hidden = true; $('deleteBtn').focus(); };
+$('confirmDelete').onclick = () => {
+  const index = jobs.findIndex(j => j.id === editingId);
+  if (index < 0) return;
+  lastDeleted = { job: jobs[index], index };
+  jobs.splice(index, 1);
+  persistJobs();
+  dialog.close();
+  render();
+  announce('Deleted ' + lastDeleted.job.company + ' · ' + lastDeleted.job.role + '.', true);
+  $('addBtn').focus();
+};
+function undoDelete() {
+  if (!lastDeleted) return;
+  jobs.splice(Math.min(lastDeleted.index, jobs.length), 0, lastDeleted.job);
+  persistJobs();
+  render();
+  announce('Restored ' + lastDeleted.job.company + ' · ' + lastDeleted.job.role + '.');
+  lastDeleted = null;
+}
+
+/* ---------- CSV export ---------- */
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+$('exportBtn').onclick = () => {
+  const list = view === 'table' ? sortedJobs(visibleJobs()) : visibleJobs();
+  const header = ['Company', 'Role', 'Location', 'Status', 'Deadline', 'Urgency', 'Application URL', 'Notes'];
+  const lines = [header.join(',')].concat(list.map(j =>
+    [j.company, j.role, j.location, j.status, j.deadline, urgency(j).text, j.url, j.notes].map(csvCell).join(',')));
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jobtrackr-applications.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  announce('Exported ' + list.length + ' application' + (list.length === 1 ? '' : 's') + ' to jobtrackr-applications.csv.');
+};
+
+/* ---------- Reset ---------- */
+$('resetBtn').onclick = () => {
+  jobs = sampleJobs();
+  lastDeleted = null;
+  query = ''; statusFilter = 'All';
+  $('search').value = '';
+  persistJobs();
+  render();
+  announce('Sample data restored.');
+};
+
+/* ============================================================
+   Profile & knowledge base
+   ============================================================ */
+const PROFILE_FIELDS = { pName: 'name', pEmail: 'email', pLocation: 'location', pSchool: 'school', pGrad: 'grad', pPortfolio: 'portfolio', pGithub: 'github', pLinkedin: 'linkedin' };
+
+function renderProjectInputs() {
+  $('projectNotes').innerHTML = profile.projects.map((p, i) =>
+    '<div class=field style="border-top:1px solid #e1e3e0;padding-top:10px">' +
+      '<label for="pjName' + i + '">Project ' + (i + 1) + ' name</label>' +
+      '<input type=text id="pjName' + i + '" data-pj="' + i + '" data-k="name" value="' + esc(p.name) + '">' +
+      '<div class=field><label for="pjFocus' + i + '">Focus area</label><select id="pjFocus' + i + '" data-pj="' + i + '" data-k="focus">' +
+        ['Accessibility', 'Frontend UI', 'Hardware/Debugging', 'Full-Stack'].map(f => '<option' + (f === p.focus ? ' selected' : '') + '>' + f + '</option>').join('') +
+      '</select></div>' +
+      '<div class=field><label for="pjNote' + i + '">Short note</label><textarea id="pjNote' + i + '" data-pj="' + i + '" data-k="note">' + esc(p.note) + '</textarea></div>' +
+      '<button type="button" class="linkish" data-remove-pj="' + i + '">Remove project ' + (i + 1) + '</button>' +
+    '</div>').join('');
+}
+
+function fillProfileForm() {
+  Object.entries(PROFILE_FIELDS).forEach(([id, key]) => $(id).value = profile[key] || '');
+  $('pSkills').value = (profile.skills || []).join(', ');
+  renderProjectInputs();
+}
+
+function renderProfileSummary() {
+  const rows = [['Name', profile.name], ['Email', profile.email], ['Location', profile.location], ['School / program', profile.school], ['Expected graduation', profile.grad], ['Portfolio', profile.portfolio], ['GitHub', profile.github], ['LinkedIn', profile.linkedin]];
+  $('profileSummary').innerHTML = rows.map(([k, v]) => '<div><dt style="font:bold 12px monospace;letter-spacing:.07em;text-transform:uppercase;color:#2245d9">' + k + '</dt><dd style="margin:2px 0 8px;overflow-wrap:anywhere">' + esc(v || '—') + '</dd></div>').join('') +
+    '<div><dt style="font:bold 12px monospace;letter-spacing:.07em;text-transform:uppercase;color:#2245d9">Skills</dt><dd style="margin:2px 0 8px"><ul class=chipsro>' + (profile.skills || []).map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></dd></div>' +
+    '<div><dt style="font:bold 12px monospace;letter-spacing:.07em;text-transform:uppercase;color:#2245d9">Project notes</dt><dd style="margin:2px 0 0"><ul class=savedlist>' + (profile.projects || []).map(p => '<li><b>' + esc(p.name) + '</b><span>' + esc(p.focus) + ' · ' + esc(p.note) + '</span></li>').join('') + '</ul></dd></div>';
+}
+
+// Read project note inputs back into the profile object.
+function readProjects() {
+  document.querySelectorAll('#projectNotes [data-pj]').forEach(el => {
+    profile.projects[+el.dataset.pj][el.dataset.k] = el.value;
+  });
+}
+
+$('projectNotes').addEventListener('click', e => {
+  const b = e.target.closest('[data-remove-pj]');
+  if (!b) return;
+  readProjects();
+  profile.projects.splice(+b.dataset.removePj, 1);
+  renderProjectInputs();
+  $('profileStatus').firstElementChild.textContent = 'Project note removed. Press “Save profile” to keep this change.';
+});
+$('addProject').onclick = () => {
+  readProjects();
+  profile.projects.push({ name: '', focus: 'Frontend UI', note: '' });
+  renderProjectInputs();
+  $('pjName' + (profile.projects.length - 1)).focus();
+};
+
+$('profileForm').addEventListener('submit', e => {
+  e.preventDefault();
+  readProjects();
+  Object.entries(PROFILE_FIELDS).forEach(([id, key]) => profile[key] = $(id).value.trim());
+  profile.skills = $('pSkills').value.split(',').map(s => s.trim()).filter(Boolean);
+  profile.projects = profile.projects.filter(p => p.name.trim() || p.note.trim());
+  const ok = save(PROFILE_KEY, profile);
+  renderProjectInputs();
+  renderProfileSummary();
+  $('profileStatus').firstElementChild.textContent = ok ? 'Profile saved in this browser.' : 'Profile could not be saved in this browser.';
+});
+$('resetProfile').onclick = () => {
+  profile = sampleProfile();
+  save(PROFILE_KEY, profile);
+  fillProfileForm();
+  renderProfileSummary();
+  $('profileStatus').firstElementChild.textContent = 'Sample profile restored.';
+};
+
+/* ============================================================
+   Sample application form + autofill
+   ============================================================ */
+const FIELD_MAP = [
+  ['fName', 'name', 'Full name'],
+  ['fEmail', 'email', 'Email'],
+  ['fLocation', 'location', 'Location'],
+  ['fSchool', 'school', 'School / program'],
+  ['fPortfolio', 'portfolio', 'Portfolio URL'],
+  ['fGithub', 'github', 'GitHub URL']
+];
+
+function autofill(source) {
+  let filled = 0;
+  const skipped = [];
+  FIELD_MAP.forEach(([id, key, label]) => {
+    const value = (profile[key] || '').trim();
+    if (!value) { skipped.push(label); return; }
+    $(id).value = value;
+    $(id).classList.add('autofilled');
+    filled++;
+  });
+  const msg = 'Autofilled ' + filled + ' field' + (filled === 1 ? '' : 's') + ' from the saved profile.' + (skipped.length ? ' Skipped empty: ' + skipped.join(', ') + '.' : '') + ' Review before using.';
+  $('formStatus').firstElementChild.textContent = msg;
+  if (source === 'helper') $('helperStatus').textContent = msg;
+}
+$('autofillBtn').onclick = () => autofill('form');
+$('clearFormBtn').onclick = () => {
+  [...FIELD_MAP.map(f => f[0]), 'fProblem', 'fWhy'].forEach(id => { $(id).value = ''; $(id).classList.remove('autofilled'); });
+  $('formStatus').firstElementChild.textContent = 'Form cleared.';
+};
+$('applyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const empty = [...FIELD_MAP.map(f => [f[0], f[2]]), ['fProblem', 'Technical problem'], ['fWhy', 'Why this role']].filter(([id]) => !$(id).value.trim()).map(f => f[1]);
+  $('formStatus').firstElementChild.textContent = empty.length ? 'Demo check: still empty — ' + empty.join(', ') + '.' : 'Demo check: all fields are filled. Nothing was submitted.';
+});
+$('applyForm').addEventListener('input', e => e.target.classList.remove('autofilled'));
+
+/* ============================================================
+   Helper widget + answer articulation
+   ============================================================ */
+function setHelper(open) {
+  $('helperPanel').hidden = !open;
+  $('helperOpen').hidden = open;
+  $('helperOpen').setAttribute('aria-expanded', String(open));
+  if (open) $('helperClose').focus(); else $('helperOpen').focus();
+}
+$('helperOpen').onclick = () => setHelper(true);
+$('helperClose').onclick = () => setHelper(false);
+$('helperPanel').addEventListener('keydown', e => { if (e.key === 'Escape') setHelper(false); });
+$('helperAutofill').onclick = () => autofill('helper');
+
+function listWords(arr) {
+  if (arr.length <= 1) return arr.join('');
+  return arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+}
+
+function generateDraft() {
+  const prompt = $('hPrompt').value;
+  const focus = $('hFocus').value;
+  const projects = (profile.projects || []).filter(p => p.focus === focus);
+  const project = projects[0] || (profile.projects || [])[0];
+  const skills = listWords((profile.skills || []).slice(0, 4));
+  const school = profile.school || 'my program';
+  let text;
+  if (!project) {
+    text = 'Add a project note to your saved profile so the helper has something to draw from.';
+  } else if (prompt === 'problem') {
+    text = 'One technical problem I worked through was in ' + project.name + '. ' + project.note +
+      ' Working on it taught me to check what was actually happening before changing the design, and to explain the fix clearly.' +
+      (skills ? ' I used skills such as ' + skills + '.' : '');
+  } else {
+    text = 'I’m interested in this role because it connects to my focus on ' + focus.toLowerCase() + '. ' +
+      'In ' + project.name + ', ' + 'my notes describe it this way: “' + project.note + '”' +
+      ' I’m studying ' + school + (profile.grad ? ' (expected ' + profile.grad + ')' : '') + ', and I want to keep growing in this area.';
+  }
+  $('hDraft').value = text;
+  $('helperStatus').textContent = 'Draft generated from your saved profile (' + focus + '). Edit it before using.';
+}
+$('hGenerate').onclick = generateDraft;
+
+$('hInsert').onclick = () => {
+  const draft = $('hDraft').value.trim();
+  if (!draft) { $('helperStatus').textContent = 'Generate a draft first.'; return; }
+  const target = $('hPrompt').value === 'problem' ? 'fProblem' : 'fWhy';
+  $(target).value = draft;
+  $(target).classList.add('autofilled');
+  $('helperStatus').textContent = 'Draft inserted into “' + (target === 'fProblem' ? 'Tell us about a technical problem you solved' : 'Why are you interested in this role?') + '”.';
+  $('formStatus').firstElementChild.textContent = 'A draft from the helper was inserted. Edit it in your own words.';
+};
+
+$('hCopy').onclick = async () => {
+  const draft = $('hDraft').value;
+  if (!draft.trim()) { $('helperStatus').textContent = 'Generate a draft first.'; return; }
+  try {
+    await navigator.clipboard.writeText(draft);
+    $('helperStatus').textContent = 'Draft copied to the clipboard.';
+  } catch (e) {
+    $('hDraft').select();
+    $('helperStatus').textContent = 'Copy isn’t available here. The draft is selected, so you can copy it manually.';
+  }
+};
+
+/* ---------- Start ---------- */
+fillProfileForm();
+renderProfileSummary();
+render();
+announce(localStorage.getItem(JOBS_KEY) ? 'Saved applications loaded from this browser.' : 'Sample data loaded.');
+</script>
+</html>
+
