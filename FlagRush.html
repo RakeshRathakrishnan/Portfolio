@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang=en id=top>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Flag Rush — Physical computing case study · Rakesh Rathakrishnan</title>
+<meta name="description" content="Flag Rush case study by Rakesh Rathakrishnan: a two-player capture-the-flag game in Processing controlled by handmade Arduino pressure controllers, with an interactive sensor signal simulator.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5%;max-width:1270px;background:#f8f8f4;color:#15191c;font:17px/1.55 Arial,sans-serif}
+nav,footer{border-bottom:1px solid #c3c9c7;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer{border-bottom:0;border-top:1px solid #c3c9c7}
+a{color:#2245d9;text-underline-offset:4px}
+small,label,.lbl{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.04;margin:18px 0}
+h1{font-size:clamp(52px,7.5vw,99px);letter-spacing:-.065em}
+h2{font-size:clamp(34px,4vw,55px)}
+h3{font-size:25px}
+p{color:#454e54;max-width:58ch}
+.lead{font-size:23px;line-height:1.35;color:#2b3238}
+.kicker{color:#2245d9}
+.hero,.case{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;padding:68px 0;border-bottom:1px solid #c3c9c7}
+.hero{align-items:start}
+.block{padding:64px 0;border-bottom:1px solid #c3c9c7}
+.toolhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.toolhead p{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.card{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
+.card h3{margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
+.tags li{border:1px solid #c3c9c7;border-radius:30px;padding:4px 13px;font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#3d434a;background:#fff}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 0;border-bottom:1px solid #c3c9c7;padding:26px 0}
+.meta div{padding:0 22px;border-left:1px solid #c3c9c7}
+.meta div:first-child{padding-left:0;border-left:0}
+.meta dt{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#2245d9}
+.meta dd{margin:6px 0 0;color:#2b3238}
+button{font:inherit;cursor:pointer}
+.btn{border-radius:40px;padding:11px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:500 15px Arial;display:inline-block;text-decoration:none}
+.btn:hover{background:#254bf5;border-color:#254bf5;text-decoration:none}
+.btn[aria-pressed=true]{background:#18191b;color:#fff;border-color:#18191b}
+.btn[aria-pressed=false]{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
+.btn[aria-pressed=false]:hover{background:#dfe3f5;border-color:#dfe3f5}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.seg button{font-size:14px;padding:9px 15px}
+.herofig{margin:0}
+.herofig video{display:block;width:100%;border-radius:18px;background:#000}
+figure{margin:0}
+figcaption,.note{font:13px/1.6 monospace;color:#4b4e57;margin-top:12px}
+.media{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.media img{display:block;width:100%;height:auto;border-radius:16px;background:#ebece7}
+.media .wide{grid-column:1/-1}
+.media .wide video{display:block;width:100%;border-radius:18px;background:#000}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:26px;align-items:start}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pad{position:relative;min-height:104px;border-radius:16px;border:2px solid #b9bebc;background:#f3f4f0;color:#15191c;font:bold 16px Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad small{color:#4b4e57}
+.pad[data-team=blue]{border-color:#9fb2f5}
+.pad[data-team=red]{border-color:#f0a7a0}
+.pad.down{background:#18191b;color:#fff;border-color:#18191b;transform:translateY(2px)}
+.pad.down small{color:#d6d9e6}
+.pad kbd{font:bold 12px monospace;border:1px solid currentColor;border-radius:5px;padding:0 6px;opacity:.8}
+.slider{margin-top:18px}
+.slider label{display:flex;justify-content:space-between;gap:10px}
+.slider output{font:bold 14px ui-monospace,Menlo,Consolas,monospace;letter-spacing:0}
+input[type=range]{width:100%;accent-color:#2245d9;margin:8px 0 0;height:28px}
+.trace{background:#131724;border-radius:20px;padding:clamp(14px,2vw,22px);color:#e8ecff}
+.trace canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0d101b}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13px;color:#c9d0ea}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stats div{background:#1b2033;border-radius:12px;padding:12px 14px}
+.stats small{color:#aeb8dc;display:block}
+.stats b{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;display:block}
+.stats .bad b{color:#ff9d92}
+.stats .good b{color:#7fe0b0}
+.status{margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef1fb;color:#1d2547;font-size:15px;min-height:1.5em}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* pipeline */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:step}
+.flow li{position:relative;background:#fff;border:1px solid #dcdedb;border-radius:16px;padding:18px 16px;counter-increment:step}
+.flow li::before{content:"0" counter(step);display:block;font:bold 12px monospace;letter-spacing:.07em;color:#2245d9;margin-bottom:10px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:#2245d9;font-weight:bold;z-index:1}
+.flow b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.flow span{color:#454e54;font-size:15px}
+.takeaways{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:34px}
+.takeaways h3{font-size:21px;margin-top:0}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#eef0ee;padding:1px 5px;border-radius:5px}
+.formula{background:#131724;color:#e8ecff;border-radius:16px;padding:20px 22px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:18px 0}
+.formula b{color:#91abff;font-weight:normal}
+ol.steps,ul.steps{padding-left:20px;color:#454e54;max-width:58ch}
+ol.steps li,ul.steps li{margin:8px 0}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.next a{display:block;background:#fff;border:1px solid #dcdedb;border-radius:18px;padding:22px;text-decoration:none;color:#15191c}
+.next a:hover{border-color:#2245d9}
+.next small{color:#2245d9}
+.next b{display:block;font-size:24px;letter-spacing:-.04em;margin-top:6px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:860px){
+.hero,.case,.grid2,.sim,.media{grid-template-columns:1fr;gap:24px}
+.hero,.case{padding:38px 0}.block{padding:40px 0}.lead{font-size:20px}
+.meta{grid-template-columns:1fr;gap:16px}.meta div{padding:0;border-left:0}
+.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}
+.flow{gap:22px}
+.takeaways,.next{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stats div{padding:10px}
+}
+
+/* Flag Rush additions */
+.media.four{grid-template-columns:repeat(4,1fr);align-items:start}
+.media.four .tall img{aspect-ratio:4/5;object-fit:cover}
+.media.four .wide img{width:100%}
+.code{background:#131724;color:#e8ecff;border-radius:16px;padding:18px 20px;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:14px 0}
+.code b{color:#91abff;font-weight:normal}
+.code i{color:#8f99bf;font-style:normal}
+.consts{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.consts th,.consts td{text-align:left;padding:10px 6px;border-top:1px solid #e1e3e0;vertical-align:top}
+.consts td:nth-child(2){font:14px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+.serial{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
+.serial li{font:14px ui-monospace,Menlo,Consolas,monospace;background:#131724;color:#e8ecff;border-radius:8px;padding:5px 10px}
+.legend i.dash{height:0;border-top:2px dashed #c9d0ea;background:none!important}
+.legend i.dot2{height:0;border-top:2px dotted #ff9d92;background:none!important}
+.pad small .pin{display:block;font:11px monospace;opacity:.8}
+@media(max-width:860px){.media.four{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.media.four{grid-template-columns:1fr}}
+</style>
+
+<a class=vh href="#main">Skip to content</a>
+<nav aria-label="Page">
+<a href="index.html#flag">← Portfolio</a>
+<a href="#simulator">Try the sensor simulator ↓</a>
+</nav>
+
+<header class=hero>
+<div>
+<small class=kicker>Physical computing / Case study</small>
+<h1>Flag Rush.</h1>
+<p class=lead>A two-player Capture the Flag game controlled by handheld pressure sensors instead of a keyboard.</p>
+<p>Each player holds two force sensitive resistors, one for each hand. Alternating left and right presses walks the character, faster alternation makes it run, and holding one sensor turns it. An Arduino Uno reads the four sensors and sends text commands over Serial to a game built in Processing.</p>
+<ul class=tags aria-label="Project tags">
+<li>Physical computing</li><li>Arduino</li><li>Processing</li><li>Interaction design</li>
+</ul>
+<p style="margin-top:24px"><a href="#simulator">Try the sensor simulator ↓</a></p>
+</div>
+<figure class=herofig>
+<video controls playsinline preload=metadata poster="gameplay-screen.jpg" src="flag-rush-demo.mp4" aria-label="Flag Rush gameplay demonstration video" aria-describedby=heroCap></video>
+<figcaption id=heroCap>Flag Rush gameplay. The in-game title reads “CAPTURE THE FLAG”.</figcaption>
+</figure>
+</header>
+
+<dl class=meta aria-label="Project details">
+<div><dt>Context</dt><dd>IMD 3005 · Sensor-Based Interaction · Fall 2026</dd></div>
+<div><dt>Tools</dt><dd>Arduino Uno · Four FSRs · Breadboard · Processing · Serial at 9600 baud</dd></div>
+<div><dt>My contribution</dt><dd>Debugging the sensor input: raw-value testing, thresholds, timing and the sensor feedback display</dd></div>
+</dl>
+
+<main id=main>
+<section class=block aria-labelledby=mediaTitle>
+<div class=toolhead>
+<div><small class=kicker>Showcase</small><h2 id=mediaTitle>Controller &amp; gameplay</h2></div>
+<p>The handheld controllers and the game they drive.</p>
+</div>
+<div class="media four">
+<figure class=tall>
+<img src="flag-rush-controller-boxes.jpg" width=610 height=816 loading=lazy alt="Overhead view of the Flag Rush setup: two open boxes, each holding two force sensitive resistor modules, with blue left and right arrow labels under the left box and red labels under the right box. Wires run to an Arduino Uno on a breadboard beside a laptop.">
+<figcaption><b>Full controller.</b> Arduino Uno, breadboard, wiring and four FSR sensors for both players.</figcaption>
+</figure>
+<figure class=tall>
+<img src="controller-prototype.jpg" width=788 height=686 loading=lazy alt="Top view of an earlier Flag Rush prototype: an Arduino on a breadboard wired with jumper cables to four pressure sensor modules, two mounted on each of two cardboard panels.">
+<figcaption><b>Cardboard prototype.</b> Four sensor modules on cardboard panels, wired to the Arduino.</figcaption>
+</figure>
+<figure class=tall>
+<img src="flag-rush-handheld.jpg" width=528 height=697 loading=lazy alt="Overhead view of a hand resting two fingers on the right-hand box of the controller, pressing its two sensor modules.">
+<figcaption><b>Handheld play.</b> Each player presses two sensors with their hands.</figcaption>
+</figure>
+<figure class=tall>
+<img src="gameplay-screen.jpg" width=1794 height=1132 loading=lazy alt="Flag Rush game screen titled “CAPTURE THE FLAG”, with a blue half and a red half, each with a flag base and grey walls. Player 1 stands in the middle and Player 2 waits at the red base. The bottom shows sensor input panels, step trails and controls.">
+<figcaption><b>Gameplay screen.</b> Blue and red halves, a flag base on each side, and the sensor input panels along the bottom.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class=block id=simulator aria-labelledby=simTitle>
+<div class=toolhead>
+<div><small class=kicker>Interactive demo</small><h2 id=simTitle>Sensor threshold &amp; cooldown simulator</h2></div>
+<p>Press and hold the pads, or hold keys 1–4.</p>
+</div>
+<p>This is an interactive demonstration of the signal-processing pipeline, not recorded sensor data. Pressing a pad lowers the simulated reading, as the real FSRs do. Each press and release gets a short simulated contact bounce, and P1 Right recreates the sensor I found resting around 370–375.</p>
+
+<div class=sim>
+<div class=card>
+<h3>Controller pads</h3>
+<p style="font-size:15px">Hold a pad to press it. Release to let go.</p>
+<div class=pads role=group aria-label="Simulated controller pads">
+<button type=button class=pad data-pad=0 data-team=blue aria-pressed=false>P1 Left <small>A0 · Blue <kbd>1</kbd></small></button>
+<button type=button class=pad data-pad=1 data-team=blue aria-pressed=false>P1 Right <small>A1 · Blue <kbd>2</kbd></small></button>
+<button type=button class=pad data-pad=2 data-team=red aria-pressed=false>P2 Left <small>A3 · Red <kbd>3</kbd></small></button>
+<button type=button class=pad data-pad=3 data-team=red aria-pressed=false>P2 Right <small>A2 · Red <kbd>4</kbd></small></button>
+</div>
+
+<h3 style="margin-top:26px">Signal mode</h3>
+<div class=seg role=group aria-label="Signal mode">
+<button type=button class=btn id=modeRaw aria-pressed=true>Raw noisy signal</button>
+<button type=button class=btn id=modeFix aria-pressed=false>Threshold + cooldown fix</button>
+</div>
+
+<div class=slider>
+<label for=threshold><span>Press threshold</span><output id=thresholdOut for=threshold>500</output></label>
+<input type=range id=threshold min=200 max=950 step=5 value=500 aria-describedby=thresholdHelp>
+</div>
+<p class=note id=thresholdHelp style="margin-top:4px">Real sketch: <code>pressThreshold = 500</code></p>
+<div class=slider>
+<label for=debounce><span>Step cooldown (ms)</span><output id=debounceOut for=debounce>300 ms</output></label>
+<input type=range id=debounce min=0 max=600 step=10 value=300 aria-describedby=debounceHelp>
+</div>
+<p class=note id=debounceHelp style="margin-top:4px">Used by the fix only. Real sketch: <code>stepCooldown = 300</code></p>
+<div class=actions>
+<button type=button class="btn" id=resetStats style="background:#eceef7;color:#1c1f2b;border-color:#d6daea">Reset counters</button>
+</div>
+</div>
+
+<div>
+<div class=trace>
+<canvas id=trace width=1200 height=560 role=img aria-label="Live simulated pressure sensor signal trace with the press threshold line and markers for detected steps.">Live simulated pressure sensor signal trace.</canvas>
+<div class=legend aria-hidden=true>
+<span><i style="background:#91abff"></i>Sensor signal</span>
+<span><i style="background:#f89c2c;height:2px"></i>Press threshold</span>
+<span><i class=dash></i>Release threshold (950, fix only)</span>
+<span><i class=dot2></i>Turn threshold (700)</span>
+<span><i style="background:#ff6b5b;height:12px;width:12px;border-radius:50%"></i>False step</span>
+<span><i style="background:#5fd39b;height:12px;width:12px;border-radius:50%"></i>Real step detected</span>
+</div>
+<div class=stats>
+<div><small>Real presses</small><b id=statPresses>0</b></div>
+<div class=good><small>Steps registered</small><b id=statEvents>0</b></div>
+<div class=bad><small>False steps</small><b id=statFalse>0</b></div>
+</div>
+</div>
+<p class=status id=simStatus role=status aria-live=polite>Showing P1 Left in raw mode. Press a pad to see how the signal responds.</p>
+<p class=note>The trace follows the last pad you pressed. Raw mode uses one cutoff and no cooldown. The fix uses the sketch’s logic: a step when the reading drops below the press threshold, a release only above 950, and no new step on the same sensor within the cooldown.</p>
+<p class=note id=motionNote></p>
+</div>
+</div>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 01 · The challenge</small><h2>From foot pads to handheld sensors</h2></div>
+<div>
+<p>The controller started as a foot-based idea: each player would step on a left and right pressure pad, so moving in the game felt like walking. The FSR sensors were small and sensitive, though. Depending on where a player stepped, the same pad gave different readings or stayed partly pressed.</p>
+<p>We changed the controller to a handheld design. Each player holds two sensors and presses them with their hands, which made pressure easier to apply consistently. The interaction stayed the same: alternating left and right presses stand in for alternating steps.</p>
+<p>FSRs report analog values rather than on or off, and those readings fluctuate as a finger lands or lifts. Turning that signal into reliable steps, runs and turns was the core challenge.</p>
+</div>
+</section>
+
+<section class=block aria-labelledby=pipeTitle>
+<div class=toolhead>
+<div><small class=kicker>Case study / 02 · Hardware &amp; signal pipeline</small><h2 id=pipeTitle>From a press to a move</h2></div>
+</div>
+<ol class=flow aria-label="Signal pipeline">
+<li><b>FSR sensors</b><span>Four force sensitive resistors, two per player. Readings sit near the top of the range at rest and drop when pressed.</span></li>
+<li><b>Arduino analog read</b><span>P1 left and right on A0 and A1. P2 left on A3 and P2 right on A2.</span></li>
+<li><b>Thresholds, cooldown &amp; timing</b><span>Press below 500, release above 950, a 300 ms step cooldown, and timers that separate walking, running and turning.</span></li>
+<li><b>Serial bridge</b><span>The Arduino sends one text command per line at 9600 baud, such as <code>P1 WALK</code>.</span></li>
+<li><b>Processing game loop</b><span>Processing reads each line and updates movement, turning, collisions, flags, scoring and the sensor input panels.</span></li>
+</ol>
+
+<div class=grid2 style="margin-top:34px">
+<div>
+<h3>Constants from the Arduino sketch</h3>
+<table class=consts>
+<thead><tr><th scope=col>Setting</th><th scope=col>Value</th><th scope=col>What it does</th></tr></thead>
+<tbody>
+<tr><th scope=row>Press threshold</th><td>500</td><td>The reading must fall below this to count as a step.</td></tr>
+<tr><th scope=row>Release threshold</th><td>950</td><td>After a step, the reading must rise above this before another step can be detected.</td></tr>
+<tr><th scope=row>Step cooldown</th><td>300 ms</td><td>Stops one physical press from being counted twice.</td></tr>
+<tr><th scope=row>Turn threshold</th><td>700</td><td>A sensor below this value counts as held for turning.</td></tr>
+<tr><th scope=row>Turn hold time</th><td>700 ms</td><td>How long one sensor must be held before a turn starts.</td></tr>
+<tr><th scope=row>Run / walk gap</th><td>&lt; 350 ms / ≤ 1500 ms</td><td>Time between alternating steps that counts as running or walking.</td></tr>
+<tr><th scope=row>Stop</th><td>1600 ms</td><td>A player stops if they haven’t stepped for this long.</td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<h3>Step detection, as written</h3>
+<div class=code><i>// P1 left foot: pressed, and past the cooldown</i>
+if (!p1LeftDown &amp;&amp;
+    p1Left &lt; pressThreshold &amp;&amp;
+    millis() - p1LeftLastStep &gt; stepCooldown) {
+  p1LeftDown = true;
+  p1LeftLastStep = millis();
+  Serial.println(<b>"P1 LEFT STEP"</b>);
+  checkP1Step('L');
+}
+
+<i>// Ready for another step only after release</i>
+if (p1LeftDown &amp;&amp;
+    p1Left &gt; releaseThreshold) {
+  p1LeftDown = false;
+}</div>
+<h3>Serial commands</h3>
+<ul class=serial aria-label="Serial commands sent from Arduino to Processing">
+<li>P1 LEFT STEP</li><li>P1 RIGHT STEP</li><li>P1 WALK</li><li>P1 RUN</li><li>P1 STOP</li><li>P1 TURN LEFT</li><li>P1 TURN RIGHT</li><li>P1 TURN STOP</li>
+</ul>
+<p style="font-size:15px">Player 2 uses the same commands with <code>P2</code>.</p>
+</div>
+</div>
+
+<div class=takeaways>
+<div><h3>Split the work</h3><p>The Arduino reads and interprets the sensors. Processing handles movement, the arena, flags, scoring and the timer.</p></div>
+<div><h3>Two thresholds beat one</h3><p>Separate press and release levels create hysteresis, so a reading near the cutoff doesn’t switch back and forth.</p></div>
+<div><h3>Make the signal visible</h3><p>The sensor input panels in Processing show each step and the current command, which made it easier to see where a problem started.</p></div>
+</div>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 03 · The game</small><h2>How a match works</h2></div>
+<div>
+<p>The arena is split into a blue side and a red side, each with a base and a flag. Player 1 starts on the blue side and Player 2 on the red side. To score, a player enters the other side, picks up the opponent’s flag and brings it back to their own base.</p>
+<p>In the Processing code, a player carrying the enemy flag scores by staying in their own base for 10 seconds. Each match lasts 2 minutes.</p>
+<p>Walking moves a character at speed 2 and running at speed 4. If the Arduino isn’t connected, the game falls back to keyboard test mode: W, A and D for Player 1, and the arrow keys for Player 2.</p>
+</div>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 04 · Debugging &amp; iteration</small><h2>How I debugged a spinning player</h2></div>
+<div>
+<h3>Finding the sensor</h3>
+<p>Player 1 sometimes started turning without anyone trying to turn. At first I wasn’t sure whether the cause was Processing, the Arduino, the turn logic or another sensor, so I wrote a separate Arduino test that printed the raw values from all four sensors.</p>
+<p>Player 1 Left read about 1019–1023, but Player 1 Right hovered around 370–375. Because turning treats lower values as pressure, the Arduino read that sensor as held. Once the hold timer ran out, it sent <code>P1 TURN RIGHT</code>. That pointed to the sensor, its wiring or its physical build rather than the game code.</p>
+<h3>Seeing each press</h3>
+<p>I added a sensor feedback display to the Processing game for debugging. It shows each player’s left and right inputs, the recent step sequence and the command being detected, so I could compare what a player did with what the game received.</p>
+<h3>Testing with other people</h3>
+<p>Three people outside the project tried the controller: my roommate, a friend and a classmate. They picked up alternating left and right quickly, but turning was harder to understand, because holding a sensor does something different from pressing it. One tester said turning wasn’t detected as consistently as walking, and that the character sometimes kept turning longer than expected. Another suggested making it clearer what the game was detecting, which helped lead to the input displays.</p>
+<h3>Changes after testing</h3>
+<p>After testing, we adjusted movement timing, tried different sensor thresholds, and tuned how long a sensor must be held to turn. The step cooldown was increased to reduce repeated activations, and we kept improving the physical sensor pads.</p>
+</div>
+</section>
+
+<section class=case>
+<div><small class=kicker>Case study / 05 · Next steps</small><h2>What I’d improve next</h2></div>
+<div>
+<ul class=steps>
+<li><b>Stronger handheld enclosure.</b> Our project notes name this as a next step, so the sensors sit more securely and respond more consistently.</li>
+<li><b>More consistent pressure response.</b> Readings still depend on how and where a sensor is pressed.</li>
+<li><b>Turning that feels like walking.</b> Keep tuning the turn interaction so it feels as natural and responsive as walking and running.</li>
+<li><b>Startup check.</b> An idea of mine: show the raw sensor values before a match, so a sensor resting far from the others is caught before play starts.</li>
+</ul>
+<p>The first three come from our project reflection. None of these has been built or tested yet.</p>
+</div>
+</section>
+
+<section class=block aria-labelledby=nextTitle>
+<small class=kicker>Keep exploring</small>
+<h2 id=nextTitle>More projects</h2>
+<nav class=next aria-label="Other projects" style="border:0;padding:0;display:grid">
+<a href="index.html#work"><small>Back to</small><b>All selected work →</b></a>
+<a href="CardStock.html"><small>01 / Product case study</small><b>CardStock →</b></a>
+<a href="A11yLens.html"><small>02 / Accessibility tool</small><b>A11yLens →</b></a>
+</nav>
+</section>
+</main>
+
+<footer>
+<strong>Rakesh Rathakrishnan</strong>
+<a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a>
+<a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+/* ============================================================
+   Sensor threshold & cooldown simulator
+   Everything here is generated in the browser. No recorded data.
+   The "fix" mode follows the detection logic in FlagRush_Arduino.ino.
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const PAD_NAMES = ['P1 Left', 'P1 Right', 'P2 Left', 'P2 Right'];
+const SAMPLE_MS = 20;          // one simulated reading every 20 ms (50 Hz)
+const WINDOW = 300;            // samples kept for the trace (6 seconds)
+const REST = 1010;             // healthy resting reading (real notes: about 1019–1023)
+const PRESSED = 300;           // reading while a pad is held down
+const RELEASE_THRESHOLD = 950; // releaseThreshold in the sketch
+const TURN_THRESHOLD = 700;    // turnThreshold in the sketch
+const BOUNCE_MS = 140;         // length of the simulated contact bounce
+
+// State for each pad
+const pads = PAD_NAMES.map(() => ({
+  down: false,          // is the simulated pad physically held?
+  changedAt: -1e9,      // time of the last press or release (for bounce)
+  value: REST,          // current simulated reading
+  active: false,        // has this pad's press been detected?
+  lastStep: -1e9,       // time of the last registered step (cooldown)
+  faulty: false
+}));
+pads[1].faulty = true;  // P1 Right behaves like the sensor that rested around 370–375
+
+let mode = 'raw';       // 'raw' or 'fix'
+let shown = 0;          // which pad's trace is drawn
+let threshold = 500;    // pressThreshold in the sketch
+let cooldownMs = 300;   // stepCooldown in the sketch
+let presses = 0, events = 0, falseSteps = 0;
+let simTime = 0;
+
+const history = Array.from({ length: WINDOW }, () => REST);
+const marks = [];       // { age, kind, pad }
+
+/* ---------- Simulated signal ---------- */
+function noise(amount) { return (Math.random() - 0.5) * 2 * amount; }
+
+// Contact bounce: for a short time after a press or release, the reading
+// flickers between "pressed" and "not pressed" levels.
+function bounce(p, pressedLevel, releasedLevel) {
+  const since = simTime - p.changedAt;
+  if (since < BOUNCE_MS) {
+    const phase = Math.floor(since / 30) % 2;
+    return (phase === 0 ? pressedLevel : releasedLevel) + noise(15);
+  }
+  return null;
+}
+
+function readSensor(p) {
+  if (p.faulty) {
+    // Faulty sensor: rests around 372, like the 370–375 reading in my debugging notes.
+    const rest = 372 + noise(6) + 4 * Math.sin(simTime / 430);
+    return p.down ? rest - 150 : rest;
+  }
+  // Press bounce flickers across the press threshold; release bounce stays above it.
+  const b = bounce(p, p.down ? PRESSED : 760, p.down ? 620 : 990);
+  if (b !== null) return b;
+  if (p.down) return PRESSED + noise(30);
+  return REST + noise(10);
+}
+
+/* ---------- Detection logic ---------- */
+// Raw mode: one cutoff, no separate release level and no cooldown.
+// Every time the reading drops below the cutoff, a step is registered,
+// so contact bounce can register several steps for one press.
+function detectRaw(p, v) {
+  const below = v < threshold;
+  if (below && !p.active) {
+    p.active = true;
+    register(p);
+  } else if (!below && p.active) {
+    p.active = false;
+  }
+}
+
+// Fix mode: the sketch's logic.
+//   - a step only when the sensor isn't already down, the reading is below
+//     pressThreshold, and the cooldown has passed
+//   - the sensor is ready again only once the reading rises above releaseThreshold
+function detectFixed(p, v, t) {
+  if (!p.active && v < threshold && t - p.lastStep > cooldownMs) {
+    p.active = true;
+    p.lastStep = t;
+    register(p);
+  }
+  if (p.active && v > RELEASE_THRESHOLD) {
+    p.active = false;
+  }
+}
+
+function register(p) {
+  events++;
+  const real = p.down && !p.countedThisPress;
+  if (real) p.countedThisPress = true; else falseSteps++;
+  marks.push({ age: 0, kind: real ? 'real' : 'false', pad: pads.indexOf(p) });
+  if (marks.length > 200) marks.shift();
+  updateStats();
+}
+
+/* ---------- Simulation step ---------- */
+function step() {
+  simTime += SAMPLE_MS;
+  pads.forEach(p => {
+    p.value = readSensor(p);
+    if (mode === 'raw') detectRaw(p, p.value);
+    else detectFixed(p, p.value, simTime);
+  });
+  history.shift();
+  history.push(pads[shown].value);
+  marks.forEach(m => m.age++);
+  for (let i = marks.length - 1; i >= 0; i--) if (marks[i].age >= WINDOW) marks.splice(i, 1);
+}
+
+/* ---------- Drawing ---------- */
+const canvas = $('trace');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const PAD_L = 70, PAD_R = 20, PAD_T = 24, PAD_B = 44;
+const yFor = v => PAD_T + (1 - Math.max(0, Math.min(1023, v)) / 1023) * (H - PAD_T - PAD_B);
+const xFor = i => PAD_L + i / (WINDOW - 1) * (W - PAD_L - PAD_R);
+
+function hLine(v, color, dash, width) {
+  ctx.strokeStyle = color; ctx.setLineDash(dash); ctx.lineWidth = width;
+  const y = yFor(v);
+  ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(W - PAD_R, y); ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = '20px ui-monospace, Menlo, monospace';
+  ctx.fillStyle = '#8f99bf';
+  [0, 250, 500, 750, 1000].forEach(v => {
+    const y = yFor(v);
+    ctx.strokeStyle = '#ffffff14'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(W - PAD_R, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(String(v), PAD_L - 12, y + 7);
+  });
+  ctx.textAlign = 'left';
+  ctx.fillText(PAD_NAMES[shown] + ' · 6 s window', PAD_L, H - 14);
+  ctx.textAlign = 'right';
+  ctx.fillText('reading ' + Math.round(pads[shown].value), W - PAD_R, H - 14);
+
+  hLine(TURN_THRESHOLD, '#ff9d92', [2, 6], 2);
+  if (mode === 'fix') hLine(RELEASE_THRESHOLD, '#c9d0ea', [4, 8], 2);
+  hLine(threshold, '#f89c2c', [12, 8], 3);
+
+  ctx.strokeStyle = '#91abff'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.beginPath();
+  history.forEach((v, i) => { const x = xFor(i), y = yFor(v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.stroke();
+
+  marks.filter(m => m.pad === shown).forEach(m => {
+    const i = WINDOW - 1 - m.age;
+    const x = xFor(i), y = yFor(history[i]);
+    ctx.fillStyle = m.kind === 'real' ? '#5fd39b' : '#ff6b5b';
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#0d101b'; ctx.lineWidth = 3; ctx.stroke();
+  });
+}
+
+/* ---------- Readouts ---------- */
+function updateStats() {
+  $('statPresses').textContent = presses;
+  $('statEvents').textContent = events;
+  $('statFalse').textContent = falseSteps;
+}
+
+let statusTimer = null;
+function announce(text) {
+  // Wait briefly so holding a pad doesn't flood screen readers.
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => { $('simStatus').textContent = text; }, 250);
+}
+
+function modeText() { return mode === 'raw' ? 'raw mode' : 'threshold + cooldown mode'; }
+
+/* ---------- Pad input (pointer, touch, keyboard) ---------- */
+const padButtons = [...document.querySelectorAll('.pad')];
+
+function pressPad(i) {
+  const p = pads[i];
+  if (p.down) return;
+  p.down = true;
+  p.changedAt = simTime;
+  p.countedThisPress = false;
+  presses++;
+  shown = i;
+  padButtons[i].classList.add('down');
+  padButtons[i].setAttribute('aria-pressed', 'true');
+  updateStats();
+  announce(PAD_NAMES[i] + ' pressed in ' + modeText() + '.');
+}
+function releasePad(i) {
+  const p = pads[i];
+  if (!p.down) return;
+  p.down = false;
+  p.changedAt = simTime;
+  padButtons[i].classList.remove('down');
+  padButtons[i].setAttribute('aria-pressed', 'false');
+  setTimeout(() => announce(PAD_NAMES[i] + ' released. ' + events + (events === 1 ? ' step' : ' steps') + ' registered, ' + falseSteps + (falseSteps === 1 ? ' false step' : ' false steps') + ' so far.'), 60);
+}
+
+padButtons.forEach((btn, i) => {
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); btn.setPointerCapture(e.pointerId); pressPad(i); });
+  btn.addEventListener('pointerup', () => releasePad(i));
+  btn.addEventListener('pointercancel', () => releasePad(i));
+  btn.addEventListener('lostpointercapture', () => releasePad(i));
+  // Keyboard activation on the focused button (Enter / Space held down)
+  btn.addEventListener('keydown', e => {
+    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); pressPad(i); }
+  });
+  btn.addEventListener('keyup', e => {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); releasePad(i); }
+  });
+  btn.addEventListener('blur', () => releasePad(i));
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+});
+
+// Keys 1–4 anywhere on the page (unless a slider has focus)
+const keyPad = { '1': 0, '2': 1, '3': 2, '4': 3 };
+document.addEventListener('keydown', e => {
+  if (!(e.key in keyPad) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.matches('input, textarea, select')) return;
+  pressPad(keyPad[e.key]);
+});
+document.addEventListener('keyup', e => {
+  if (e.key in keyPad) releasePad(keyPad[e.key]);
+});
+
+/* ---------- Controls ---------- */
+function setMode(next) {
+  mode = next;
+  $('modeRaw').setAttribute('aria-pressed', String(mode === 'raw'));
+  $('modeFix').setAttribute('aria-pressed', String(mode === 'fix'));
+  pads.forEach(p => { p.active = false; p.lastStep = -1e9; });
+  marks.length = 0;
+  announce('Switched to ' + modeText() + '. Showing ' + PAD_NAMES[shown] + '.');
+  draw();
+}
+$('modeRaw').onclick = () => setMode('raw');
+$('modeFix').onclick = () => setMode('fix');
+
+$('threshold').oninput = e => {
+  threshold = +e.target.value;
+  $('thresholdOut').textContent = threshold;
+  announce('Press threshold set to ' + threshold + '.');
+};
+$('debounce').oninput = e => {
+  cooldownMs = +e.target.value;
+  $('debounceOut').textContent = cooldownMs + ' ms';
+  announce('Step cooldown set to ' + cooldownMs + ' milliseconds.');
+};
+$('resetStats').onclick = () => {
+  presses = 0; events = 0; falseSteps = 0;
+  marks.length = 0;
+  updateStats();
+  announce('Counters reset.');
+};
+
+/* ---------- Loop ---------- */
+// Normal: advance in real time with requestAnimationFrame.
+// Reduced motion: advance only a few times per second, so the trace updates in steps.
+let last = performance.now(), acc = 0;
+function loop(now) {
+  const dt = Math.min(250, now - last);
+  last = now;
+  if (reduceMotion) {
+    if (now - (loop.lastStep || 0) >= 250) {
+      const steps = Math.round((now - (loop.lastStep || now - 250)) / SAMPLE_MS);
+      for (let i = 0; i < Math.min(steps, 25); i++) step();
+      loop.lastStep = now;
+      draw();
+    }
+  } else {
+    acc += dt;
+    while (acc >= SAMPLE_MS) { step(); acc -= SAMPLE_MS; }
+    draw();
+  }
+  requestAnimationFrame(loop);
+}
+
+if (reduceMotion) $('motionNote').textContent = 'Reduced motion is on, so the trace updates in steps instead of scrolling smoothly.';
+updateStats();
+requestAnimationFrame(loop);
+</script>
+</html>
+
