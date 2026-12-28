@@ -1,72 +1,514 @@
-<!doctype html><html lang=en id=top><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Rakesh Rathakrishnan — UI Design & Front-End Development</title><meta name="description" content="Portfolio of Rakesh Rathakrishnan, an Interactive Media Design student at Carleton University in Ottawa who designs interfaces and builds them in React. Selected work: CardStock, A11yLens, Flag Rush, Northline Crypto, DevDash and JobTrackr.">
-<style>
-*{box-sizing:border-box}body{margin:auto;background:#f8f8f4;color:#171819;font:16px Arial,sans-serif;max-width:1540px;padding:0 6%}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}nav,header,footer,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{height:86px;border-bottom:1px solid #ccc}nav b{font:bold 32px Arial;letter-spacing:-4px;margin-right:auto}nav b span,em{color:#264cf8}nav a{font-size:15px;margin-left:14px}.pill,button{border-radius:40px;padding:14px 23px;background:#18191b;color:white;border:none;font:500 15px Arial;cursor:pointer;display:inline-block}.pill:hover,button:hover{background:#254bf5;text-decoration:none}header{position:relative;padding:7vw 0;min-height:510px}header>div{z-index:1}canvas{width:46%;position:absolute;right:-3%;transform:rotate(-22deg);pointer-events:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(56px,7.55vw,116px);letter-spacing:-.084em;line-height:.95;margin:26px 0}em{font-style:normal}p{line-height:1.55;color:#51535a;max-width:49ch}header p{font-size:clamp(17px,1.48vw,23px);max-width:40ch;margin-bottom:29px}small,.tag{font:12px monospace;letter-spacing:.055em;text-transform:uppercase}.dot{display:inline-block;width:9px;height:9px;background:#209860;border-radius:100%;margin-right:9px}section,footer{border-top:1px solid #bfc1c4;padding:44px 0 70px}h2{font-size:clamp(40px,4.4vw,72px);letter-spacing:-.066em}h3{font-size:36px;letter-spacing:-.055em;margin:12px 0}article{display:grid;grid-template-columns:56% 1fr;gap:6%;align-items:center;margin-top:40px}.stage{padding:9% 10%;background:#c4e8d8;border-radius:20px;overflow:hidden}.panel{background:white;padding:7%;border-radius:17px;box-shadow:0 22px 40px #132b431c}.panel strong{font-size:21px;letter-spacing:-1px}.panel button{font-size:13px;padding:9px 14px}.item{padding:13px 0;display:flex;align-items:center;gap:12px;border-top:1px solid #8884;font-size:14px}.item b{margin-left:auto}.card{width:33px;height:42px;border-radius:4px;background:repeating-radial-gradient(circle at 70% 60%,#fff5 0 2px,transparent 3px 6px),var(--c);box-shadow:inset 0 0 0 3px #0001}input{padding:12px 16px;background:#f5f6f8;border:0;border-radius:8px;width:100%;margin:18px 0;font:15px Arial}.tag{margin-top:22px;display:block;color:#494b53;line-height:1.8}summary{cursor:pointer;margin:22px 0 12px;font-weight:bold;color:#2546d8}.blue{background:#bfceff}.dark{background:#131724;color:#fff}.dark svg{width:100%;margin:24px 0 8px}.peach{background:#ffdbb9}.tabs{justify-content:start;gap:6px;margin:20px 0;flex-wrap:wrap}button[aria-pressed=false]{background:#eceef7;color:#222}#about{display:grid;grid-template-columns:40% 1fr;gap:5%;margin-top:30px}#about p{font-size:19px;margin-bottom:22px}footer{flex-wrap:wrap}footer h2{width:100%}footer>a{overflow-wrap:anywhere}footer .pill{background:#2349e9}.sub{margin-left:22px;font-size:15px}.panel small{font-size:10px}.note{font:13px monospace;color:#575964;margin-top:18px}
-@media(max-width:850px){article,#about{grid-template-columns:1fr;gap:24px}header{display:block;padding:60px 0 34px}canvas{position:relative;display:block;margin:-12px auto -24px;width:76%;max-width:360px;right:auto}h1{font-size:11.6vw}nav{gap:13px;height:70px}nav a{margin:0;font-size:14px}nav .pill{padding:10px 14px;font-size:13px}.stage{padding:7% 5%}.panel{padding:6%}.sub{margin-left:12px}.row{gap:8px}section{padding:32px 0}article{margin-top:34px}article+article{margin-top:58px}footer{flex-direction:column;align-items:start}.pill{padding:13px 18px}}
-.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:36px;margin-top:25px}.studies h3{font-size:27px}video{align-self:start;aspect-ratio:16/9;object-fit:contain} .studies>div{border-top:2px solid #254bf5}canvas{right:-2%;width:40%}@media(max-width:850px){canvas{width:75%;right:0}}body{overflow-x:hidden}:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}figure.media{margin:0}figure.media figcaption{margin-top:10px}</style>
-<nav><b>RR<span>.</span></b><a href="#work">Work</a><a href="#about">About</a><a href="#contact" class=pill>Contact ↗</a></nav>
-<header><div><small><i class=dot></i>Open to 2027 internships</small><h1>Rakesh<br>Rathakrishnan<em>.</em></h1><p>I design interfaces and build them in React. I’m studying Interactive Media Design at Carleton University in Ottawa.</p><a class=pill href="#work">View my work ↓</a><a class=sub href="Rakesh_Rathakrishnan_Frontend.pdf">Résumé ↗</a></div><canvas width=1200 height=1200 aria-hidden=true></canvas></header>
-<section id=work><div class=row><h2>Selected work</h2><small>01 — 06</small></div><article><div class=stage><div class=panel><div class=row><strong>◈ CardStock</strong><button id=currency aria-label="Switch currency">CAD ⇄</button></div><input type=search id=search placeholder="Search cards" aria-label="Search cards"><div id=cards aria-live=polite></div></div></div><div><small>01 / Mobile inventory · Product design, React interface &amp; ASP.NET Core API · Sample data</small><h3>CardStock</h3><p>I run Rocky Collects, a trading card business. I built CardStock to help vendors tell similar cards apart, calculate an offer and track sales. Two versions of the same Luffy card show why the artwork matters.</p><span class=tag>React · Vite · Chart.js · ASP.NET Core</span><p style="margin-top:20px"><a class=pill href="CardStock.html">Explore case study ↗</a></p><details><summary>Design decisions</summary><p>Similar card names make text alone a poor way to identify stock. I paired results with previews and added reusable filters. Vendors can switch between Canadian and US pricing without losing their search. This preview uses abstract placeholders. Try searching for “Nova” and switching currencies in the demo.</p></details></div></article><article id=a11ylens>
-<div class="stage" style="background:#e3e0f7">
-<div class=panel>
-<div class=row>
-<strong>◉ A11yLens</strong>
-<button id=a11ySwap aria-label="Swap foreground and background colours">Swap ⇄</button>
-</div>
-<div class=chips aria-label="Contrast presets" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
-<button data-fg="#A3A6AD" data-bg="#F8F8F4" aria-pressed=true>Muted gray</button>
-<button data-fg="#264CF8" data-bg="#F8F8F4" aria-pressed=false>Accent blue</button>
-<button data-fg="#F8F8F4" data-bg="#131724" aria-pressed=false>Dark</button>
-</div>
-<div id=a11ySample style="margin-top:16px;border-radius:12px;padding:18px 20px;background:#F8F8F4;color:#A3A6AD;border:1px solid #0001">
-<div style="font-size:22px;font-weight:bold;letter-spacing:-.5px">Sample heading</div>
-<div style="font-size:15px;margin-top:4px">Body text in the chosen colour pair.</div>
-</div>
-<div class=row style="margin-top:16px;align-items:baseline">
-<strong id=a11yRatio aria-live=polite style="font-size:30px">2.29 : 1</strong>
-<span id=a11yBadge style="border-radius:30px;padding:4px 11px;font:bold 13px Arial;background:#fbe1de;color:#8f1d13">✕ AA normal text</span>
-</div>
-</div>
-</div>
-<div>
-<small>02 / Accessibility tool · Personal project</small>
-<h3>A11yLens</h3>
-<p>I built a browser-based accessibility auditor that checks colour contrast against WCAG rules, suggests the nearest passing shade, simulates colour-vision deficiencies and compares hidden and visible keyboard focus rings.</p>
-<span class=tag>HTML · CSS · JavaScript · WCAG 2.1 / 2.2</span>
-<p style="margin-top:20px">
-<a class=pill href="A11yLens.html">Open live tool &amp; case study →</a>
-</p>
-<details>
-<summary>How it works</summary>
-<p>The ratio uses the WCAG relative luminance formula, with each colour channel converted from sRGB to linear light. Try the muted gray preset: it fails AA for normal text, and the full tool can auto-fix it. The preview above updates as you switch presets or swap colours.</p>
-</details>
-</div>
-</article>
-<article id=flag><figure class=media><video controls playsinline preload=none poster="gameplay-screen.jpg" style="width:100%;border-radius:18px;background:black" aria-label="Flag Rush gameplay demonstration" aria-describedby=desc src="flag-rush-demo.mp4"></video><figcaption class=note>Flag Rush gameplay. The in-game title reads “CAPTURE THE FLAG”.</figcaption></figure><div><small>03 / IMD 3005 · Sensor-Based Interaction</small><h3>Flag Rush</h3><p id=desc>Two players race to steal each other’s flag using handmade pressure controllers. Alternating left and right presses moves a character forward. A faster rhythm makes them run.</p><span class=tag>Arduino · Processing · Interaction design</span><p style="margin-top:20px"><a class=pill href="FlagRush.html">Read full case study →</a></p><details><summary>How I debugged a spinning player</summary><p>One character kept turning without a command. I checked the raw sensor readings. Three rested near 1,000, but one hovered around 370–375. That pointed to the sensor or its connection. I added a live display to see how each press translated into movement.</p><figure style="margin:16px 0"><img style="width:100%;max-height:310px;object-fit:contain;background:#ebece7" loading=lazy src="controller-prototype.jpg" alt="Handmade pressure controllers wired to the Arduino prototype"><figcaption>Controller prototype</figcaption></figure><p>Three testers picked up the alternating rhythm quickly, but turning was harder to understand. We adjusted timing and used separate thresholds for pressing and releasing to prevent accidental inputs.</p></details></div></article><article id=northline><a href="northline.webp" aria-label="Open the full Northline Crypto dashboard screenshot"><img style="display:block;width:100%;border-radius:14px" src="northline.webp" width="2048" alt="Northline Crypto dashboard with simulated account equity, daily profit and loss, Bitcoin quotes and exchange feed status"><span class=note style="display:block;margin-top:12px">View full dashboard ↗</span></a><div><small>04 / Trading software</small><div style="display:table;margin-top:14px;background:#d9eddf;color:#16563c;border-radius:28px;padding:6px 12px;font-size:14px">In progress</div><h3>Northline Crypto</h3><p>I’m building a paper trading bot that compares crypto prices across exchanges. It simulates buying on one exchange and selling on another to test whether the price difference covers fees and slippage.</p><span class=tag>Python · JavaScript · Market data</span><details><summary>Inside the dashboard</summary><p>I separated account equity from estimated trading opportunities so a potential gain is easy to distinguish from a simulated result. The dashboard also shows which exchanges are sending fresh quotes. I can pause new trades and export the journal to review each decision.</p><p style="margin-top:12px">The current version uses trading rules and virtual funds. I plan to explore AI-assisted analysis in a future version.</p></details></div></article>
-<div class=note style="margin-top:58px">The last two projects include interactive recreations with sample data.</div>
-<article><div class="stage blue"><div class="panel dark"><div class=row><strong>DevDash</strong><button id=toggle>Pause</button></div><svg viewBox="0 0 320 100" aria-hidden=true><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#728eff"/><stop offset="1" stop-color="#728eff" stop-opacity="0"/></linearGradient></defs><path d="M0 25H320M0 50H320M0 75H320" stroke="#ffffff26"/><path id=area fill="url(#g)"/><path id=curve stroke="#91abff" fill=none stroke-width=2 /></svg><div class=row><small>CPU usage</small><strong id=cpu></strong></div></div></div><div><small>05 / Desktop application</small><h3>DevDash</h3><p>I built a desktop dashboard that brings project tasks and live system activity into one window. Developers can keep an eye on memory, CPU and network usage while they work.</p><span class=tag>Electron · React · Recharts · WebSockets</span><details><summary>Technical approach</summary><p>I used a FastAPI backend to store projects and tasks, and WebSockets to stream changing metrics. A chart shows the recent trend alongside the current reading. The demo simulates CPU activity locally.</p></details></div></article>
-<article><div class="stage peach"><div class=panel><strong>JobTrackr</strong><div class=tabs><button aria-pressed=true>All</button><button aria-pressed=false>Applied</button><button aria-pressed=false>Interview</button></div><div id=jobs aria-live=polite></div></div></div><div><small>06 / Web application</small><h3>JobTrackr</h3><p>I built a responsive workspace for job seekers to track applications, interviews and follow-ups. Status filters help narrow a long list down to the next conversation.</p><span class=tag>React · JavaScript · REST APIs</span><p style="margin-top:20px"><a class=pill href="JobTrackr.html">Try live app &amp; case study →</a></p><details><summary>Interaction design</summary><p>I separated the application records from the selected filter so users can switch views without changing the underlying list. Select Interview in the demo to isolate upcoming conversations, then All to restore the full list.</p></details></div></article></section>
-<section><small>IMD 3005 / Processing</small><h2>Creative coding</h2><div class=studies><div><h3>Sound Spiral</h3><p>I mapped live audio to a spiral animation so changes in sound were visible in its motion.</p></div><div><h3>Colour Tracking</h3><p>I used a webcam to follow a chosen colour. Moving a coloured object in front of the camera controlled the visuals on screen.</p></div><div><h3>Halloween Scene</h3><p>I drew the scene with geometric shapes in Processing, then used timed rotations and translations to animate the lantern.</p></div></div></section><section id=about><h2>About me</h2><div><p>I’m interested in the small choices that help people use an interface, like which information comes first and what stays visible when a list gets long.</p><p>At Carleton, I’ve adapted course materials for accessibility by fixing reading order and breaking down dense tables. At Frugal Rock, I built an internal website to help the sales team track leads and follow-ups.</p><p>I expect to graduate in December 2027. I’m looking for a January or summer 2027 internship in Toronto, Ottawa or remotely in Canada.</p><a class=pill href="Rakesh_Rathakrishnan_Frontend.pdf" download>Download résumé ↓</a></div></section>
-<footer id=contact><h2>Let’s work together<em>.</em></h2><a class=pill href="mailto:rakesh.rathakrishnan1@gmail.com">rakesh.rathakrishnan1@gmail.com ↗</a><a href="https://www.linkedin.com/in/rakesh-rathakrishnan/">LinkedIn ↗</a><a href="https://github.com/RakeshRathakrishnan">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
-<script>
-const c=document.querySelector('canvas').getContext('2d');c.translate(600,600);c.strokeStyle='#244afa';c.lineWidth=3.4;
-for(let i=0;i<130;i++){let a=i*Math.PI/65;c.beginPath();c.ellipse(326*Math.cos(a),265*Math.sin(a),235,96,a*1.5+.6,0,Math.PI*2);c.stroke()}
-const el=id=>document.getElementById(id);let usd=false;
-function stock(){el('currency').textContent=usd?'USD ⇄':'CAD ⇄';el('cards').innerHTML=[['Nova Bloom',48,'#6754cd'],['Solar Drift',32,'#ff7146'],['Arctic Echo',75,'#13978b']].filter(([n])=>n.toLowerCase().includes(el('search').value.toLowerCase().trim())).map(([n,v,k])=>'<div class=item><i class=card style="--c:'+k+'"></i>'+n+'<b>$'+(v*(usd?.74:1)).toFixed(2)+'</b></div>').join('')||'No matching cards'}
-el('search').oninput=stock;el('currency').onclick=()=>{usd=!usd;stock()};stock();
-let running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-let values=Array.from({length:41},(_,i)=>Math.round(48+18*Math.sin(i*.6)+12*Math.sin(i*2.3)));
-function plot(){let d='M'+values.map((v,i)=>i*8+','+(100-v)).join(' L');el('curve').setAttribute('d',d);el('area').setAttribute('d',d+' L320 100 H0 Z');el('cpu').textContent=values[40]+'%';el('toggle').textContent=running?'Pause':'Play'}
-plot();el('toggle').onclick=()=>{running=!running;plot()};setInterval(()=>{if(running){values.shift();values.push(Math.round(15+70*Math.random()));plot()}},900);
-const tabs=document.querySelectorAll('.tabs button');tabs.forEach(b=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));el('jobs').innerHTML=[['UI Designer','Interview'],['Front-End Intern','Applied'],['Web Developer','Applied']].filter(r=>b.textContent==='All'||r[1]===b.textContent).map(r=>'<div class=item>'+r[0]+'<b>'+r[1]+'</b></div>').join('')});tabs[0].click()
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rakesh Rathakrishnan — Designer &amp; Front-End Engineer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23121417%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2730%27 fill=%27%23f5f1e8%27%3ERR%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Portfolio of Rakesh Rathakrishnan — Carleton University BIT Interactive Multimedia &amp; Design student building TradeFloor, A11yLens, Flag Rush, JobTrackr and Northline Crypto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rakesh Rathakrishnan — Designer &amp; Front-End Engineer">
+<meta property="og:description" content="Portfolio of Rakesh Rathakrishnan — Carleton University BIT Interactive Multimedia &amp; Design student building TradeFloor, A11yLens, Flag Rush, JobTrackr and Northline Crypto.">
+<meta property="og:url" content="https://rakeshrathakrishnan.github.io/Portfolio/">
+<meta property="og:image" content="https://rakeshrathakrishnan.github.io/Portfolio/northline.webp">
+<meta property="og:image:alt" content="Northline Crypto dashboard showing live paper-trading quotes and strategy telemetry">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preload" href="bb-inter-tight.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="bb-inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="bb-home.css">
+</head>
+<body>
+<a class="skip-link" href="#work">Skip to selected work</a>
 
-// A11yLens mini contrast preview (same WCAG formula as A11yLens.html)
-let aFg='#A3A6AD',aBg='#F8F8F4';
-function aLin(c){c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4)}
-function aLum(h){let [r,g,b]=[1,3,5].map(i=>aLin(parseInt(h.slice(i,i+2),16)));return 0.2126*r+0.7152*g+0.0722*b}
-function a11yRender(){let x=aLum(aFg),y=aLum(aBg),r=(Math.max(x,y)+0.05)/(Math.min(x,y)+0.05),pass=r>=4.5;
-el('a11yRatio').textContent=(Math.floor(r*100)/100).toFixed(2)+' : 1';
-let bd=el('a11yBadge');bd.textContent=pass?'✓ AA normal text':'✕ AA normal text';bd.style.background=pass?'#d9f2e3':'#fbe1de';bd.style.color=pass?'#0f5a33':'#8f1d13';
-let smp=el('a11ySample');smp.style.background=aBg;smp.style.color=aFg}
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(o=>o.setAttribute('aria-pressed',o===b));aFg=b.dataset.fg;aBg=b.dataset.bg;a11yRender()});
-el('a11ySwap').onclick=()=>{[aFg,aBg]=[aBg,aFg];a11yRender()};a11yRender();
-</script></html>
+<div class="cover">
+  <div class="steps" aria-hidden="true">
+    <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i><i class="s6"></i><i class="s7"></i>
+  </div>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top"><span class="brand-name">Rakesh Rathakrishnan</span><span class="brand-meta">Ottawa · BIT IMD</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Work</a><a href="#story">Story</a><a href="#contrast">Contrast check</a><a href="#contact">Contact</a>
+        <a class="resume" href="Rakesh_Rathakrishnan_Resume.pdf">Résumé PDF ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <p class="kicker">Seeking Summer 2027 Product Design &amp; Front-End Internships · Ottawa / Toronto</p>
+      <h1 id="hero-h">Software shaped by <span class="hl">real tables,</span> noisy sensors, and fifty broken decks.</h1>
+      <div class="hero-row">
+        <div class="hero-aside">
+          <p class="hero-lead">I’m a third-year Interactive Multimedia &amp; Design student at Carleton University (Minor in Biology). I design and engineer tools for friction I’ve actually run into—crowded trading-card tables at Rocky Collects, inaccessible course slideshows, drifting Arduino pressure sensors, live crypto spreads, and internship applications.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">Explore selected work ↓</a>
+            <a class="btn btn-secondary" href="Rakesh_Rathakrishnan_Resume.pdf">Résumé (PDF) ↗</a>
+            <a class="text-link" href="https://github.com/RakeshRathakrishnan" target="_blank" rel="noopener">GitHub ↗<span class="vh"> (opens in new tab)</span></a>
+            <a class="text-link" href="mailto:rakesh.rathakrishnan1@gmail.com">Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="index" aria-label="Project index">
+      <div class="wrap">
+      <ol>
+        <li><a href="#tradefloor"><span class="n" aria-hidden="true">01</span><span class="t">TradeFloor</span><span class="k">Mobile / Full-stack</span></a></li>
+        <li><a href="#a11ylens"><span class="n" aria-hidden="true">02</span><span class="t">A11yLens</span><span class="k">WCAG auditor</span></a></li>
+        <li><a href="#flagrush"><span class="n" aria-hidden="true">03</span><span class="t">Flag Rush</span><span class="k">Arduino / Serial</span></a></li>
+        <li><a href="#jobtrackr"><span class="n" aria-hidden="true">04</span><span class="t">JobTrackr + Ext</span><span class="k">Web + Chrome MV3</span></a></li>
+        <li><a href="#northline"><span class="n" aria-hidden="true">05</span><span class="t">Northline Crypto v2</span><span class="k">Python / WebSockets</span></a></li>
+      </ol>
+      </div>
+    </nav>
+  </section>
+</div>
+
+<main>
+<section class="lab-sec" id="contrast" aria-labelledby="lab-h">
+  <form class="wrap lab" id="lab" novalidate>
+    <div class="lab-intro-col">
+      <p class="tab">From A11yLens</p>
+      <h2 id="lab-h">Contrast check</h2>
+      <p class="lab-intro">Change the text or background colour. The sample updates, and the ratio is calculated with the WCAG relative-luminance formula.</p>
+      <a href="A11yLens.html">Open A11yLens ↗</a>
+    </div>
+    <div class="specimen" id="specimen">
+      <p class="sp-title">Software shaped by real tables, noisy sensors, and fifty broken decks.</p>
+      <p class="sp-body">Sample text at 16 px, shown in the colours you choose.</p>
+      <span class="sp-ui">Button outline</span>
+    </div>
+    <div class="lab-side">
+      <div class="ratio-block">
+        <output class="ratio" id="ratio" for="fg-hex bg-hex">6.71 : 1</output>
+        <span class="ratio-label">Contrast ratio</span>
+        <span class="stale-tag" id="stale-tag" hidden>Out of date</span>
+      </div>
+      <div class="controls">
+        <div class="field">
+          <label for="fg-hex">Text colour</label>
+          <div class="inputs">
+            <input type="color" id="fg-pick" value="#ffffff" aria-label="Text colour picker">
+            <input type="text" id="fg-hex" value="#FFFFFF" spellcheck="false" autocomplete="off" aria-describedby="colour-err">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bg-hex">Background colour</label>
+          <div class="inputs">
+            <input type="color" id="bg-pick" value="#1f3bff" aria-label="Background colour picker">
+            <input type="text" id="bg-hex" value="#1F3BFF" spellcheck="false" autocomplete="off" aria-describedby="colour-err">
+          </div>
+        </div>
+        <button type="button" class="reset" id="reset">Reset</button>
+      </div>
+      <p class="err" id="colour-err" role="alert"></p>
+      <div>
+        <div class="checks" id="checks">
+          <span>AA normal text <b class="pass" id="aa-n">Pass</b></span>
+          <span>AA large text <b class="pass" id="aa-l">Pass</b></span>
+          <span>AAA normal text <b class="fail" id="aaa-n">Fail</b></span>
+          <span>UI parts <b class="pass" id="ui">Pass</b></span>
+        </div>
+        <p class="lab-note">Pass needs 4.5 : 1 for normal text, 3 : 1 for large text and UI parts, and 7 : 1 for AAA normal text.</p>
+      </div>
+    </div>
+    <p class="vh" id="live" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="work-head" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">Every project began as a real bottleneck.</h2>
+    <p>Four case studies you can open and try, followed by Northline Crypto.</p>
+  </div>
+</section>
+
+<article class="feature tf" id="tradefloor" aria-labelledby="tf-h">
+  <div class="wrap">
+    <div class="copy">
+      <p class="label">01 · Flagship · Trading card vendor app · Rocky Collects</p>
+      <h3 id="tf-h">TradeFloor <small>formerly CardStock</small></h3>
+      <p class="hook">Two Luffy cards share a number. Their displayed prices are $271.45 apart.</p>
+      <p>I run Rocky Collects, a trading card business in Ontario. I first built this as CardStock, then rebuilt it into TradeFloor to help vendors answer three questions at the table: Which printing am I holding? What can I offer? What did I earn when it sold?</p>
+      <dl class="meta"><dt>Role</dt><dd>Made by Rakesh</dd><dt>Stack</dt><dd>React 18 · TypeScript · Express + SQLite · Capacitor iOS</dd></dl>
+      <div class="links">
+        <a class="arrow-link" href="TradeFloor.html">Read the TradeFloor case study →</a>
+        <a class="arrow-link" href="https://github.com/RakeshRathakrishnan/TradeFloor" target="_blank" rel="noopener">GitHub ↗<span class="vh"> (opens in new tab)</span></a>
+      </div>
+    </div>
+    <div class="media"><figure>
+      <div class="tf-devices">
+        <div class="laptop"><img src="bb-tradefloor-dashboard.webp" alt="TradeFloor desktop dashboard for the Northline Cards &amp; Slabs demo workspace, showing revenue, profit, inventory and sales charts beside the Deal Desk panel" width="1800" height="1125" loading="lazy" decoding="async"></div>
+        <div class="laptop-base" style="margin-left:7.5%" aria-hidden="true"></div>
+        <div class="phone"><img src="bb-tradefloor-deal-desk-mobile.webp" alt="TradeFloor mobile Deal Desk, showing cash payout, market comp, projected profit and buy-rate controls" width="780" height="1688" loading="lazy" decoding="async"></div>
+      </div>
+      <figcaption>TradeFloor screenshots with demo data (Northline Cards &amp; Slabs demo workspace). Desktop dashboard with the Deal Desk panel, and the mobile Deal Desk.</figcaption>
+    </figure></div>
+
+    <div class="desk-row">
+      <div class="desk-copy">
+        <h4>Try the Deal Desk math</h4>
+        <p>Switch between Cash Buy and Trade-In Credit, then move the offer rate. The offer and projected margin update from the $272.97 market price of the parallel Luffy card.</p>
+      </div>
+      <div class="mini-desk" role="group" aria-label="Interactive TradeFloor Deal Desk preview">
+        <div class="desk-head">
+          <small>Deal Desk · Table Preview</small>
+          <span class="desk-pill">Show Mode</span>
+        </div>
+        <p class="desk-card-title">OP01-024 · Monkey.D.Luffy (Parallel)</p>
+        <p class="desk-card-sub">Romance Dawn · Est. Market $272.97 · Sample table math</p>
+        <div class="desk-toggle" role="group" aria-label="Deal mode">
+          <button type="button" id="tfCashBtn" aria-pressed="true">Cash Buy</button>
+          <button type="button" id="tfTradeBtn" aria-pressed="false">Trade-In Credit</button>
+        </div>
+        <div class="desk-controls">
+          <label for="tfRate"><span>Offer rate</span><span id="tfRateLabel">70%</span></label>
+          <input id="tfRate" type="range" min="50" max="90" step="5" value="70">
+        </div>
+        <div class="desk-output" aria-live="polite">
+          <div class="desk-stat accent">
+            <small id="tfOfferTitle">Cash Offer</small>
+            <output id="tfOffer" for="tfRate">$191.08</output>
+          </div>
+          <div class="desk-stat">
+            <small>Projected Margin</small>
+            <output id="tfMargin" for="tfRate">$81.89</output>
+          </div>
+        </div>
+        <p class="desk-note">In TradeFloor’s full Deal Desk, toggling <strong>Customer View</strong> keeps the offer visible across the table while hiding your cost basis and margin.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="feature a11y" id="a11ylens" aria-labelledby="a11y-h">
+  <div class="wrap">
+    <div class="media"><figure>
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="bb-a11ylens-cvd-preview.webp" alt="A11yLens preview and colour-vision simulation, comparing status shown by colour only with status shown by colour, icon and label" width="1264" height="830" loading="lazy" decoding="async">
+      </div>
+      <figcaption>A11yLens live tool: preview and colour-vision simulation.</figcaption>
+    </figure></div>
+    <div class="copy">
+      <p class="label">02 · Accessibility tool · Carleton University</p>
+      <h3 id="a11y-h">A11yLens.</h3>
+      <p class="hook">Check a colour pair against WCAG contrast rules, and see what happens when colour is the only cue.</p>
+      <p>Checking contrast pairs one hex code at a time kept slowing down real slide reviews. I built A11yLens as a browser-native auditor using the WCAG relative-luminance formula. It reports AA/AAA results, auto-fixes failing foregrounds while preserving hue, and simulates four colour-vision deficiencies.</p>
+      <p>Built while working as a Digital Accessibility Support Assistant at Carleton University (Fall 2026), where I remediated 50+ course slideshows.</p>
+      <dl class="meta"><dt>Role</dt><dd>Made by Rakesh</dd><dt>Stack</dt><dd>HTML · CSS · JavaScript · WCAG 2.1 / 2.2</dd></dl>
+      <div class="links"><a class="arrow-link" href="A11yLens.html">Open the live auditor &amp; case study →</a></div>
+    </div>
+  </div>
+</article>
+
+<article class="feature fr" id="flagrush" aria-labelledby="fr-h">
+  <div class="wrap">
+    <div class="num" aria-hidden="true">03</div>
+    <div class="copy">
+      <p class="label">Physical computing · IMD 3005 · Hardware + game</p>
+      <h3 id="fr-h">Flag Rush.</h3>
+      <p class="hook">Capture the Flag, played by pressing handheld sensors instead of keys.</p>
+      <p>A two-player Capture the Flag game controlled by handheld pressure sensors instead of a keyboard. Each player holds two force sensitive resistors, one for each hand. An Arduino Uno reads the four sensors and sends commands over Serial to a game built in Processing.</p>
+      <p>The controller started as a foot-based idea and was changed to a handheld design. The case study includes an interactive sensor simulator.</p>
+      <dl class="meta"><dt>Role</dt><dd>Course project, built by Rakesh</dd><dt>Stack</dt><dd>Arduino Uno · Force-sensing resistors · Processing · Serial</dd></dl>
+      <div class="links"><a class="arrow-link" href="FlagRush.html">Read the case study &amp; sensor simulator →</a></div>
+    </div>
+    <div class="media"><figure>
+      <div class="fr-devices">
+        <div class="monitor"><img src="bb-flagrush-gameplay.webp" alt="Flag Rush game screen titled Capture the Flag, with a blue half and a red half, each with a flag base" width="1400" height="883" loading="lazy" decoding="async"></div>
+        <div class="photo"><img src="bb-flagrush-handheld.webp" alt="A hand pressing two sensor modules on the right-hand controller box" width="528" height="697" loading="lazy" decoding="async"></div>
+      </div>
+      <figcaption>Left: Flag Rush gameplay. Right: handheld play, pressing the sensors with two fingers.</figcaption>
+    </figure></div>
+  </div>
+</article>
+
+<article class="feature jt" id="jobtrackr" aria-labelledby="jt-h">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">04 · Web app &amp; Chrome extension (MV3)</p>
+      <h3 id="jt-h">JobTrackr &amp; Helper Extension.</h3>
+    </div>
+    <div class="side">
+      <p class="hook">A workspace for tracking job applications, interviews and follow-ups in one place.</p>
+    </div>
+    <div class="media"><figure>
+      <div class="jt-board">
+        <div>
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="bb-jobtrackr-board.webp" alt="JobTrackr application tracker in board view with sample data, showing Saved, Applied, Interview, Offer and Closed columns" width="1240" height="1280" loading="lazy" decoding="async">
+          </div>
+          <figcaption>JobTrackr board view on the portfolio, with sample data.</figcaption>
+        </div>
+        <div class="jt-aside copy">
+          <p>Applying for Summer 2027 internships meant re-typing the same details across job boards while losing track of deadlines. JobTrackr is a board-and-table tracker with search, status filters, deadline badges and CSV export, plus a companion Chrome extension (Manifest V3).</p>
+          <dl class="meta"><dt>Role</dt><dd>Made by Rakesh</dd><dt>Stack</dt><dd>HTML · CSS · JavaScript · React (original UI) · Manifest V3</dd></dl>
+          <div class="links"><a class="arrow-link" href="JobTrackr.html">Try the live app &amp; case study →</a></div>
+        </div>
+      </div>
+    </figure></div>
+  </div>
+</article>
+
+<section class="northline" id="northline" aria-labelledby="nl-h">
+  <div class="wrap">
+    <div class="nl-copy">
+      <p class="label">05 · Paper trading system · Python &amp; WebSockets</p>
+      <h2 id="nl-h">Northline Crypto v2.</h2>
+      <p>A read-only market data and paper-trading engine streaming live public quotes from Coinbase Exchange and Kraken (with Binance BTC/USDT as reference)—zero real orders, wallets, or API secrets.</p>
+      <p>v2 adds a single-exchange rolling mean-reversion <strong>dip-buy / take-profit</strong> strategy alongside the original paired-arbitrage mode, a <code>0.08%</code> wide-spread guard with per-venue rolling history (so venue switches never mix price baselines), a <code>$200 CAD</code> virtual balance with a <code>$4 CAD</code> daily loss shutdown, and <strong>30 passing automated tests</strong>.</p>
+      <dl class="meta"><dt>Role</dt><dd>Made by Rakesh</dd><dt>Stack</dt><dd>Python 3 · Coinbase + Kraken WebSockets</dd></dl>
+    </div>
+    <div class="nl-media"><figure>
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="bb-northline.webp" alt="Northline Crypto dashboard showing live paper-trading quotes and strategy telemetry" width="1400" height="741" loading="lazy" decoding="async">
+      </div>
+      <figcaption>Northline Crypto dashboard with paper-trading quotes and strategy telemetry.</figcaption>
+      <ul class="nl-stats" aria-label="Northline Crypto facts">
+        <li><b>$200 CAD</b><span>virtual balance</span></li>
+        <li><b>$4 CAD</b><span>daily loss shutdown</span></li>
+        <li><b>30</b><span>passing automated tests</span></li>
+      </ul>
+    </figure></div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="left">
+      <p class="label">Outside the code · How these worlds connect</p>
+      <h2 id="story-h">Most of my design instincts came from <span class="hl">places without a Figma file.</span></h2>
+    </div>
+    <div class="right">
+      <p>Running a trading-card booth teaches you how fast an interface needs to be when someone is standing across the table. Coordinating live events teaches you to plan for changing requirements. Fixing fifty university slide decks teaches you that accessibility isn’t a final checklist—it’s structure.</p>
+      <p>Studying both Interactive Multimedia &amp; Design and Biology keeps me curious about how systems behave under real-world constraints, and how clear interfaces make complex information legible.</p>
+    </div>
+    <div class="edu">
+      <h3>Education &amp; Credentials</h3>
+      <ul>
+        <li><strong>Carleton University</strong> — BIT, Interactive Multimedia &amp; Design, Minor in Biology (Expected Dec. 2028)</li>
+        <li><strong>Algonquin College</strong> — Advanced Diploma in Applied Arts – Design</li>
+        <li>Google UX Design (Foundations) · IBM Web Development Fundamentals · Google IT Support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <div class="exp-head">
+      <h2 id="exp-h">Experience.</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <div><h3>Digital Accessibility Support Assistant</h3><p class="when">Fall 2026</p></div>
+        <div><p class="org">Carleton University · Ottawa</p>
+        <p>Remediated 50+ course slideshows for WCAG accessibility—fixing reading order, tightening heading hierarchy, and splitting dense tables into scannable sections. Built A11yLens alongside this work, helping cut review time in half.</p></div>
+      </li>
+      <li>
+        <div><h3>Founder &amp; Vendor</h3><p class="when">Ongoing</p></div>
+        <div><p class="org">Rocky Collects · Ontario</p>
+        <p>Buy, grade, and sell Pokémon and One Piece trading cards at shows like Hobby Con Ottawa. The table-side friction of matching parallel printings and pricing trade-ins became CardStock—and grew into TradeFloor.</p></div>
+      </li>
+      <li>
+        <div><h3>Technical Design &amp; Sales Consultant</h3><p class="when">Apr – Nov 2025</p></div>
+        <div><p class="org">Frugal Rock</p>
+        <p>Translated client requirements, measurements, and architectural plans into cabinetry layouts and coordinated installation timelines. Built an internal website to organize client info, track leads, and improve follow-ups.</p></div>
+      </li>
+      <li>
+        <div><h3>Co-Owner</h3><p class="when">Jan 2022 – Present</p></div>
+        <div><p class="org">Serenity Events</p>
+        <p>Manage schedules, budgets, vendor relationships, promotion, and on-site delivery across multiple overlapping events—resolving live operational changes to keep everything on schedule.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact-main">
+      <p class="label">Summer 2027 Internships · Ottawa / Toronto / Remote</p>
+      <h2 id="contact-h">Let’s build something <span class="hl">useful.</span></h2>
+      <p>I’m looking for Summer 2027 Front-End Engineering, UI/UX, or Product Design internships where design craft and shipping real code sit at the same table. Happy to walk through any of these builds live.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:rakesh.rathakrishnan1@gmail.com">rakesh.rathakrishnan1@gmail.com ↗</a>
+        <a class="btn btn-secondary" href="Rakesh_Rathakrishnan_Resume.pdf">Download Résumé ↗</a>
+      </div>
+    </div>
+    <ul class="contact-links">
+      <li><a href="https://github.com/RakeshRathakrishnan" target="_blank" rel="noopener"><span>GitHub</span><span class="sub">@RakeshRathakrishnan ↗</span><span class="vh"> (opens in new tab)</span></a></li>
+      <li><a href="https://github.com/RakeshRathakrishnan/TradeFloor" target="_blank" rel="noopener"><span>TradeFloor Source</span><span class="sub">Full-stack + iOS ↗</span><span class="vh"> (opens in new tab)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/rakesh-rathakrishnan/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="sub">/in/rakesh-rathakrishnan ↗</span><span class="vh"> (opens in new tab)</span></a></li>
+      <li><a href="Rakesh_Rathakrishnan_Resume.pdf"><span>Résumé PDF</span><span class="sub">Updated 2026 ↗</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Rakesh Rathakrishnan · Hand-coded in Ottawa</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var DEFAULT = {fg:"#FFFFFF", bg:"#1F3BFF"};
+  var state = {fg:DEFAULT.fg, bg:DEFAULT.bg};
+  var $ = function(id){return document.getElementById(id);};
+  var lab = $("lab"), specimen = $("specimen");
+  var NAMES = {fg:"text", bg:"background"};
+  function norm(v){
+    v = String(v).trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(v)) v = v.split("").map(function(c){return c+c;}).join("");
+    return /^[0-9a-f]{6}$/i.test(v) ? "#" + v.toUpperCase() : null;
+  }
+  // A value that could still become a valid colour while the visitor types (#, #1F3B, 1f3bff…).
+  function partial(v){ return /^#?[0-9a-f]{0,6}$/i.test(String(v).trim()); }
+  function lin(c){ c = c/255; return c <= 0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+  function lum(hex){
+    var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16);
+    return 0.2126*lin(r) + 0.7152*lin(g) + 0.0722*lin(b);
+  }
+  function contrast(a,b){ var x = lum(a), y = lum(b); return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05); }
+  function fmt(r){ return (Math.floor(r*100)/100).toFixed(2) + " : 1"; }
+  function mark(id, ok){ var el = $(id); el.textContent = ok ? "Pass" : "Fail"; el.className = ok ? "pass" : "fail"; }
+  var pending = {fg:false, bg:false};
+  function invalidFields(){
+    return ["fg","bg"].filter(function(w){ return pending[w] || $(w + "-hex").getAttribute("aria-invalid") === "true"; });
+  }
+  var announceTimer;
+  function render(announce){
+    specimen.style.setProperty("--sp-fg", state.fg);
+    specimen.style.setProperty("--sp-bg", state.bg);
+    var r = contrast(state.fg, state.bg);
+    $("ratio").textContent = fmt(r);
+    var bad = invalidFields();
+    if (bad.length){
+      lab.classList.add("is-stale");
+      $("stale-tag").hidden = false;
+      ["aa-n","aa-l","aaa-n","ui"].forEach(function(id){ $(id).textContent = "Out of date"; $(id).className = "stale"; });
+      return;
+    }
+    lab.classList.remove("is-stale");
+    $("stale-tag").hidden = true;
+    mark("aa-n", r >= 4.5); mark("aa-l", r >= 3); mark("aaa-n", r >= 7); mark("ui", r >= 3);
+    if (announce){
+      clearTimeout(announceTimer);
+      announceTimer = setTimeout(function(){
+        $("live").textContent = "Contrast " + fmt(r) + ". AA normal text " + (r >= 4.5 ? "passes" : "fails") + ".";
+      }, 400);
+    }
+  }
+  function setInvalid(which, on){
+    var input = $(which + "-hex");
+    if (on) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+  function showError(){
+    var bad = invalidFields();
+    if (!bad.length){ $("colour-err").textContent = ""; return; }
+    var names = bad.map(function(w){ return NAMES[w]; }).join(" and ");
+    $("colour-err").textContent = "Enter a hex colour like #1F3BFF for the " + names + " colour. The ratio and checks are out of date; the sample still shows the last valid colours (" + state.fg + " on " + state.bg + ").";
+  }
+  function syncInputs(){
+    $("fg-hex").value = state.fg; $("bg-hex").value = state.bg;
+    $("fg-pick").value = state.fg.toLowerCase(); $("bg-pick").value = state.bg.toLowerCase();
+    setInvalid("fg", false); setInvalid("bg", false);
+    $("colour-err").textContent = "";
+    pending.fg = pending.bg = false;
+  }
+  function fromText(which, commit){
+    var input = $(which + "-hex");
+    var raw = input.value.trim();
+    // While typing, only accept a full 6-digit value; shorthand (#abc) is expanded on blur/Enter.
+    if (!commit && !/^#?[0-9a-f]{6}$/i.test(raw)){
+      if (raw === "" || partial(raw)){
+        // Still being typed: not invalid yet, but the shown result no longer matches the field, so mark it out of date.
+        setInvalid(which, false);
+        pending[which] = raw === "" || norm(raw) !== state[which];
+      }
+      else { setInvalid(which, true); pending[which] = false; }
+      showError(); render(false);
+      return;
+    }
+    var v = norm(raw);
+    if (!v){
+      if (raw === ""){
+        if (commit){ input.value = state[which]; setInvalid(which, false); }
+        else { setInvalid(which, false); }
+        showError(); render(false);
+        return;
+      }
+      setInvalid(which, true);
+      showError(); render(false);
+      return;
+    }
+    state[which] = v;
+    pending[which] = false;
+    if (commit || input.value !== v) input.value = v;
+    setInvalid(which, false);
+    $(which + "-pick").value = v.toLowerCase();
+    showError();
+    render(true);
+  }
+  ["fg","bg"].forEach(function(which){
+    $(which + "-pick").addEventListener("input", function(e){
+      pending[which] = false;
+      state[which] = e.target.value.toUpperCase();
+      $(which + "-hex").value = state[which];
+      setInvalid(which, false);
+      showError();
+      render(true);
+    });
+    $(which + "-hex").addEventListener("input", function(){ fromText(which, false); });
+    $(which + "-hex").addEventListener("change", function(){ fromText(which, true); });
+    $(which + "-hex").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); fromText(which, true); } });
+    $(which + "-hex").addEventListener("blur", function(){ fromText(which, true); });
+  });
+  $("reset").addEventListener("click", function(){
+    state.fg = DEFAULT.fg; state.bg = DEFAULT.bg;
+    syncInputs(); render(false);
+    $("live").textContent = "Colours reset. Contrast " + fmt(contrast(state.fg, state.bg)) + ".";
+  });
+  lab.addEventListener("submit", function(e){ e.preventDefault(); });
+  render(false);
+
+  // Deal Desk preview kept from the previous homepage
+  var MARKET = 272.97;
+  var rateEl = $("tfRate"), rateLabel = $("tfRateLabel"), offerEl = $("tfOffer"), marginEl = $("tfMargin");
+  var offerTitle = $("tfOfferTitle"), cashBtn = $("tfCashBtn"), tradeBtn = $("tfTradeBtn");
+  var mode = "cash";
+  function money(n){ return "$" + n.toFixed(2); }
+  function updateDesk(){
+    var r = Number(rateEl.value);
+    rateLabel.textContent = r + "%";
+    rateEl.setAttribute("aria-valuetext", r + "%");
+    var offer = MARKET * (r / 100);
+    offerTitle.textContent = mode === "cash" ? "Cash Offer" : "Trade-In Credit";
+    offerEl.textContent = money(offer);
+    marginEl.textContent = money(MARKET - offer);
+  }
+  cashBtn.addEventListener("click", function(){
+    mode = "cash";
+    cashBtn.setAttribute("aria-pressed", "true");
+    tradeBtn.setAttribute("aria-pressed", "false");
+    rateEl.value = "70";
+    updateDesk();
+  });
+  tradeBtn.addEventListener("click", function(){
+    mode = "trade";
+    tradeBtn.setAttribute("aria-pressed", "true");
+    cashBtn.setAttribute("aria-pressed", "false");
+    rateEl.value = "80";
+    updateDesk();
+  });
+  rateEl.addEventListener("input", updateDesk);
+  updateDesk();
+})();
+</script>
+</body>
+</html>

@@ -2,248 +2,37 @@
 <html lang=en id=top>
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
-<link rel=icon href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23121417%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2730%27 fill=%27%23f5f1e8%27%3ERR%3C/text%3E%3C/svg%3E">
 <title>JobTrackr — Application tracker &amp; case study · Rakesh Rathakrishnan</title>
 <meta name="description" content="JobTrackr by Rakesh Rathakrishnan: a live browser-based job application tracker with board and table views, deadline badges, CSV export, a saved applicant profile and an autofill helper demo.">
-<style>
+<!-- Fix pass 2: Open Graph tags for link previews -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="JobTrackr — Application tracker &amp; case study · Rakesh Rathakrishnan">
+<meta property="og:description" content="JobTrackr by Rakesh Rathakrishnan: a live browser-based job application tracker with board and table views, deadline badges, CSV export, a saved applicant profile and an autofill helper demo.">
+<meta property="og:url" content="https://rakeshrathakrishnan.github.io/Portfolio/JobTrackr.html">
 
-*{box-sizing:border-box}
-body{margin:auto;padding:0 5%;max-width:1270px;background:#f8f8f4;color:#15191c;font:17px/1.55 Arial,sans-serif}
-nav,footer{border-bottom:1px solid #c3c9c7;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer{border-bottom:0;border-top:1px solid #c3c9c7}
-a{color:#2245d9;text-underline-offset:4px}
-small,label,.lbl{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase}
-h1,h2,h3{letter-spacing:-.055em;line-height:1.04;margin:18px 0}
-h1{font-size:clamp(52px,7.5vw,99px);letter-spacing:-.065em}
-h2{font-size:clamp(34px,4vw,55px)}
-h3{font-size:25px}
-p{color:#454e54;max-width:58ch}
-.lead{font-size:23px;line-height:1.35;color:#2b3238}
-.kicker{color:#2245d9}
-.hero,.case{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;padding:68px 0;border-bottom:1px solid #c3c9c7}
-.hero{align-items:start}
-.block{padding:64px 0;border-bottom:1px solid #c3c9c7}
-.toolhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.toolhead p{margin:0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-.card{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
-.card h3{margin-top:6px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
-.tags li{border:1px solid #c3c9c7;border-radius:30px;padding:4px 13px;font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#3d434a;background:#fff}
-.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 0;border-bottom:1px solid #c3c9c7;padding:26px 0}
-.meta div{padding:0 22px;border-left:1px solid #c3c9c7}
-.meta div:first-child{padding-left:0;border-left:0}
-.meta dt{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase;color:#2245d9}
-.meta dd{margin:6px 0 0;color:#2b3238}
-button{font:inherit;cursor:pointer}
-.btn{border-radius:40px;padding:11px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:500 15px Arial;display:inline-block;text-decoration:none}
-.btn:hover{background:#254bf5;border-color:#254bf5;text-decoration:none}
-.btn[aria-pressed=true]{background:#18191b;color:#fff;border-color:#18191b}
-.btn[aria-pressed=false]{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
-.btn[aria-pressed=false]:hover{background:#dfe3f5;border-color:#dfe3f5}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
-.seg button{font-size:14px;padding:9px 15px}
-.herofig{margin:0}
-.herofig video{display:block;width:100%;border-radius:18px;background:#000}
-figure{margin:0}
-figcaption,.note{font:13px/1.6 monospace;color:#4b4e57;margin-top:12px}
-.media{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-.media img{display:block;width:100%;height:auto;border-radius:16px;background:#ebece7}
-.media .wide{grid-column:1/-1}
-.media .wide video{display:block;width:100%;border-radius:18px;background:#000}
-
-code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#eef0ee;padding:1px 5px;border-radius:5px}
-.formula{background:#131724;color:#e8ecff;border-radius:16px;padding:20px 22px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:18px 0}
-.formula b{color:#91abff;font-weight:normal}
-ol.steps,ul.steps{padding-left:20px;color:#454e54;max-width:58ch}
-ol.steps li,ul.steps li{margin:8px 0}
-.next{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
-.next a{display:block;background:#fff;border:1px solid #dcdedb;border-radius:18px;padding:22px;text-decoration:none;color:#15191c}
-.next a:hover{border-color:#2245d9}
-.next small{color:#2245d9}
-.next b{display:block;font-size:24px;letter-spacing:-.04em;margin-top:6px}
-.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media(max-width:860px){
-.hero,.case,.grid2,.sim,.media{grid-template-columns:1fr;gap:24px}
-.hero,.case{padding:38px 0}.block{padding:40px 0}.lead{font-size:20px}
-.meta{grid-template-columns:1fr;gap:16px}.meta div{padding:0;border-left:0}
-.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}
-.flow{gap:22px}
-.takeaways,.next{grid-template-columns:1fr}
-.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stats div{padding:10px}
-}
-
-/* Flag Rush additions */
-.media.four{grid-template-columns:repeat(4,1fr);align-items:start}
-.media.four .tall img{aspect-ratio:4/5;object-fit:cover}
-.media.four .wide img{width:100%}
-.code{background:#131724;color:#e8ecff;border-radius:16px;padding:18px 20px;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:14px 0}
-.code b{color:#91abff;font-weight:normal}
-.code i{color:#8f99bf;font-style:normal}
-.consts{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
-.consts th,.consts td{text-align:left;padding:10px 6px;border-top:1px solid #e1e3e0;vertical-align:top}
-.consts td:nth-child(2){font:14px ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
-.serial{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0}
-.serial li{font:14px ui-monospace,Menlo,Consolas,monospace;background:#131724;color:#e8ecff;border-radius:8px;padding:5px 10px}
-.legend i.dash{height:0;border-top:2px dashed #c9d0ea;background:none!important}
-.legend i.dot2{height:0;border-top:2px dotted #ff9d92;background:none!important}
-.pad small .pin{display:block;font:11px monospace;opacity:.8}
-@media(max-width:860px){.media.four{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.media.four{grid-template-columns:1fr}}
-
-/* JobTrackr additions */
-.hero{grid-template-columns:1.1fr .9fr}
-.herocard{background:#ffdbb9;border-radius:20px;padding:clamp(18px,2.6vw,30px)}
-.herocard .mini{background:#fff;border-radius:16px;padding:18px;box-shadow:0 18px 34px #132b431c}
-.herocard .mini strong{font-size:20px;letter-spacing:-1px}
-.mini .mrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #8884;font-size:14px}
-.mini .mrow:first-of-type{margin-top:10px}
-.mini .mrow b{font-weight:bold}
-.app{background:#fff;border:1px solid #dcdedb;border-radius:22px;padding:clamp(14px,2.2vw,28px);box-shadow:0 12px 30px #07131a0d}
-.samplebar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff6e6;border:1px solid #f1d7a8;margin-bottom:20px}
-.samplebar p{margin:0;font-size:14px;color:#4a3a1a;max-width:none}
-.sampletag{background:#18191b;color:#fff;border-radius:30px;padding:3px 11px;font:bold 12px monospace;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
-.summary div{background:#131724;color:#e8ecff;border-radius:16px;padding:14px 16px}
-.summary small{color:#aeb8dc;display:block}
-.summary b{display:block;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.05em;line-height:1.15}
-.summary .warn b{color:#ffc27a}
-.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
-.search label{display:block;margin-bottom:6px}
-input[type=search],input[type=text],input[type=url],input[type=date],select,textarea{width:100%;padding:11px 14px;border:1px solid #b9bebc;border-radius:10px;font:16px Arial,sans-serif;background:#f8f9fb;color:#15191c}
-textarea{min-height:90px;resize:vertical}
-.viewtoggle{display:flex;gap:8px}
-.viewtoggle button{font-size:14px;padding:9px 15px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
-.filters button{font-size:14px;padding:8px 14px}
-.filters button span{opacity:.75;margin-left:4px}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0 18px}
-.toolbar .left,.toolbar .right{display:flex;flex-wrap:wrap;gap:8px}
-.btn.ghost{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
-.btn.ghost:hover{background:#dfe3f5;border-color:#dfe3f5}
-.btn.danger{background:#fff;color:#8f1d13;border-color:#e3b4ae}
-.btn.danger:hover{background:#fbe1de;border-color:#e3b4ae}
-.btn.small{padding:6px 11px;font-size:13px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:disabled:hover{background:#eceef7;border-color:#d6daea}
-/* board */
-.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
-.col{background:#f3f4f0;border:1px solid #e1e3e0;border-radius:16px;padding:12px;min-height:140px}
-.col h3{font-size:16px;letter-spacing:-.01em;margin:2px 0 10px;display:flex;justify-content:space-between;align-items:center}
-.col h3 span{font:bold 12px monospace;background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:1px 8px}
-.col[data-status=Interview]{background:#eef1fb}
-.col[data-status=Offer]{background:#e8f5ec}
-.job{background:#fff;border:1px solid #dcdedb;border-radius:12px;padding:12px;margin-bottom:10px}
-.job h4{margin:0;font-size:16px;letter-spacing:-.01em;overflow-wrap:anywhere}
-.job .role{font-size:14px;color:#2b3238;margin:2px 0;overflow-wrap:anywhere}
-.job .loc{font-size:13px;color:#4b4e57;margin:0 0 8px}
-.job .notes{font-size:13px;color:#454e54;margin:8px 0 0;overflow-wrap:anywhere}
-.job .meta2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
-.badge{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:2px 9px;font:bold 12px Arial;white-space:nowrap}
-.u-overdue{background:#fbe1de;color:#8f1d13}
-.u-soon{background:#fdeccf;color:#6b3e00}
-.u-upcoming{background:#e3e9fb;color:#1d338f}
-.u-none{background:#eceeec;color:#3d434a}
-.u-closed{background:#eceeec;color:#3d434a}
-.jobbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.move{border-radius:30px;border:1px solid #c3c9c7;background:#fff;color:#15191c;font:500 13px Arial;padding:5px 9px}
-.move:hover:not(:disabled){border-color:#2245d9;color:#2245d9}
-.move:disabled{opacity:.35;cursor:not-allowed}
-.linkish{background:none;border:none;color:#2245d9;text-decoration:underline;text-underline-offset:3px;font:500 13px Arial;padding:5px 4px}
-.empty{font-size:13px;color:#5a5e66;margin:6px 0;font-style:italic}
-/* table */
-.tablewrap{overflow-x:auto;border:1px solid #e1e3e0;border-radius:14px}
-table.jobs{width:100%;border-collapse:collapse;font-size:15px;margin:0}
-table.jobs th,table.jobs td{text-align:left;padding:11px 12px;border-top:1px solid #e8eae7;vertical-align:top}
-table.jobs thead th{border-top:0;background:#f3f4f0;font:bold 11px monospace;letter-spacing:.07em;text-transform:uppercase;color:#3d434a;white-space:nowrap}
-table.jobs th button{background:none;border:none;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}
-table.jobs td.nowrap{white-space:nowrap}
-.pillstat{display:inline-block;border-radius:30px;padding:2px 10px;font:bold 12px Arial;background:#eceef7;color:#1c1f2b;white-space:nowrap}
-.pillstat[data-s=Interview]{background:#dfe5fb;color:#1d338f}
-.pillstat[data-s=Offer]{background:#d9f2e3;color:#0f5a33}
-.pillstat[data-s=Closed]{background:#eceeec;color:#3d434a}
-.pillstat[data-s=Saved]{background:#fff1dc;color:#6b3e00}
-.status{margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef1fb;color:#1d2547;font-size:15px;min-height:1.5em;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.status button{border-radius:30px;border:2px solid #1d2547;background:#fff;color:#1d2547;font:bold 13px Arial;padding:4px 12px}
-.results{font:13px/1.6 monospace;color:#4b4e57;margin:0}
-/* dialog */
-dialog{border:none;border-radius:20px;padding:0;width:min(620px,calc(100vw - 28px));max-height:calc(100vh - 28px);box-shadow:0 30px 60px #07131a40;color:#15191c}
-dialog::backdrop{background:#0d101b99}
-dialog form{padding:clamp(18px,3vw,30px)}
-dialog h3{margin-top:0}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.field{margin-top:14px}
-.field label{display:block;margin-bottom:6px}
-.field.full{grid-column:1/-1}
-.req{color:#8f1d13}
-.err{color:#b42318;font-size:14px;margin:4px 0 0;min-height:1.2em}
-input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
-.dlgactions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:20px}
-.dlgactions .r{display:flex;gap:8px;margin-left:auto}
-.confirm{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fbe1de;color:#5e140d}
-.confirm p{color:#5e140d;margin:0 0 10px}
-.confirm div{display:flex;gap:8px;flex-wrap:wrap}
-.flow4{grid-template-columns:repeat(4,1fr)}
-.next4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){
-.hero{grid-template-columns:1fr}
-.summary{grid-template-columns:repeat(2,1fr)}
-.controls{grid-template-columns:1fr}
-.board{grid-template-columns:repeat(2,minmax(0,1fr))}
-.flow4,.next4{grid-template-columns:1fr}
-}
-@media(max-width:560px){
-.board{grid-template-columns:1fr}
-.formgrid{grid-template-columns:1fr}
-.summary b{font-size:30px}
-}
-
-
-/* JobTrackr profile, form & helper widget */
-.profilegrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:26px;align-items:start}
-.formgrid3{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.savedlist{list-style:none;padding:0;margin:10px 0 0}
-.savedlist li{border-top:1px solid #e1e3e0;padding:12px 0}
-.savedlist b{display:block}
-.savedlist span{color:#454e54;font-size:15px}
-.chipsro{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0 0}
-.chipsro li{background:#eceef7;border-radius:30px;padding:3px 11px;font-size:13px;color:#1c1f2b}
-.appform{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
-.appform .formhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e1e3e0;padding-bottom:14px;margin-bottom:6px}
-.autofilled{background:#e8f5ec!important;border-color:#7cc49a!important;transition:background .4s}
-.helper{position:fixed;right:18px;bottom:18px;z-index:50;font-size:15px}
-.helper .launcher{border-radius:40px;padding:12px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:bold 15px Arial;box-shadow:0 12px 28px #07131a40;display:inline-flex;gap:8px;align-items:center}
-.helper .launcher:hover{background:#254bf5;border-color:#254bf5}
-.helper [hidden]{display:none!important}
-.helperpanel{width:min(380px,calc(100vw - 24px));max-height:min(78vh,720px);overflow:auto;background:#fff;border:1px solid #c3c9c7;border-radius:20px;box-shadow:0 24px 50px #07131a45;padding:18px}
-.helperpanel header,.helperpanel .hhead{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;padding:0;margin:0 0 6px}
-.helperpanel h2{font-size:22px;margin:0}
-.helperpanel h3{font-size:17px;letter-spacing:-.01em;margin:16px 0 6px}
-.helperpanel p{font-size:14px}
-.helperpanel .field{margin-top:10px}
-.helperpanel textarea{min-height:130px;font-size:14px}
-.helperpanel .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.extbadge{display:inline-block;background:#eef1fb;color:#1d338f;border-radius:30px;padding:2px 9px;font:bold 11px monospace;letter-spacing:.06em;text-transform:uppercase}
-.iconbtn{border-radius:50%;width:36px;height:36px;border:1px solid #c3c9c7;background:#fff;font-size:18px;line-height:1}
-.hstatus{margin-top:10px;padding:8px 10px;border-radius:10px;background:#eef1fb;color:#1d2547;font-size:13px;min-height:1.4em}
-.arch{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
-.arch div{background:#fff;border:1px solid #dcdedb;border-radius:16px;padding:18px}
-.arch b{display:block;font-size:18px;margin-bottom:6px}
-.arch p{font-size:15px}
-@media(max-width:860px){.profilegrid,.arch{grid-template-columns:1fr}.helper{right:12px;bottom:12px}}
-@media(max-width:560px){.formgrid3{grid-template-columns:1fr}.helperpanel{max-height:70vh}}
-</style>
-
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preload" href="bb-inter-tight.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="bb-inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="bb-project.css">
+<body class="p-jt">
 <a class=vh href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html#top"><span class="brand-name">Rakesh Rathakrishnan</span><span class="brand-meta">Ottawa · BIT IMD</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#work">Work</a><a href="index.html#story">Story</a><a href="index.html#contrast">Contrast check</a><a href="index.html#contact">Contact</a>
+      <a class="resume" href="Rakesh_Rathakrishnan_Resume.pdf">Résumé PDF ↗</a>
+    </nav>
+  </div>
+</header>
 <nav aria-label="Page">
 <a href="index.html#work">← Portfolio</a>
 <a href="#app">Try the live app ↓</a>
 </nav>
 
-<header class=hero>
+<main id=main>
+<div class=hero t-black>
 <div>
 <small class=kicker>Web application / Case study</small>
 <h1>JobTrackr.</h1>
@@ -262,16 +51,14 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 <div class=mrow><span>Demo Works · Web Developer</span><b>Applied</b></div>
 </div>
 </div>
-</header>
-
-<dl class=meta aria-label="Project details">
+</div>
+<dl class=meta t-grey aria-label="Project details">
 <div><dt>Role</dt><dd>Designed and built a responsive React interface for tracking applications, interviews and follow-ups</dd></div>
 <div><dt>Stack</dt><dd>React · JavaScript · REST APIs. This page recreates it in HTML, CSS and JavaScript</dd></div>
 <div><dt>Focus</dt><dd>Search, status filters and keeping application records separate from the selected view</dd></div>
 </dl>
 
-<main id=main>
-<section class=block id=app aria-labelledby=appTitle>
+<section class=block t-grey id=app aria-labelledby=appTitle>
 <div class=toolhead>
 <div><small class=kicker>Live app / 01</small><h2 id=appTitle>Application tracker</h2></div>
 <p>Add, edit, move and filter applications. Changes stay in this browser.</p>
@@ -338,7 +125,7 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 </div>
 </section>
 
-<section class=block id=profile aria-labelledby=profileTitle>
+<section class=block t-white id=profile aria-labelledby=profileTitle>
 <div class=toolhead>
 <div><small class=kicker>Live app / 02</small><h2 id=profileTitle>Saved applicant profile</h2></div>
 <p>Your knowledge base for applications, stored in this browser.</p>
@@ -381,7 +168,7 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 </div>
 </section>
 
-<section class=block id=apply aria-labelledby=applyTitle>
+<section class=block t-grey id=apply aria-labelledby=applyTitle>
 <div class=toolhead>
 <div><small class=kicker>Live app / 03</small><h2 id=applyTitle>Sample application form</h2></div>
 <p>A practice form for trying autofill. Nothing is submitted anywhere.</p>
@@ -407,11 +194,34 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 <div class=actions>
 <button type=submit class="btn ghost">Check form (demo)</button>
 </div>
-<p class=status id=formStatus role=status aria-live=polite><span>Use “Autofill from profile”, or open the JobTrackr Helper in the bottom-right corner.</span></p>
+<p class=status id=formStatus role=status aria-live=polite><span>Use “Autofill from profile”, or open the JobTrackr Helper below this form.</span></p>
 </form>
+<div class=helper id=helper>
+<button type=button class=launcher id=helperOpen aria-expanded=false aria-controls=helperPanel>✦ JobTrackr Helper</button>
+<section class=helperpanel id=helperPanel role=dialog aria-labelledby=helperTitle hidden>
+<div class=hhead>
+<div><h2 id=helperTitle>JobTrackr Helper</h2><span class=extbadge>Extension-style demo</span></div>
+<button type=button class=iconbtn id=helperClose aria-label="Minimize JobTrackr Helper">–</button>
+</div>
+<p>Preview of the floating panel a browser extension could show on a job board. It only works on this page.</p>
+<h3>Autofill</h3>
+<button type=button class=btn id=helperAutofill>1-click autofill sample form</button>
+<h3>Answer articulation helper</h3>
+<p>Builds an editable draft from your saved profile. It uses templates, not an AI service.</p>
+<div class=field><label for=hPrompt>Question</label><select id=hPrompt><option value=problem>Tell us about a technical problem you solved</option><option value=why>Why are you interested in this role?</option></select></div>
+<div class=field><label for=hFocus>Focus area</label><select id=hFocus><option>Accessibility</option><option>Frontend UI</option><option>Hardware/Debugging</option><option>Full-Stack</option></select></div>
+<div class=row2><button type=button class="btn ghost small" id=hGenerate>Generate draft</button></div>
+<div class=field><label for=hDraft>Draft (editable)</label><textarea id=hDraft></textarea></div>
+<div class=row2>
+<button type=button class="btn small" id=hInsert>Insert into form</button>
+<button type=button class="btn ghost small" id=hCopy>Copy</button>
+</div>
+<p class=hstatus id=helperStatus role=status aria-live=polite></p>
+</section>
+</div>
 </section>
 
-<section class=case>
+<section class=case t-white>
 <div><small class=kicker>Case study / 01 · The problem</small><h2>Applications spread across too many places</h2></div>
 <div>
 <p>Internship applications pile up quickly. One role is saved in a bookmark, another is written in a spreadsheet, and a follow-up date lives in an email thread.</p>
@@ -420,7 +230,7 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 </div>
 </section>
 
-<section class=case>
+<section class=case t-grey>
 <div><small class=kicker>Case study / 02 · Product &amp; UX decisions</small><h2>One list, several ways to look at it</h2></div>
 <div>
 <h3>One source of truth</h3>
@@ -433,7 +243,7 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 </div>
 </section>
 
-<section class=block aria-labelledby=archTitle>
+<section class=block t-white aria-labelledby=archTitle>
 <div class=toolhead>
 <div><small class=kicker>Case study / 03 · Architecture &amp; data flow</small><h2 id=archTitle>How the data moves</h2></div>
 </div>
@@ -455,44 +265,45 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 </div>
 </div>
 
-<h3 style="margin-top:40px">Proposed Chrome extension companion (Manifest V3)</h3>
-<p>This is a design for a next step, not a built extension. The idea is to bring the saved profile and helper to real job boards such as Greenhouse and Workday.</p>
+<h3 style="margin-top:40px">Built — JobTrackr Helper (Manifest V3 Chrome Extension)</h3>
+<p>I built and tested the standalone <strong>JobTrackr Helper</strong> Chrome extension (Manifest V3, v1.0.1) to bring the saved profile, autofill, and answer helper directly onto real job boards—including Greenhouse, Workday, Lever, Ashby, LinkedIn, Indeed, Scotiabank, Stripe, and Lyft (<code>app.careerpuck.com</code>).</p>
 <div class=arch>
-<div><b>Floating content-script widget</b><span></span><p>A content script would add the same helper panel to the job board page, so the applicant doesn’t have to switch tabs.</p></div>
-<div><b>Local profile store</b><span></span><p>The profile would be kept in <code>chrome.storage.local</code> instead of the page’s localStorage, so it is available on every job board.</p></div>
-<div><b>Form-field mapper</b><span></span><p>A mapper would match fields by their labels, names and autocomplete attributes, fill confident matches, and list anything it skipped for the applicant to check.</p></div>
+<div><b>Shadow DOM floating widget</b><span></span><p>A content script mounts an isolated Shadow DOM helper panel in the bottom-right corner on supported job boards (and toggles on any site from the toolbar popup) without colliding with host styles.</p></div>
+<div><b>100% local profile &amp; tracker</b><span></span><p>Everything stays on the user’s machine in <code>chrome.storage.local</code>—profile details, project notes, and saved applications with clickable live posting links.</p></div>
+<div><b>React-compatible autofill &amp; answer helper</b><span></span><p>Matches standard and React-controlled inputs by label, name, and autocomplete attributes (skipping passwords, cards, and hidden fields, never auto-submitting) and drafts editable answers from saved project notes.</p></div>
 </div>
 </section>
 
-<section class=case>
+<section class=case t-grey>
 <div><small class=kicker>Case study / 04 · Next steps</small><h2>What I’d build next</h2></div>
 <div>
 <ul class=steps>
 <li><b>Accounts and sync.</b> Store applications on a backend so they sync across devices.</li>
 <li><b>Deadline reminders.</b> Calendar or email reminders before a deadline or follow-up.</li>
 <li><b>Résumé-version tagging.</b> Note which version of a résumé was sent with each application.</li>
-<li><b>Extension prototype.</b> Try the Manifest V3 companion on a sample Greenhouse-style form and measure how often fields are matched correctly.</li>
+<li><b>Cross-origin iframe support.</b> Extend the built Manifest V3 helper beyond top-level frames to handle deeply embedded cross-origin application iframes.</li>
 </ul>
 <p>These are plans. I haven’t built them, and I haven’t run usability tests on JobTrackr, so this page doesn’t report any results.</p>
 </div>
 </section>
 
-<section class=block aria-labelledby=nextTitle>
+<section class=block t-black aria-labelledby=nextTitle>
 <small class=kicker>Keep exploring</small>
 <h2 id=nextTitle>More projects</h2>
 <nav class="next next4" aria-label="Other projects" style="border:0;padding:0;display:grid">
 <a href="index.html#work"><small>Back to</small><b>All selected work →</b></a>
-<a href="CardStock.html"><small>01 / Product case study</small><b>CardStock →</b></a>
+<a href="TradeFloor.html"><small>01 / Vendor OS</small><b>TradeFloor →</b></a>
 <a href="A11yLens.html"><small>02 / Accessibility tool</small><b>A11yLens →</b></a>
 <a href="FlagRush.html"><small>03 / Physical computing</small><b>Flag Rush →</b></a>
 </nav>
 </section>
 </main>
 
-<footer>
-<strong>Rakesh Rathakrishnan</strong>
-<a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a>
-<a href="#top">Back to top ↑</a>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Rakesh Rathakrishnan · Hand-coded in Ottawa</span>
+    <div class="foot-links"><a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a><a href="#top">Back to top ↑</a></div>
+  </div>
 </footer>
 
 <dialog id=jobDialog aria-labelledby=dialogTitle>
@@ -521,29 +332,6 @@ input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
 </form>
 </dialog>
 
-<div class=helper id=helper>
-<button type=button class=launcher id=helperOpen aria-expanded=false aria-controls=helperPanel>✦ JobTrackr Helper</button>
-<section class=helperpanel id=helperPanel role=dialog aria-labelledby=helperTitle hidden>
-<div class=hhead>
-<div><h2 id=helperTitle>JobTrackr Helper</h2><span class=extbadge>Extension-style demo</span></div>
-<button type=button class=iconbtn id=helperClose aria-label="Minimize JobTrackr Helper">–</button>
-</div>
-<p>Preview of the floating panel a browser extension could show on a job board. It only works on this page.</p>
-<h3>Autofill</h3>
-<button type=button class=btn id=helperAutofill>1-click autofill sample form</button>
-<h3>Answer articulation helper</h3>
-<p>Builds an editable draft from your saved profile. It uses templates, not an AI service.</p>
-<div class=field><label for=hPrompt>Question</label><select id=hPrompt><option value=problem>Tell us about a technical problem you solved</option><option value=why>Why are you interested in this role?</option></select></div>
-<div class=field><label for=hFocus>Focus area</label><select id=hFocus><option>Accessibility</option><option>Frontend UI</option><option>Hardware/Debugging</option><option>Full-Stack</option></select></div>
-<div class=row2><button type=button class="btn ghost small" id=hGenerate>Generate draft</button></div>
-<div class=field><label for=hDraft>Draft (editable)</label><textarea id=hDraft></textarea></div>
-<div class=row2>
-<button type=button class="btn small" id=hInsert>Insert into form</button>
-<button type=button class="btn ghost small" id=hCopy>Copy</button>
-</div>
-<p class=hstatus id=helperStatus role=status aria-live=polite></p>
-</section>
-</div>
 
 
 <script>
@@ -621,7 +409,7 @@ function sampleProfile() {
     email: 'applicant@example.com',
     location: 'Ottawa, ON',
     school: 'Sample University · Interaction Design',
-    grad: 'December 2027',
+    grad: 'December 2028',
     portfolio: 'https://example.com/portfolio',
     github: 'https://github.com/example',
     linkedin: 'https://www.linkedin.com/in/example',
@@ -727,8 +515,8 @@ function urgencyBadge(job) {
 function moveButtons(job) {
   const i = STATUSES.indexOf(job.status);
   const name = esc(job.company + ', ' + job.role);
-  return '<button type="button" class=move data-move="-1" data-id="' + job.id + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Move ' + name + ' to previous stage">← Prev</button>' +
-         '<button type="button" class=move data-move="1" data-id="' + job.id + '"' + (i >= STATUSES.length - 1 ? ' disabled' : '') + ' aria-label="Move ' + name + ' to next stage">Next →</button>';
+  return '<button type="button" class=move data-move="-1" data-id="' + job.id + '"' + (i <= 0 ? ' disabled' : '') + ' aria-label="← Prev, move ' + name + ' to previous stage">← Prev</button>' +
+         '<button type="button" class=move data-move="1" data-id="' + job.id + '"' + (i >= STATUSES.length - 1 ? ' disabled' : '') + ' aria-label="Next →, move ' + name + ' to next stage">Next →</button>';
 }
 
 function renderBoard(list) {
@@ -761,7 +549,7 @@ function renderTable(list) {
   $('sortDeadline').closest('th').setAttribute('aria-sort', sortKey === 'deadline' ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
   $('tbody').innerHTML = rows.length ? rows.map(j =>
     '<tr>' +
-      '<td><b>' + esc(j.company) + '</b>' + (j.url ? '<br><a href="' + esc(j.url) + '" target="_blank" rel="noopener">Posting ↗</a>' : '') + '</td>' +
+      '<td><b>' + esc(j.company) + '</b>' + (j.url ? '<br><a href="' + esc(j.url) + '" target="_blank" rel="noopener">Posting ↗<span class=vh-text> (opens in new tab)</span></a>' : '') + '</td>' +
       '<td>' + esc(j.role) + '</td>' +
       '<td>' + esc(j.location || '—') + '</td>' +
       '<td><span class=pillstat data-s="' + j.status + '">' + j.status + '</span></td>' +
