@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeFloor (formerly CardStock) × Rocky Collects — Rakesh Rathakrishnan</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23121417%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2730%27 fill=%27%23f5f1e8%27%3ERR%3C/text%3E%3C/svg%3E">
+<meta name="description" content="I first built this as CardStock—and then rebuilt it into TradeFloor—to help vendors answer three questions at the table. Which printing am I holding? What can I offer? What did I earn when it sold?">
+<!-- Fix pass 2: Open Graph tags for link previews -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="TradeFloor (formerly CardStock) × Rocky Collects — Rakesh Rathakrishnan">
+<meta property="og:description" content="I first built this as CardStock—and then rebuilt it into TradeFloor—to help vendors answer three questions at the table. Which printing am I holding? What can I offer? What did I earn when it sold?">
+<meta property="og:url" content="https://rakeshrathakrishnan.github.io/Portfolio/TradeFloor.html">
+<meta property="og:image" content="https://rakeshrathakrishnan.github.io/Portfolio/tradefloor-luffy-lookup.webp">
+<meta property="og:image:alt" content="One Piece lookup for Luffy. The first and third results both show OP01-024, with different illustrations and prices.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preload" href="bb-inter-tight.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="bb-inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="bb-project.css">
+</head>
+<body class="p-tf">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html#top"><span class="brand-name">Rakesh Rathakrishnan</span><span class="brand-meta">Ottawa · BIT IMD</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#work">Work</a><a href="index.html#story">Story</a><a href="index.html#contrast">Contrast check</a><a href="index.html#contact">Contact</a>
+      <a class="resume" href="Rakesh_Rathakrishnan_Resume.pdf">Résumé PDF ↗</a>
+    </nav>
+  </div>
+</header>
+<nav class="topbar"><a href="index.html#work">← Portfolio</a><div class="nav-right"><a href="#evolution">TradeFloor v2 →</a><a href="#demo">Try the calculator ↓</a><a class="repo-link" href="https://github.com/RakeshRathakrishnan/TradeFloor" target="_blank" rel="noopener">GitHub Repo ↗<span class="vh-text"> (opens in new tab)</span></a></div></nav><main id="main"><section class="t-black hero-tf"><div><small>Rocky Collects · Product Case Study &amp; Vendor OS</small><h1>TradeFloor.<span class="formerly">formerly CardStock</span></h1><p class=lead>Two Luffy cards share a number. Their displayed prices are $271.45 apart.</p><p>I run Rocky Collects, a trading card business in Ontario. I first built this as CardStock—and then rebuilt it into <strong>TradeFloor</strong>—to help vendors answer three questions at the table. Which printing am I holding? What can I offer? What did I earn when it sold?</p><div class="cta-row"><a class="cta-primary" href="#demo">Try the offer calculator ↓</a><a class="cta-outline" href="https://github.com/RakeshRathakrishnan/TradeFloor" target="_blank" rel="noopener">View TradeFloor on GitHub ↗<span class="vh-text"> (opens in new tab)</span></a></div></div><div class="panel"><small>One Piece / Romance Dawn · OP01-024</small><div class=cards><div><div class="crop"><img alt="Standard Monkey.D.Luffy card from Romance Dawn, OP01-024, priced at $1.52" style="left:-117.52873563218391%;top:-91.8%" src="tradefloor-luffy-lookup.webp"></div><small>Standard</small><strong>$1.52</strong></div><div><div class="crop"><img alt="Parallel Monkey.D.Luffy card from Romance Dawn, OP01-024, with different artwork, priced at $272.97" style="left:-343.9655172413793%;top:-91.8%" src="tradefloor-luffy-lookup.webp"></div><small>Parallel</small><strong>$272.97</strong></div></div><p>Two results from the same search. Prices reflect the screenshot, not current quotes.</p></div></section>
+<section class="t-white"><div><small>01 / Where it started</small><h2>Behind the table at Rocky Collects</h2></div><div><p>For Hobby Con Ottawa, I promoted Rocky Collects as a buyer of One Piece cards. Buying puts me on the other side of the conversation. Before I name a price, I need to identify the printing, check its condition and leave room for resale.</p><p>I’ve also handled graded Pokémon cards. A PSA 10 Dragonite V from Evolving Skies is a good example of why the name alone tells only part of the story.</p><p>I used my own buying and selling experience as a starting point. The next step is to test these decisions with other vendors.</p><small>My role</small><p>Started as a React + ASP.NET Core + SQLite prototype (CardStock), then rebuilt into TradeFloor v2 with React 18, TypeScript, Tailwind CSS, Recharts, Express, Node SQLite, and Capacitor for iOS.</p></div></section><section class="t-grey"><div><small>02 / Pokémon lookup</small><h2>One search. Twenty results.</h2><p>Searching for “Charizard” returns two cards called Mega Charizard Y ex from the same set, Ascended Heroes. Even the name and set together leave a vendor with a choice.</p></div><div><h3>Match the art, then check the number</h3><p>In CardStock, I put the artwork above each result and kept the number and rarity together. A vendor holding the gold card can check #294 against the printed number before selecting it. The full-colour version is #22.</p><p>The card number is optional, so a vendor who already knows it can enter it alongside the name.</p></div></section><figure style="margin:32px 0" class="t-grey"><img style="width:100%;border-radius:14px" width="2048" height="1074" src="tradefloor-charizard-lookup.webp" alt="CardStock lookup for Charizard showing 20 results. The middle cards share a name and set but have distinct artwork and numbers."><figcaption><b>Card lookup · Desktop</b> Both Ascended Heroes cards show “Market unavailable.” That leaves the price unknown even after the vendor identifies the printing.</figcaption></figure><section class="t-black"><div><small>03 / One Piece lookup</small><h2>When the number isn’t enough</h2><p>In the Pokémon example, the number separates two printings. Searching for “Luffy” exposed a harder case. Of 40 results, the first and third cards share the same set, rarity and number. Only one is labelled Parallel.</p><p>I kept the artwork and variant label next to the price so a vendor can match the physical card before quoting a customer.</p></div><div class=panel><small>Romance Dawn / OP01-024</small><h3>Monkey.D.Luffy</h3><div class=row>Standard · first result <b>$1.52</b></div><div class=row>Parallel · third result <b>$272.97</b></div><p>Prices shown in this screenshot. These figures are not live quotes.</p></div></section><figure style="margin:32px 0" class="t-black"><img loading="lazy" decoding="async" style="width:100%;border-radius:14px" width="2048" height="1077" alt="One Piece lookup for Luffy. The first and third results both show OP01-024, with different illustrations and prices." src="tradefloor-luffy-lookup.webp"><figcaption><b>Another pair in the same row.</b> The second and fourth results both carry OP01-003. The fourth includes the Parallel label.</figcaption></figure><section class="t-white"><div><small>04 / Making an offer</small><h2>Why offer $63 for a $100 card?</h2><p>A seller brings me a lightly played card. In this example, CardStock applies a 90% condition adjustment to the $100 reference price. I then offer 70% of that $90 estimate.</p><p>The seller can see how I arrived at $63. The $27 difference is only an estimate of what I might make before fees if the card sells for $90.</p><p>Try switching to near mint. The offer rises to $70 without changing my buying rate.</p></div><div class=panel id=demo><small>Interactive reconstruction / Sample CAD</small><h3>Vendor buy offer</h3><div class=row>Market price per card <b>$100.00</b></div>
+<label for=wear>Card condition</label><select id=wear><option value=100>Near mint · 100%</option><option selected value=90>Lightly played · 90%</option><option value=75>Moderately played · 75%</option><option value=55>Heavily played · 55%</option><option value=35>Damaged · 35%</option></select>
+<label for=rate>Vendor pays <span id=pct>70%</span></label><input type=range id=rate value=70 min=0 max=100>
+<div class=row>Adjusted value <b id=adjusted>$90.00</b></div><div class=row><label for=qty style="margin:0">Copies</label><select style="width:80px" id=qty><option>1</option><option>2</option><option>3</option></select></div>
+<p id=math></p><small>Total offer</small><output class=mint id=total for="wear rate qty">$63.00</output><p>Try changing the condition. These weights are rules in my app, not verified market prices.</p></div></section><figure style="margin:36px 0" class="t-white"><img loading="lazy" decoding="async" style="display:block;width:100%;border-radius:14px" width="2048" height="1076" alt="Vendor Buy Offer with five condition weights and the recommended offer on the right" src="tradefloor-deal-calculator.webp"><figcaption style="margin-top:12px;font-size:16px"><b>Deal Calculator · Before entering a price.</b> The form and offer sit side by side so a vendor can check the condition adjustment without leaving the calculation. The interactive example above uses a $100 card.</figcaption></figure><section class="t-grey"><div><small>05 / Record the sale</small><h2>One sale changes two records.</h2><p>I put the stock check in the ASP.NET Core API. If the vendor tries to sell more copies than they own, the API rejects the sale. When a sale succeeds, it records the purchase cost and deducts the copies sold.</p><p>Deleting a sale restores the quantity when the inventory record still exists. That gives a vendor a way to correct an accidental entry.</p></div>
+<div class=panel><small>Interactive reconstruction / Separate example</small><h3>Nova Bloom · FL-017</h3><div class=row>Cost per copy <b>$45.00</b></div><div class=row>Sale price per copy <b>$70.00</b></div><div class=row>Available copies <b id=left>2</b></div><p id=message role=status>Try selling three copies, then two.</p><div class=row><button id=sell>Sell 2 copies</button><button id=excess>Sell 3 copies</button></div><p>Sample data only. Refreshing resets the example.</p></div></section><figure style="margin:36px 0" class="t-grey"><img loading="lazy" decoding="async" style="display:block;width:100%;border-radius:14px" width="2048" height="1076" alt="Command Center for a new account with zero cards and no sales" src="tradefloor-command-center.webp"><figcaption style="margin-top:12px;font-size:16px"><b>Command Center · First visit.</b> The dashboard separates collection value from realized profit. With no cards added, the current version still shows a positive insight and a stability score.</figcaption></figure><section class="t-black"><div><small>Design review / Proposed change</small><h2>What should a new vendor see first?</h2></div><div><p>I’d replace the score and market commentary with a prompt to add the first card. I’d show profit once a sale is recorded and wait for enough price history before showing trends.</p><p>I’d test whether a first-time vendor can find the manual entry option without help.</p></div></section>
+<section id="evolution" class="evolution-band t-white">
+  <div>
+    <small>05B / Evolution · CardStock → TradeFloor v2</small>
+    <h2>From table prototype to mobile Vendor OS.</h2>
+    <p>Once the lookup and offer math worked at Hobby Con Ottawa, I rebuilt CardStock from the ground up as <strong>TradeFloor</strong>—a mobile-first vendor operating system packaged for iOS with Capacitor (<code>com.tradefloor.app</code>).</p>
+    <p><a class="cta-outline" href="https://github.com/RakeshRathakrishnan/TradeFloor" target="_blank" rel="noopener">Explore TradeFloor source on GitHub ↗<span class="vh-text"> (opens in new tab)</span></a></p>
+  </div>
+  <div class="evo-grid">
+    <div class="evo-card">
+      <small>Deal Desk · Show Mode</small>
+      <h3>Cash Buy, Trade-In &amp; Customer View</h3>
+      <p>Live Pokémon &amp; One Piece lookup with adjustable Cash Buy % and Trade-In %, live cash payout / balance due, projected profit &amp; margin, one-tap atomic Close Deal, and a <strong>Customer View</strong> that hides private cost basis across the table.</p>
+    </div>
+    <div class="evo-card">
+      <small>Inventory Vault</small>
+      <h3>Slab Grid, Grades &amp; Fast Search</h3>
+      <p>Visual card/slab grid plus compact table with PSA, BGS, CGC, and SGC grade pills, ROI badges, search by set, card number, or character name, one-tap Mark Sold, and CSV export.</p>
+    </div>
+    <div class="evo-card">
+      <small>Sales &amp; Show Ledger</small>
+      <h3>Show Sessions, Fees &amp; Receipts</h3>
+      <p>Tracks Show Session profit with table fees and payment splits, channel filters (Card Show, eBay, Whatnot, Local, Instagram), platform fee math, and shareable Deal Receipts.</p>
+    </div>
+    <div class="evo-card">
+      <small>Architecture &amp; iOS</small>
+      <h3>Full-Stack + Capacitor App Store Ready</h3>
+      <p>React 18, TypeScript, Vite, Tailwind CSS, Recharts, Express, and <code>node:sqlite</code>. Includes CAD/USD pricing, offline caching with auto-sync, safe-area bottom tab navigation, Privacy/Terms modals, and Apple Guideline 5.1.1(v) Account Deletion.</p>
+    </div>
+  </div>
+</section>
+<section class="t-grey"><div><small>06 / Reflection</small><h2>What I’d test at a card show</h2><p>The first question is whether a vendor can distinguish the two Luffy cards under time pressure. I’d ask them to select the parallel OP01-024 from the Luffy results, price two worn copies and correct an accidental sale without coaching.</p></div><div><h3>What I’d measure</h3><p>Time to find the correct card, how often users confuse market value with the offer, and whether they can restore the original stock count.</p><p>If vendors question the condition weights, I’d test editable percentages against the current presets. This is a research plan. I haven’t reported usability results.</p></div></section>
+<section class="more-projects t-black" aria-labelledby="nextTitle">
+  <div>
+    <small>Keep exploring</small>
+    <h2 id="nextTitle">More projects</h2>
+  </div>
+  <nav class="next-grid" aria-label="Other projects">
+    <a href="index.html#work"><small>Back to</small><b>All selected work →</b></a>
+    <a href="A11yLens.html"><small>02 / Accessibility tool</small><b>A11yLens →</b></a>
+    <a href="FlagRush.html"><small>03 / Physical computing</small><b>Flag Rush →</b></a>
+    <a href="JobTrackr.html"><small>04 / Web app &amp; Chrome MV3</small><b>JobTrackr →</b></a>
+  </nav>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Rakesh Rathakrishnan · Hand-coded in Ottawa</span>
+    <div class="foot-links"><a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<script>
+const get=id=>document.getElementById(id),money=n=>'$'+n.toFixed(2);
+function price(){const v=+get('wear').value,r=+get('rate').value,q=+get('qty').value;get('pct').textContent=r+'%';get('adjusted').textContent=money(v);get('math').textContent=money(v)+' × '+r+'% × '+q+' =';get('total').textContent=money(v*r*q/100)}
+for(const id of ['wear','rate','qty'])get(id).oninput=price;price();
+let sold=false;get('sell').onclick=()=>{sold=!sold;get('left').textContent=sold?'0':'2';get('sell').textContent=sold?'Undo sale':'Sell 2 copies';get('message').textContent=sold?'Sale recorded. $140 revenue minus $90 cost leaves $50 gross profit.':'Sale removed. Both copies are back in stock.'};get('excess').onclick=()=>get('message').textContent='Sale blocked. Available copies — '+(sold?0:2)+'. Stock unchanged.';
+</script>
+</body>
+</html>

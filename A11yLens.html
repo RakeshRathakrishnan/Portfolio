@@ -4,98 +4,12 @@
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>A11yLens — Accessibility &amp; Contrast Auditor · Rakesh Rathakrishnan</title>
 <meta name="description" content="A11yLens is a browser-based accessibility auditor by Rakesh Rathakrishnan: WCAG contrast checking with auto-fix, colour-vision simulation and a keyboard focus lab.">
-<style>
-*{box-sizing:border-box}
-body{margin:auto;padding:0 5%;max-width:1270px;background:#f8f8f4;color:#15191c;font:17px/1.55 Arial,sans-serif}
-nav,footer{border-bottom:1px solid #c3c9c7;padding:28px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-a{color:#2245d9;text-underline-offset:4px}
-small,label,.lbl{font:bold 12px/1.6 monospace;letter-spacing:.07em;text-transform:uppercase}
-h1,h2,h3{letter-spacing:-.055em;line-height:1.04;margin:18px 0}
-h1{font-size:clamp(52px,7.5vw,99px);letter-spacing:-.065em}
-h2{font-size:clamp(34px,4vw,55px)}
-h3{font-size:25px}
-p{color:#454e54;max-width:58ch}
-.lead{font-size:23px;line-height:1.35;color:#2b3238}
-.hero,.case{display:grid;grid-template-columns:.95fr 1.05fr;gap:7%;padding:68px 0;border-bottom:1px solid #c3c9c7}
-.tool{padding:64px 0;border-bottom:1px solid #c3c9c7}
-.toolhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.toolhead p{margin:0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
-.card{background:#fff;border:1px solid #dcdedb;border-radius:20px;padding:clamp(18px,2.6vw,32px);box-shadow:0 12px 30px #07131a0d}
-.card h3{margin-top:6px}
-.kicker{color:#2245d9}
-button{font:inherit;cursor:pointer}
-.btn{border-radius:40px;padding:11px 18px;background:#18191b;color:#fff;border:2px solid #18191b;font:500 15px Arial}
-.btn:hover{background:#254bf5;border-color:#254bf5}
-.btn.ghost{background:#eceef7;color:#1c1f2b;border-color:#eceef7}
-.btn.ghost:hover{background:#dfe3f5;border-color:#dfe3f5}
-.btn[aria-pressed=true]{background:#18191b;color:#fff;border-color:#18191b}
-.btn[aria-pressed=false]{background:#eceef7;color:#1c1f2b;border-color:#d6daea}
-.chips,.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.chips button,.seg button{font-size:14px;padding:9px 15px}
-.colour{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px}
-.colour label{display:block;margin-bottom:6px}
-input[type=color]{width:64px;height:52px;padding:4px;border:1px solid #b9bebc;border-radius:12px;background:#fff;cursor:pointer}
-input[type=text],input[type=email]{width:100%;padding:12px 14px;border:1px solid #b9bebc;border-radius:10px;font:16px ui-monospace,Menlo,Consolas,monospace;background:#f8f9fb;color:#15191c}
-input[aria-invalid=true]{border-color:#b42318;background:#fff4f2}
-.err{color:#b42318;font-size:14px;min-height:1.4em;margin:4px 0 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.ratio{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 6px}
-.ratio output{font-size:clamp(44px,6vw,72px);font-weight:bold;letter-spacing:-.06em;line-height:1}
-.ratio span{color:#454e54}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
-caption{text-align:left;margin-bottom:6px}
-th,td{text-align:left;padding:11px 6px;border-top:1px solid #e1e3e0;vertical-align:middle}
-th{font-weight:normal}
-thead th{border-top:0;font:bold 11px monospace;letter-spacing:.07em;text-transform:uppercase;color:#555}
-.badge{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:4px 11px;font:bold 13px Arial;white-space:nowrap}
-.pass{background:#d9f2e3;color:#0f5a33}
-.fail{background:#fbe1de;color:#8f1d13}
-.status{margin-top:16px;padding:12px 14px;border-radius:12px;background:#eef1fb;color:#1d2547;font-size:15px;min-height:1.5em}
-.swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:14px;color:#454e54}
-.sw{width:34px;height:34px;border-radius:8px;border:1px solid #0002;display:inline-block;vertical-align:middle}
-code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#eef0ee;padding:1px 5px;border-radius:5px}
-.previewWrap{border-radius:18px;overflow:hidden;border:1px solid #0001}
-.preview{padding:clamp(18px,3vw,32px);background:var(--bg);color:var(--fg);transition:none}
-.preview h4{margin:0 0 8px;font-size:28px;letter-spacing:-.04em;color:var(--fg)}
-.preview p{color:var(--fg);max-width:none;margin:0 0 18px}
-.pvrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
-.pvprimary{background:var(--fg);color:var(--bg);border:2px solid var(--fg);border-radius:40px;padding:10px 18px;font-weight:bold}
-.pvsecondary{background:transparent;color:var(--fg);border:2px solid var(--fg);border-radius:40px;padding:10px 18px;font-weight:bold}
-.preview label{display:block;color:var(--fg);margin-bottom:6px}
-.preview input[type=email]{background:var(--bg);color:var(--fg);border:2px solid var(--fg);font-family:Arial,sans-serif}
-.preview input::placeholder{color:var(--fg);opacity:1}
-.statuses{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-.statuses>div{border:1px dashed var(--fg);border-radius:12px;padding:12px}
-.statuses .lbl{display:block;color:var(--fg);margin-bottom:8px;opacity:.95}
-.dots{display:flex;gap:12px;align-items:center}
-.cdot{width:22px;height:22px;border-radius:50%;display:inline-block;border:2px solid #0003}
-.pillstat{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:3px 10px 3px 6px;font:bold 13px Arial;margin:0 6px 6px 0;border:2px solid #0003}
-.note{font:13px/1.6 monospace;color:#4b4e57;margin-top:14px}
-.sandbox{border:1px solid #dcdedb;border-radius:16px;padding:20px;background:#f8f8f4;margin-top:14px}
-.sandbox .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.sandbox button,.sandbox a.fakelink{border-radius:40px;padding:11px 18px;font:500 15px Arial;display:inline-block}
-.sandbox button{background:#18191b;color:#fff;border:2px solid #18191b}
-.sandbox a.fakelink{color:#2245d9;text-decoration:underline;border:2px solid transparent}
-.sandbox input[type=text]{width:auto;flex:1 1 180px;background:#fff}
-.switch{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid #8b9099;border-radius:40px;padding:8px 14px;font:500 15px Arial;color:#15191c}
-.switch .track{width:38px;height:22px;border-radius:20px;background:#c5c9d3;position:relative;display:inline-block}
-.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
-.switch[aria-checked=true] .track{background:#1d4ed8}
-.switch[aria-checked=true] .track::after{left:19px}
-.sandbox.broken :focus{outline:none!important}
-.sandbox.accessible :focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
-.focusnow{margin-top:16px;font-size:15px}
-.focusnow b{font-size:18px}
-.labnote{margin-top:10px}
-ol.steps{padding-left:20px;color:#454e54;max-width:58ch}
-ol.steps li{margin:8px 0}
-.formula{background:#131724;color:#e8ecff;border-radius:16px;padding:20px 22px;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:18px 0}
-.formula b{color:#91abff;font-weight:normal}
-:focus-visible{outline:3px solid #f89c2c;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media(max-width:860px){.hero,.case,.grid2{grid-template-columns:1fr;gap:24px}.hero,.case{padding:38px 0}.tool{padding:40px 0}.statuses{grid-template-columns:1fr}.lead{font-size:20px}}
-</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23121417%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Georgia,serif%27 font-size=%2730%27 fill=%27%23f5f1e8%27%3ERR%3C/text%3E%3C/svg%3E">
+<!-- Fix pass 2: Open Graph tags for link previews -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="A11yLens — Accessibility &amp; Contrast Auditor · Rakesh Rathakrishnan">
+<meta property="og:description" content="A11yLens is a browser-based accessibility auditor by Rakesh Rathakrishnan: WCAG contrast checking with auto-fix, colour-vision simulation and a keyboard focus lab.">
+<meta property="og:url" content="https://rakeshrathakrishnan.github.io/Portfolio/A11yLens.html">
 
 <!-- Colour-vision simulation filters (Machado, Oliveira & Fernandes 2009, severity 1.0) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -107,17 +21,33 @@ ol.steps li{margin:8px 0}
 </defs>
 </svg>
 
+<meta name="theme-color" content="#0A0B0D">
+<link rel="preload" href="bb-inter-tight.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="bb-inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="bb-project.css">
+<body class="p-a11y">
+<a class=vh href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html#top"><span class="brand-name">Rakesh Rathakrishnan</span><span class="brand-meta">Ottawa · BIT IMD</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#work">Work</a><a href="index.html#story">Story</a><a href="index.html#contrast">Contrast check</a><a href="index.html#contact">Contact</a>
+      <a class="resume" href="Rakesh_Rathakrishnan_Resume.pdf">Résumé PDF ↗</a>
+    </nav>
+  </div>
+</header>
 <nav aria-label="Page">
 <a href="index.html#work">← Portfolio</a>
 <a href="#tool">Try the auditor ↓</a>
 </nav>
 
-<header class=hero>
+<main id=main>
+<div class=hero t-black>
 <div>
 <small class=kicker>Accessibility tool / Case study</small>
 <h1>A11yLens.</h1>
 <p class=lead>Check a colour pair against WCAG contrast rules, see it on a real interface, and find out what happens when colour is the only cue.</p>
-<p>I built A11yLens in the browser with plain HTML, CSS and JavaScript. It checks contrast with the WCAG formula, suggests the nearest foreground that passes, simulates four types of colour-vision deficiency, and lets you feel the difference between a hidden and a visible keyboard focus ring.</p>
+<p>I built A11yLens in the browser with plain HTML, CSS and JavaScript—it helped cut accessibility review time in half while working on 50+ course slideshows at Carleton University. It checks contrast with the WCAG formula, suggests the nearest foreground that passes, simulates four types of colour-vision deficiency, and lets you feel the difference between a hidden and a visible keyboard focus ring.</p>
 <a href="#tool">Open the auditor ↓</a>
 </div>
 <div class=card aria-hidden=true>
@@ -131,10 +61,8 @@ ol.steps li{margin:8px 0}
 </tbody>
 </table>
 </div>
-</header>
-
-<main>
-<section class=tool id=tool aria-labelledby=tooltitle>
+</div>
+<section class=tool t-white id=tool aria-labelledby=tooltitle>
 <div class=toolhead>
 <div>
 <small class=kicker>Live tool / 01</small>
@@ -157,7 +85,7 @@ ol.steps li{margin:8px 0}
 <input type=color id=fgPicker value="#a3a6ad" aria-label="Foreground colour picker">
 <div>
 <label for=fgHex>Foreground (text)</label>
-<input type=text id=fgHex value="#A3A6AD" spellcheck=false autocomplete=off maxlength=7 aria-describedby=fgErr>
+<input type=text id=fgHex value="#A3A6AD" spellcheck=false autocomplete=off aria-describedby=fgErr>
 <p class=err id=fgErr></p>
 </div>
 </div>
@@ -165,7 +93,7 @@ ol.steps li{margin:8px 0}
 <input type=color id=bgPicker value="#f8f8f4" aria-label="Background colour picker">
 <div>
 <label for=bgHex>Background</label>
-<input type=text id=bgHex value="#F8F8F4" spellcheck=false autocomplete=off maxlength=7 aria-describedby=bgErr>
+<input type=text id=bgHex value="#F8F8F4" spellcheck=false autocomplete=off aria-describedby=bgErr>
 <p class=err id=bgErr></p>
 </div>
 </div>
@@ -177,6 +105,7 @@ ol.steps li{margin:8px 0}
 <div class=card>
 <h3>Result</h3>
 <div class=ratio><output id=ratio aria-live=off>2.29 : 1</output><span>contrast ratio</span></div>
+<p class=staleNote id=staleNote role=status aria-live=polite hidden></p>
 <table>
 <caption class=lbl>WCAG 2.1 / 2.2 checks</caption>
 <thead><tr><th scope=col>Check</th><th scope=col>Needs</th><th scope=col>Result</th></tr></thead>
@@ -191,7 +120,7 @@ ol.steps li{margin:8px 0}
 </div>
 </section>
 
-<section class=tool aria-labelledby=prevtitle>
+<section class=tool t-grey aria-labelledby=prevtitle>
 <div class=toolhead>
 <div>
 <small class=kicker>Live tool / 02</small>
@@ -211,7 +140,7 @@ ol.steps li{margin:8px 0}
 <p class=note id=cvdNote>Showing colours as seen with typical colour vision.</p>
 <div class=previewWrap style="margin-top:14px">
 <div class=preview id=preview style="--fg:#a3a6ad;--bg:#f8f8f4">
-<h4>Account settings</h4>
+<h3>Account settings</h3>
 <p>Body copy, buttons, a form field and status indicators all use the foreground colour on the background colour.</p>
 <div class=pvrow>
 <button type=button class=pvprimary>Save changes</button>
@@ -247,7 +176,7 @@ ol.steps li{margin:8px 0}
 </div>
 </section>
 
-<section class=tool aria-labelledby=labtitle>
+<section class=tool t-black aria-labelledby=labtitle>
 <div class=toolhead>
 <div>
 <small class=kicker>Live tool / 03</small>
@@ -286,7 +215,7 @@ ol.steps li{margin:8px 0}
 </div>
 </section>
 
-<section class=case>
+<section class=case t-white>
 <div>
 <small class=kicker>Case study / 01 · Context</small>
 <h2>Where the idea came from</h2>
@@ -299,7 +228,7 @@ ol.steps li{margin:8px 0}
 </div>
 </section>
 
-<section class=case>
+<section class=case t-grey>
 <div>
 <small class=kicker>Case study / 02 · The problem</small>
 <h2>Failing contrast is easy to ship by accident</h2>
@@ -311,7 +240,7 @@ ol.steps li{margin:8px 0}
 </div>
 </section>
 
-<section class=case>
+<section class=case t-white>
 <div>
 <small class=kicker>Case study / 03 · Decisions</small>
 <h2>Technical &amp; design decisions</h2>
@@ -329,7 +258,7 @@ ol.steps li{margin:8px 0}
 </div>
 </section>
 
-<section class=case>
+<section class=case t-grey>
 <div>
 <small class=kicker>Case study / 04 · Limits</small>
 <h2>What A11yLens doesn’t do</h2>
@@ -341,12 +270,23 @@ ol.steps li{margin:8px 0}
 <p>I haven’t run usability tests on A11yLens, so this page doesn’t report any.</p>
 </div>
 </section>
+<section style="display:block;padding:42px 0" aria-labelledby="nextTitle" class=t-black>
+<small class="kicker">Keep exploring</small>
+<h2 id="nextTitle" style="margin:8px 0 12px">More projects</h2>
+<nav class="next-grid" aria-label="Other projects" style="border:0;padding:0;display:grid">
+<a href="index.html#work"><small>Back to</small><b>All selected work →</b></a>
+<a href="TradeFloor.html"><small>01 / Vendor OS</small><b>TradeFloor →</b></a>
+<a href="FlagRush.html"><small>03 / Physical computing</small><b>Flag Rush →</b></a>
+<a href="JobTrackr.html"><small>04 / Web app &amp; Chrome MV3</small><b>JobTrackr →</b></a>
+</nav>
+</section>
 </main>
 
-<footer>
-<strong>Rakesh Rathakrishnan</strong>
-<a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a>
-<a href="#top">Back to top ↑</a>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Rakesh Rathakrishnan · Hand-coded in Ottawa</span>
+    <div class="foot-links"><a href="mailto:rakesh.rathakrishnan1@gmail.com">Get in touch ↗</a><a href="#top">Back to top ↑</a></div>
+  </div>
 </footer>
 
 <script>
@@ -443,7 +383,41 @@ function renderChecks(ratio) {
   }).join('');
 }
 
+// Fix pass 2: while a hex field is invalid, mark the shown result as out of date.
+function staleFields() {
+  return ['fg', 'bg'].filter(w => $(w + 'Hex').getAttribute('aria-invalid') === 'true');
+}
+function updateStale() {
+  const bad = staleFields();
+  const card = $('ratio').closest('.card');
+  const note = $('staleNote');
+  if (!bad.length) {
+    card.classList.remove('isStale');
+    $('ratio').closest('.ratio').removeAttribute('aria-describedby');
+    if (!note.hidden) { note.hidden = true; note.textContent = ''; }
+    render();
+    return;
+  }
+  const names = bad.map(w => w === 'fg' ? 'foreground' : 'background').join(' and ');
+  card.classList.add('isStale');
+  $('ratio').closest('.ratio').setAttribute('aria-describedby', 'staleNote');
+  $('ratio').textContent = '—';
+  $('checks').innerHTML = CHECKS.map(([name, level, min]) =>
+    '<tr><th scope=row>' + name + '</th><td>' + level + ' · ' + min.toFixed(1) + ' : 1</td>' +
+    '<td><span class="badge stale">Out of date<span style="position:absolute;left:-9999px"> for ' + name + ' ' + level + '</span></span></td></tr>').join('');
+  note.hidden = false;
+  note.textContent = 'Result out of date: fix the highlighted ' + names + ' colour to update it. The preview still shows the last valid colours.';
+}
+
 function render() {
+  if (staleFields().length) { updateStale(); return; }
+  const card = $('ratio').closest('.card');
+  if (card.classList.contains('isStale')) {
+    card.classList.remove('isStale');
+    $('ratio').closest('.ratio').removeAttribute('aria-describedby');
+    $('staleNote').hidden = true;
+    $('staleNote').textContent = '';
+  }
   const ratio = contrast(state.fg, state.bg);
   $('ratio').textContent = formatRatio(ratio);
   renderChecks(ratio);
@@ -460,11 +434,13 @@ function onHexInput(which) {
   if (!hex) {
     input.setAttribute('aria-invalid', 'true');
     err.textContent = 'Enter a hex colour like #264CF8 or #24F.';
+    updateStale();
     return;
   }
   input.removeAttribute('aria-invalid');
   err.textContent = '';
   state[which] = hex;
+  if (staleFields().length) { $(which + 'Picker').value = hex; updateStale(); return; }
   $(which + 'Picker').value = hex;
   render();
 }
